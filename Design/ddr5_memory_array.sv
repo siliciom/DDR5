@@ -22,14 +22,19 @@ module ddr5_memory_array #(
   logic [127:0] mem [0:ADDR_COUNT-1];
   logic [15:0]  ecc_mem [0:ADDR_COUNT-1];
 
+
   localparam int unsigned INDEX_W = (ADDR_COUNT <= 1) ? 1 : $clog2(ADDR_COUNT);
   logic [INDEX_W-1:0] idx;
   logic [INDEX_W-1:0] bank_idx, row_idx, col_idx;
+
+
 
   always_comb begin
     bank_idx = bank % MODEL_BANKS;
     row_idx = row % MODEL_ROWS;
     col_idx = col % MODEL_COLS;
+
+
 
     idx = (bank_idx * INDEX_W'(BANK_STRIDE)) +
           (row_idx  * INDEX_W'(ROW_STRIDE)) + col_idx;
@@ -49,3 +54,4 @@ module ddr5_memory_array #(
     end
   end
 endmodule
+

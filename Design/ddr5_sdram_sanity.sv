@@ -22,6 +22,9 @@ module ddr5_sdram_sanity #(
   import ddr5_pkg::*;
   import ddr5_speed_profile::*;
 
+
+
+
   logic [13:0] ca1, ca2;
   logic cs1, cs2, pair_valid;
   logic [2:0]  bg, map_bg;
@@ -34,6 +37,9 @@ module ddr5_sdram_sanity #(
   ddr5_cmd_e   cmd;
   logic        cmd_valid;
 
+
+
+
   logic [31:0] active, rowbuf_valid;
   logic [15:0] open_row  [0:31];
   logic [15:0] rowbuf_open [0:31];
@@ -42,10 +48,16 @@ module ddr5_sdram_sanity #(
   logic [1:0]  bl_mode;
   logic [7:0]  vca, vcs, vdq, mr32, mr33;
 
+
+
+
   logic refresh_error, self_refresh, power_down;
   logic train_done, train_error, odt_active, zq_done;
   logic mpc_zq_start, mpc_dll_reset, mpc_ecs;
   logic init_done, issue_zq, issue_training;
+
+
+
 
   logic [15:0] row_decoded;
   logic row_decoded_valid;
@@ -61,19 +73,32 @@ module ddr5_sdram_sanity #(
   logic wr_fifo_valid, wr_fifo_clear;
   logic rd_fifo_valid, rd_fifo_full;
 
+
+
+
+
+
+
   logic [5:0] wr_beat;
+
+
   logic auto_precharge_event;
   logic [4:0] auto_precharge_bank;
   logic ap_active_q;
   logic [4:0] ap_bank_q;
 
+
+
+
+
+
   logic issue_zq_r;
   logic zq_trigger;
-
   always_ff @(posedge ck_t or negedge reset_n)
     if (!reset_n) issue_zq_r <= 1'b0;
     else          issue_zq_r <= issue_zq;
   assign zq_trigger = issue_zq && !issue_zq_r;
+
 
   logic clock_pair_error, row_state_error;
   assign clock_pair_error = (ck_t == ck_c);
@@ -81,18 +106,30 @@ module ddr5_sdram_sanity #(
                             (open_row[bank_id] != rowbuf_open[bank_id]);
   assign bank_id = map_bank;
 
+
+
+
   logic [7:0] dq_rx_data, dq_tx_data;
   logic dq_rx_valid, dq_rx_dqs;
   logic dq_drv_oe, dq_drv_dqs_t, dq_drv_dqs_c, dq_drv_dqs_oe;
   logic io_tx_enable, io_rx_enable;
-  logic phy_tx_valid, phy_rx_valid, phy_dqs_sample;
+  logic phy_tx_valid, phy_rx_valid, phy_dqs_sample, phy_dqs_en;
   logic [7:0] phy_tx_data, phy_rx_data;
   logic [7:0] dq_sample;
+  logic dqs_preamble_en;
+  // Assert DQS preamble 1 clock cycle before data becomes valid (DDR5 preamble = 2 UI LOW)
+  assign dqs_preamble_en = read_active && (read_delay == 6'd1);
+
+
+
 
   ddr5_cmd_capture u_cmd_capture (
     .ck(ck_t), .reset_n(reset_n), .cs_n(cs_n), .ca(ca), .mode_2n(mode_2n),
     .pair_valid(pair_valid), .ca1(ca1), .ca2(ca2), .cs1(cs1), .cs2(cs2)
   );
+
+
+
 
   ddr5_command_decoder u_command_decoder (
     .ca1(ca1), .ca2(ca2), .cs1(cs1), .cs2(cs2),
@@ -102,10 +139,17 @@ module ddr5_sdram_sanity #(
     .partial_write(), .mpc_op(mpc_op), .vref_op(), .pre_mode()
   );
 
+
+
+
   ddr5_address_map u_address_map (
     .bg_i(bg), .ba_i(ba), .row_i(row), .col_i(col),
     .bank_o(map_bank), .bg_o(map_bg), .ba_o(map_ba), .row_o(map_row), .col_o(map_col)
   );
+
+
+
+
 
   ddr5_timing_manager #(
     .T_RCD(T_RCD), .T_RP(T_RP), .T_RAS(T_RAS), .T_RC(T_RC),
@@ -130,6 +174,9 @@ module ddr5_sdram_sanity #(
     .illegal_act(), .illegal_rd(), .illegal_wr(), .illegal_pre()
   );
 
+
+
+
   ddr5_bank_controller u_bank_controller (
     .ck(ck_t), .reset_n(reset_n),
     .act_valid(pair_valid && cmd_valid && (cmd == CMD_ACT) && legal_act && row_decoded_valid),
@@ -141,6 +188,9 @@ module ddr5_sdram_sanity #(
     .auto_precharge_bank(auto_precharge_bank), .active(active), .open_row(open_row),
     .act_legal(), .pre_legal()
   );
+
+
+
 
   ddr5_row_buffer u_row_buffer (
     .ck(ck_t), .reset_n(reset_n),
@@ -154,10 +204,16 @@ module ddr5_sdram_sanity #(
     .open_row(rowbuf_open)
   );
 
+
+
+
   ddr5_row_decoder u_row_decoder (
     .row_addr(map_row), .row_valid(legal_act),
     .selected_row(row_decoded), .selected_valid(row_decoded_valid)
   );
+
+
+
 
   ddr5_column_address_latch u_column_latch (
     .ck(ck_t), .reset_n(reset_n),
@@ -172,6 +228,9 @@ module ddr5_sdram_sanity #(
     .decoded_col(col_decoded)
   );
 
+
+
+
   ddr5_mode_register_file u_mode_register_file (
     .ck(ck_t), .reset_n(reset_n),
     .wr_valid(pair_valid && cmd_valid && (cmd == CMD_MRW)),
@@ -185,15 +244,26 @@ module ddr5_sdram_sanity #(
     .mr32_odt(mr32), .mr33_odt(mr33)
   );
 
+
+
+
   ddr5_burst_controller u_burst_controller (
     .start_col(col_decoded), .burst_mode(bl_mode), .read_mode(read_active),
     .enable_bl32(ENABLE_BL32), .beat(beat), .burst_col(burst_col),
     .burst_done(burst_done)
   );
 
+
+
+
+
   assign mem_col = mem_re ? map_col : col_latched;
   assign mem_re  = pair_valid && cmd_valid && !self_refresh && !power_down && init_done &&
                    ((cmd == CMD_RD) || (cmd == CMD_RDA)) && legal_rd && active[bank_id];
+
+
+
+
 
   ddr5_memory_array #(
     .MODEL_BANKS(NUM_BANKS), .MODEL_ROWS(64), .MODEL_COLS(64)
@@ -203,6 +273,8 @@ module ddr5_sdram_sanity #(
     .write_data(write_merged), .write_ecc(16'h0000),
     .read_data(mem_read),      .read_ecc()
   );
+
+
 
   ddr5_read_fifo u_read_fifo (
     .ck(ck_t), .reset_n(reset_n),
@@ -214,8 +286,13 @@ module ddr5_sdram_sanity #(
 
   ddr5_read_data_path u_read_data_path (
     .data_i(read_fifo_data), .beat_i(beat),
+    .burst_col_i(burst_col[3:0]),
     .valid_i(read_active && (read_delay == 0) && rd_fifo_valid), .data_o(read_byte)
   );
+
+
+
+
 
   ddr5_write_fifo u_write_fifo (
     .ck(ck_t), .reset_n(reset_n), .clear(wr_fifo_clear), .beat_valid(phy_rx_valid),
@@ -228,11 +305,15 @@ module ddr5_sdram_sanity #(
     .valid_i(1'b0), .dm_n(dm_n), .data_o(write_merged)
   );
 
+
+
+
   ddr5_phy_digital u_phy_digital (
-    .tx_valid_i(read_active && (read_delay == 0)), .tx_data_i(read_byte),
+    .tx_valid_i(read_active && (read_delay == 0) && rd_fifo_valid), .tx_data_i(read_byte),
     .rx_valid_i(dq_rx_valid), .rx_data_i(dq_rx_data), .dqs_i(dq_rx_dqs),
     .read_preamble(2'd1), .write_preamble(2'd2),
     .tx_valid_o(phy_tx_valid), .tx_data_o(phy_tx_data),
+    .dqs_en_o(phy_dqs_en),
     .rx_valid_o(phy_rx_valid), .rx_data_o(phy_rx_data), .dqs_sample_o(phy_dqs_sample)
   );
 
@@ -250,7 +331,8 @@ module ddr5_sdram_sanity #(
 
   ddr5_dq_driver u_dq_driver (
     .ck(ck_t), .reset_n(reset_n), .tx_enable(io_tx_enable), .tx_data(phy_tx_data),
-    .dqs_enable(io_tx_enable), .dq_o(dq_tx_data), .dq_oe(dq_drv_oe),
+    .dqs_preamble(dqs_preamble_en), .dqs_enable(io_tx_enable),
+    .dq_o(dq_tx_data), .dq_oe(dq_drv_oe),
     .dqs_t_o(dq_drv_dqs_t), .dqs_c_o(dq_drv_dqs_c), .dqs_oe(dq_drv_dqs_oe)
   );
 
@@ -259,6 +341,10 @@ module ddr5_sdram_sanity #(
   assign dqs_t     = dq_drv_dqs_oe ? dq_drv_dqs_t : 1'bz;
   assign dqs_c     = dq_drv_dqs_oe ? dq_drv_dqs_c : 1'bz;
   assign dq_sample = dq;
+
+
+
+
 
   ddr5_refresh_controller #(.TREFI(T_REFI1), .TRFC(T_RFC1)) u_refresh_controller (
     .ck(ck_t), .reset_n(reset_n),
@@ -313,6 +399,10 @@ module ddr5_sdram_sanity #(
     .odt_active(odt_active), .zq_done(zq_done), .vrefca(), .vrefcs(), .vrefdq()
   );
 
+
+
+
+
   ddr5_alert_controller u_alert_controller (
     .ck(ck_t), .reset_n(reset_n),
     .crc_error(1'b0),
@@ -320,6 +410,9 @@ module ddr5_sdram_sanity #(
     .training_error(train_error),
     .alert_n(alert_n)
   );
+
+
+
 
 
   always_ff @(posedge ck_t or negedge reset_n) begin
@@ -388,3 +481,4 @@ module ddr5_sdram_sanity #(
   assign auto_precharge_bank  = ap_bank_q;
 
 endmodule
+
