@@ -1,0 +1,11 @@
+2 7 uvm_pkg 4 fast 48 /opt/Siemens/questaone/2026.2/questasim/uvm-1.1d 1 0 26771456 0 136476 0
+2 14 questa_uvm_pkg 4 fast 48 /opt/Siemens/questaone/2026.2/questasim/uvm-1.1d 1 0 1480704 26771456 7313 0
+2 12 ddr5_seq_pkg 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 7543808 26771456 19177 0
+2 16 ddr5_top_sv_unit 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 0 30344192 0 0
+1 14 ddr5_agent_pkg 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 3329024 30344192 11573 0
+1 12 ddr5_env_pkg 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 734208 32211968 3655 0
+1 13 ddr5_test_pkg 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 2020352 32867328 3500 0
+1 8 ddr5_pkg 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 131072 33653760 777 0
+2 14 ddr5_interface 5 synth 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 0 30344192 0 0
+2 14 ddr5_interface 7 fast__2 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 262144 30344192 1545 0
+1 8 ddr5_top 4 fast 38 /home/parikshith/ddr_crc/DDR5/sim/work 1 0 0 33784832 67 0

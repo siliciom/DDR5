@@ -1,0 +1,40 @@
+<!-- THIS IS TOOL GENERATED SESSION FILE. PLEASE DO NOT MODIFY THIS -->
+<!DOCTYPE visualizer_session>
+<session version="3" skip_do_file="0">
+ <app argc="5">
+  <argv pos="0" value="visualizer"/>
+  <argv pos="1" value="+wavefile+/home/parikshith/ddr_crc/DDR5/sim/results/ddr5_test_corrupt_crc/qwave.db"/>
+  <argv pos="2" value="+viswave"/>
+  <argv pos="3" value="+read_viswave_info"/>
+  <argv pos="4" value="+genDesignOMFromWave"/>
+ </app>
+ <window_config>
+  <expanded_mode enabled="false"/>
+  <dockareas bottom="608" left="629" right="629" top="0"/>
+  <taborder left="structure+" right="variables+"/>
+  <activetab left="structure" right="variables"/>
+  <window geometry="AdnQywADAAAAAAAAAAAAPAAAAnQAAAJsAAAAAAAAADwAAAJ0AAACbAAAAAAAAAAABQAAAAAAAAAAPAAAAnQAAAJs" windowstate="" type="structure" dock_location="left" undocked="0" visible="1"/>
+  <window geometry="AdnQywADAAAAAAKLAAAAPAAABP8AAAJsAAACiwAAADwAAAT/AAACbAAAAAAAAAAABQAAAAKLAAAAPAAABP8AAAJs" windowstate="AAAA/wAAAAD9AAAAAAAAAnUAAAH4AAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAQAAAAaAGYAaQBsAHQAZQByAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAAAAAAAAAABYAdwBhAHYAZQBUAG8AbwBsAEIAYQByAQAAAGv/////AAAAAAAAAAAAAAAYAGYAbwByAGMAZQBUAG8AbwBsAEIAYQByAQAAAQL/////AAAAAAAAAAAAAAAcAEYAaQBsAHQAZQByAFQAbwBvAGwAQgBhAHIAMgEAAAFG/////wAAAAAAAAAA" type="variables" dock_location="right" undocked="0" visible="1"/>
+  <window geometry="AdnQywADAAAAAAAAAAAAFAAABP8AAAKcAAAAAAAAABQAAAT/AAACnAAAAAAAAAAABQAAAAAAAAAAFAAABP8AAAKc" windowstate="AAAA/wAAAAD9AAAAAwAAAAAAAAJ1AAACMfwCAAAAAfsAAAASAHMAdAByAHUAYwB0AHUAcgBlAQAAADwAAAIxAAAAWwD///8AAAABAAACdQAAAjH8AgAAAAH7AAAAEgB2AGEAcgBpAGEAYgBsAGUAcwEAAAA8AAACMQAAAFsA////AAAAAwAABQAAAAHL/AEAAAAB/AAAAAAAAAUAAAAAAAD////6AAAAAQEAAAAC+wAAABQAdAByAGEAbgBzAGMAcgBpAHAAdAAAAAAA/////wAAAGIA////+wAAACgAVwBhAHYAZQAwAF8AdwBhAHYAZQBGAG8AcgBtAFcAaQBuAEMAbABzAgAAAAAAAAAXAAAFAAAAArkAAAAAAAACMQAAAAQAAAAEAAAACAAAAAj8AAAAAQAAAAIAAAAEAAAAKABNAGEAaQBuAF8ASABpAHMAdABvAHIAeQBfAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAAAAAAAAAACQAUgBUAEwAXwBXAGkAbgBkAG8AdwBfAFQAbwBvAGwAQgBhAHIBAAAAlv////8AAAAAAAAAAAAAADYARwBJAEQAXwBTAHIAYwBWAGkAZQB3AF8ATwBwAHQAaQBvAG4AcwBfAFQAbwBvAGwAQgBhAHIBAAAA2v////8AAAAAAAAAAAAAAEYARwBJAEQAXwBNAGEAaQBuAFMAcgBjAFcAaQBuAGQAbwB3AF8AVABpAG0AZQBTAGMAYQBsAGUAXwBUAG8AbwBsAEIAYQByAQAAAQj/////AAAAAAAAAAA=" type="rtl" dock_location="right" undocked="0" visible="1"/>
+  <window geometry="AdnQywADAAAAAAAAAAAAogAABK8AAAKgAAAAAAAAAKIAAASvAAACoAAAAAAAAAAABQAAAAAAAAAAogAABK8AAAKg" windowstate="" type="transcript" dock_location="bottom" undocked="0" visible="0"/>
+  <window geometry="" windowstate="" type="wave" dock_location="bottom" undocked="1" visible="0"/>
+ </window_config>
+ <wave_file_mgr>
+  <waveFile tagName="F0" fileName="/home/parikshith/ddr_crc/DDR5/sim/results/ddr5_test_corrupt_crc/qwave.db" waveType="0"/>
+ </wave_file_mgr>
+ <gui>
+  <main_window visible="1"/>
+  <watchTower_cur_setting curRadix="4" curDisplayTimeUnit="-12" customDisplayTimeUnitListStr="" curActiveWaveFile="F0" curDisplayTimeUnitStr="1ps">
+   <curTime lowtime="341073" hightime="0"/>
+  </watchTower_cur_setting>
+  <structure selection="ddr5_top.vif"/>
+  <variables UPF="0" CA="0"/>
+  <custom_menus>
+   <tcl_commands/>
+  </custom_menus>
+ </gui>
+ <wave_mgr sync_time_range="0"/>
+ <mem_mgr/>
+ <windows/>
+ <dut selection="ddr5_top.vif"/>
+</session>

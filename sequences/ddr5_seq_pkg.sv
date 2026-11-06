@@ -3,9 +3,13 @@
    import uvm_pkg::*;
    `include "uvm_macros.svh"
    `include "../config/ddr5_defines.sv"
+   `include "../config/ddr5_crc.sv"
    `include "ddr5_seq_item.sv"
    `include "ddr5_seq.sv"
    `include "ddr5_seq_x8.sv"
+
+   `include "ddr5_seq_crc.sv"
+   `include "ddr5_seq_corrupt_crc.sv" 
  
   `include "ddr5_mul_conseq_wr_rd_db_x8_seq.sv"
   `include  "ddr5_mul_nonconseq_wr_rd_db_seq.sv"

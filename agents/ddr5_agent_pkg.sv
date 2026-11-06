@@ -7,6 +7,7 @@ package ddr5_agent_pkg;
 
    `include "../config/ddr5_timingpar.sv"
    `include "../config/ddr5_defines.sv"
+   `include "../config/ddr5_crc.sv"
    `include "ddr5_sequencer.sv"
    `include "ddr5_driver.sv"
    `include "ddr5_monitor.sv"

@@ -5,7 +5,11 @@ class ddr5_scoreboard extends uvm_scoreboard;
     `uvm_component_utils(ddr5_scoreboard)
  
     uvm_analysis_imp #(ddr5_seq_item, ddr5_scoreboard) sb_port;
- 
+
+    
+   virtual ddr5_interface vif;
+  
+   bit crc_corrupt_test_en = 1'b1;
   
 
     bit [`DATA_WIDTH-1:0] mem
@@ -42,6 +46,8 @@ class ddr5_scoreboard extends uvm_scoreboard;
 
 	 super.build_phase(phase);
 
+	 if (!uvm_config_db#(virtual ddr5_interface)::get(this, "", "ddr5_interface", vif))`uvm_fatal("DDR5_SB", "Virtual interface not configured")
+
 	 if (!uvm_config_db#(realtime)::get(this, "", "tCK", tCK))
 
     `uvm_fatal("DDR5_SB", "tCK not configured")
@@ -58,6 +64,22 @@ class ddr5_scoreboard extends uvm_scoreboard;
         sb_port = new("sb_port", this);
 
     endfunction
+
+  bit [7:0] write_crc [4];
+  bit [7:0] read_crc  [4];
+  bit        crc_pass;
+  bit [15:0] write_crc_ui17;
+  bit [15:0] write_crc_ui18;
+  logic [15:0] read_crc_ui17;
+  logic [15:0] read_crc_ui18;
+  bit [63:0] crc_data;
+  bit [7:0]  expected_crc [4];
+  bit [15:0] expected_crc_ui17;
+  bit [15:0] expected_crc_ui18;
+  bit [3:0] crc_nibble;
+  bit crc_mismatch; 
+  logic [7:0] calculated_crc;
+  logic [7:0] received_crc;
  
  
     // Compare Expected vs Actual
@@ -408,27 +430,25 @@ endfunction
     int wr_preamble_len;
 
     int burst_limit;
+    
+    int burst_start;
 
-    case (seq.bl)
+    if (seq.crc_en) begin
 
-      BL16     : burst_limit = 16;
+    write_crc_ui17 = seq.dq_burst[16];
+    write_crc_ui18 = seq.dq_burst[17];
 
-      BC8_OTF  : burst_limit = (seq.ca5 == 1'b0) ? 8 : 16;
-
-      BL32     : burst_limit = 32;
-
-      BL32_OTF : burst_limit = (seq.ca5 == 1'b0) ? 32 : 16;
-
-      default  : burst_limit = 16;
-
-    endcase
-
-    `uvm_info("SB_BURST",
-      $sformatf("BL=%s CA5=%0b BURST_LIMIT=%0d",
-            seq.bl.name(),
-            seq.ca5,
-            burst_limit),
-      UVM_LOW)
+    `uvm_info("SB_WRITE_ENTRY",
+        $sformatf("CRC ENABLED: UI17=%016b UI18=%016b",
+                  write_crc_ui17, write_crc_ui18),
+        UVM_LOW)
+end
+else begin
+    `uvm_info("SB_WRITE_ENTRY",
+        $sformatf("CRC DISABLED OR NOT BL16: CRC_EN=%0b BL=%s",
+                  seq.crc_en, seq.bl.name()),
+        UVM_LOW)
+end
  
  
     if (!bank_active[seq.bg][seq.ba]) begin
@@ -441,6 +461,17 @@ endfunction
  
  
     row = active_row[seq.bg][seq.ba];
+
+    burst_limit = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0)) ? 8 : 16;
+
+    burst_start = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0) &&
+               (seq.col[3] == 1'b1)) ? 8 : 0;
+
+    `uvm_info("SB_BURST",
+      $sformatf("WRITE BL=%s CA5=%0b COL=%0d BC8_UPPER=%0b BURST_LIMIT=%0d",
+              seq.bl.name(), seq.ca5, seq.col,
+              (burst_start == 8), burst_limit),
+        UVM_LOW)
  
     `uvm_info("SCOREBOARD", $sformatf("%s : BG=%0d BA=%0d ROW=%0d COL=%0d", cmd_name, seq.bg, seq.ba, row, seq.col), UVM_LOW)
  
@@ -678,32 +709,99 @@ else begin
 end   
 
     if (wr_preamble_valid && wr_dqs_valid) begin
+ 
+        for (int i = 0; i < burst_limit; i++) begin
+ 
+            col_addr = seq.col + i;
 
-    for (int i = 0; i < burst_limit; i++) begin
+            `uvm_info("SB_WRITE",
+              $sformatf("WRITE COL=%0d BEAT[%0d] DQ=%h",
+               col_addr, i + burst_start, seq.dq_burst[i + burst_start]),
+              UVM_LOW)
+ 
+            dm_check(seq,row,col_addr,i+burst_start);
+ 
+        end
 
-        int disp_indx;
+// ---------------------------------------------
+// DDR5 WRITE CRC CHECK
+// ---------------------------------------------
 
-        col_addr = seq.col + i;
+if (seq.crc_en && (seq.bl == BL16)) begin
 
-        disp_indx = i;
+    crc_mismatch = 1'b0;
 
-        if (seq.bc8_upper_half)
-          disp_indx = i + 8;
-        else if (seq.bl32_upper_half)
-          disp_indx = i + 16;
+    // Capture CRC received by the monitor
+    write_crc_ui17 = seq.dq_burst[16];
+    write_crc_ui18 = seq.dq_burst[17];
 
-        dm_check(seq,row,col_addr,i);
+    `uvm_info("DDR5_SB_CRC",
+        $sformatf("RECEIVED UI17=%016b UI18=%016b",
+                  write_crc_ui17, write_crc_ui18),
+        UVM_LOW)
 
-          `uvm_info("SB_COL",
-            $sformatf("BEAT=%0d COL=%0d DQ=%0h",
-                    disp_indx,
-                    col_addr,
-                    seq.dq_burst[i]),
-            UVM_LOW)
+    // Calculate and compare CRC for each 4-bit lane
+    for (int n = 0; n < (`DATA_WIDTH / 4); n++) begin
 
+        crc_data = '0;
+
+        // Reconstruct the 64-bit CRC input from 16 data UIs
+        for (int i = 0; i < 16; i++) begin
+            crc_data[(i * 4) +: 4] =
+                seq.dq_burst[i][(n * 4) +: 4];
+        end
+
+        // Independently calculate expected CRC
+        calculated_crc = ddr5_crc8_64(crc_data, 1'b0);
+
+        // Extract CRC received from monitor
+        received_crc = {
+            write_crc_ui18[(n * 4) +: 4],
+            write_crc_ui17[(n * 4) +: 4]
+        };
+
+        // Compare calculated CRC with received CRC
+        if (received_crc !== calculated_crc) begin
+
+            crc_mismatch = 1'b1;
+
+            `uvm_error("DDR5_CRC_MISMATCH",
+                $sformatf(
+                    "LANE=%0d EXPECTED=%02h RECEIVED=%02h",
+                    n, calculated_crc, received_crc
+                ))
+        end
+        else begin
+
+            `uvm_info("DDR5_CRC_MATCH",
+                $sformatf(
+                    "LANE=%0d EXPECTED=%02h RECEIVED=%02h",
+                    n, calculated_crc, received_crc
+                ),
+                UVM_LOW)
         end
 
     end
+
+    // ALERT_n generation
+    if (crc_mismatch) begin
+        vif.alert_n = 1'b0;
+
+        `uvm_error("DDR5_ALERT",
+            "CRC MISMATCH - ALERT_n ASSERTED LOW")
+    end
+    else begin
+        vif.alert_n = 1'b1;
+
+        `uvm_info("DDR5_ALERT",
+            "CRC MATCH - ALERT_n HIGH",
+            UVM_LOW)
+    end
+
+end 
+ 
+    end
+
     else begin
  
         `uvm_error("DDR5_SB", $sformatf("%s DATA NOT STORED - INVALID PREAMBLE BG=%0d BA=%0d ROW=%0d COL=%0d", cmd_name, seq.bg, seq.ba, row, seq.col))
@@ -774,30 +872,8 @@ function automatic bit read_common(
     int rd_preamble_len;
 
     int burst_limit;
-
-    case(seq.bl)
-
-      BL16     : burst_limit = 16;
-
-      BC8_OTF  : burst_limit = (seq.ca5 == 1'b0) ? 8 : 16;
-
-      BL32     : burst_limit = 32;
-
-      BL32_OTF : burst_limit = (seq.ca5 == 1'b0) ? 32 : 16;
-
-      default  : burst_limit = 16;
-
-    endcase
-
-    `uvm_info("SB_READ_BURST",
-      $sformatf("BL=%s CA5=%0b COL=%0d BC8_UPPER=%0b BL32_UPPER=%0b BURST_LIMIT=%0d",
-            seq.bl.name(),
-            seq.ca5,
-            seq.col,
-            seq.bc8_upper_half,
-            seq.bl32_upper_half,
-            burst_limit),
-      UVM_LOW)
+    
+    int burst_start;
  
  
     if (!bank_active[seq.bg][seq.ba]) begin
@@ -810,6 +886,17 @@ function automatic bit read_common(
  
  
     row = active_row[seq.bg][seq.ba];
+
+    burst_limit = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0)) ? 8 : 16;
+
+    burst_start = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0) &&
+                   (seq.col[3] == 1'b1)) ? 8 : 0;
+
+    `uvm_info("SB_READ_BURST",
+        $sformatf("READ BL=%s CA5=%0b COL=%0d BC8_UPPER=%0b BURST_LIMIT=%0d",
+              seq.bl.name(), seq.ca5, seq.col,
+              (burst_start == 8), burst_limit),
+        UVM_LOW)
  
     `uvm_info("SCOREBOARD", $sformatf("%s : BG=%0d BA=%0d ROW=%0d COL=%0d", cmd_name, seq.bg, seq.ba, row, seq.col), UVM_LOW)
  
@@ -1011,26 +1098,21 @@ end
     if (rd_preamble_valid && rd_dqs_valid) begin
  
         for (int i = 0; i < burst_limit; i++) begin
-          
-          int disp_indx;
  
-          col_addr = seq.col + i;
-
-          disp_indx = i;
-
-          if (seq.bc8_upper_half)
-            disp_indx = i + 8;
-          else if (seq.bl32_upper_half)
-            disp_indx = i + 16;
-
-            `uvm_info("SB_COL", $sformatf("READ BEAT=%0d COL=%0d DQ=%0d", disp_indx, col_addr, seq.dq_burst[i]), UVM_LOW)
+            col_addr = seq.col + i;
  
  
             if (mem[seq.bg][seq.ba][row].exists(col_addr)) begin
  
                 expected = mem[seq.bg][seq.ba][row][col_addr];
+
+                `uvm_info("SB_READ",
+              $sformatf("READ COL=%0d BEAT[%0d] GOT=%h EXPECTED=%h",
+                col_addr, i + burst_start,
+                seq.dq_burst[i + burst_start], expected),
+              UVM_LOW)
  
-                compare(seq.bg,seq.ba,row,col_addr,disp_indx,seq.dq_burst[i],expected);
+                compare(seq.bg,seq.ba,row,col_addr,i,seq.dq_burst[i+burst_start],expected);
  
             end
 
@@ -1041,6 +1123,104 @@ end
             end
  
         end
+	// ---------------------------------------------
+// DDR5 READ CRC CHECK
+// ---------------------------------------------
+
+if (seq.crc_en && (seq.bl == BL16)) begin
+
+    crc_mismatch = 1'b0;
+
+    // Capture CRC received from READ data burst
+    read_crc_ui17 = seq.dq_burst[16];
+    read_crc_ui18 = seq.dq_burst[17];
+
+    `uvm_info("DDR5_READ_CRC",
+        $sformatf("RECEIVED UI17=%016b UI18=%016b",
+                  read_crc_ui17, read_crc_ui18),
+        UVM_LOW)
+
+    // Check for unknown values in the 16 data UIs
+    for (int i = 0; i < 16; i++) begin
+        if ($isunknown(seq.dq_burst[i]))
+            crc_mismatch = 1'b1;
+    end
+
+    // Check received CRC values
+    if ($isunknown(read_crc_ui17) ||
+        $isunknown(read_crc_ui18))
+        crc_mismatch = 1'b1;
+
+    if (crc_mismatch) begin
+
+        `uvm_error("DDR5_READ_CRC_FAIL",
+            "READ CRC CHECK FAILED: UNKNOWN DATA OR CRC")
+
+    end
+    else begin
+
+        // Calculate and compare CRC for each 4-bit lane
+        for (int n = 0; n < (`DATA_WIDTH / 4); n++) begin
+
+            crc_data = '0;
+
+            // Reconstruct CRC input from 16 READ data UIs
+            for (int i = 0; i < 16; i++) begin
+                crc_data[(i * 4) +: 4] =
+                    seq.dq_burst[i][(n * 4) +: 4];
+            end
+
+            // Calculate expected CRC
+            calculated_crc = ddr5_crc8_64(crc_data, 1'b0);
+
+            // UI17 = lower nibble
+            // UI18 = upper nibble
+            received_crc = {
+                read_crc_ui18[(n * 4) +: 4],
+                read_crc_ui17[(n * 4) +: 4]
+            };
+
+            // Compare calculated and received CRC
+            if (received_crc !== calculated_crc) begin
+
+                crc_mismatch = 1'b1;
+
+                `uvm_error("DDR5_READ_CRC_FAIL",
+                    $sformatf(
+                        "LANE=%0d EXPECTED=%02h RECEIVED=%02h",
+                        n, calculated_crc, received_crc))
+
+            end
+            else begin
+
+                `uvm_info("DDR5_READ_CRC_PASS",
+                    $sformatf(
+                        "LANE=%0d CRC=%02h",
+                        n, calculated_crc),
+                    UVM_LOW)
+
+            end
+
+        end
+
+        if (!crc_mismatch)
+            `uvm_info("DDR5_READ_CRC",
+                "READ CRC CHECK PASSED",
+                UVM_LOW)
+        else
+            `uvm_error("DDR5_READ_CRC",
+                "READ CRC CHECK FAILED")
+
+    end
+
+end
+else if (!seq.crc_en) begin
+
+    `uvm_info("DDR5_READ_CRC",
+        "CRC DISABLED: SKIPPING READ CRC CHECK",
+        UVM_LOW)
+
+end
  
     end
 

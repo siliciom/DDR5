@@ -1,0 +1,82 @@
+# Current time Wed Nov  4 15:08:36 2026
+# Program = hdlclient
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = acf2ea31c1b38fb374fb3a1bacfd19c0
+# Current time Wed Nov  4 15:08:36 2026
+# Visualizer Stack Trace
+# Program = hdlclient
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = acf2ea31c1b38fb374fb3a1bacfd19c0
+# lib_addresses = libc.so.6=0x000076b575400000,libQt5Core.so.5=0x000076b575c00000,libQt5XcbQpa.so.5=0x000076b5756bc000,libQt5Widgets.so.5=0x000076b576c00000,libQt5Gui.so.5=0x000076b576400000
+# End of Stack Trace
+
+#  0 0x000076b5754ac802 '<unknown (@0x76b5754ac802)>'
+#  1 0x000076b5754a030c '<unknown (@0x76b5754a030c)>'
+#  2 0x000076b5754a06e7 '<unknown (@0x76b5754a06e7)>'
+#  3 0x000076b5754a3382 '<unknown (@0x76b5754a3382)>'
+#  4 0x000076b575cfc288 '<unknown (@0x76b575cfc288)>'
+#  5 0x000076b575cfc367 '<unknown (@0x76b575cfc367)>'
+#  6 0x000000000254b858 '<unknown (@0x254b858)>'
+#  7 0x000000000254974f '<unknown (@0x254974f)>'
+#  8 0x000000000254e976 '<unknown (@0x254e976)>'
+#  9 0x000000000210a5df '<unknown (@0x210a5df)>'
+# 10 0x000000000210dc96 '<unknown (@0x210dc96)>'
+# 11 0x000000000210dd4f '<unknown (@0x210dd4f)>'
+# 12 0x000000000210ddb1 '<unknown (@0x210ddb1)>'
+# 13 0x00000000021ddace '<unknown (@0x21ddace)>'
+# 14 0x000076b5754485e1 '<unknown (@0x76b5754485e1)>'
+# 15 0x000076b5754486be '<unknown (@0x76b5754486be)>'
+# 16 0x000076b5756ec98d '<unknown (@0x76b5756ec98d)>'
+# 17 0x000076b575719fcc '<unknown (@0x76b575719fcc)>'
+# 18 0x000076b575ee3cab '<unknown (@0x76b575ee3cab)>'
+# 19 0x000076b576f97df2 '<unknown (@0x76b576f97df2)>'
+# 20 0x00000000019472a8 '<unknown (@0x19472a8)>'
+# 21 0x00000000019486db '<unknown (@0x19486db)>'
+# 22 0x000076b575f192fd '<unknown (@0x76b575f192fd)>'
+# 23 0x000076b576e91a02 '<unknown (@0x76b576e91a02)>'
+# 24 0x000076b576e91c2a '<unknown (@0x76b576e91c2a)>'
+# 25 0x000076b576e93700 '<unknown (@0x76b576e93700)>'
+# 26 0x000076b576e93913 '<unknown (@0x76b576e93913)>'
+# 27 0x000076b576de3c5e '<unknown (@0x76b576de3c5e)>'
+# 28 0x000076b576da4e8f '<unknown (@0x76b576da4e8f)>'
+# 29 0x000076b576dac349 '<unknown (@0x76b576dac349)>'
+# 30 0x000076b575ee512a '<unknown (@0x76b575ee512a)>'
+# 31 0x000076b576daaee0 '<unknown (@0x76b576daaee0)>'
+# 32 0x000076b576dfc123 '<unknown (@0x76b576dfc123)>'
+# 33 0x000076b576dff1e5 '<unknown (@0x76b576dff1e5)>'
+# 34 0x000076b576da4e8f '<unknown (@0x76b576da4e8f)>'
+# 35 0x000076b575ee512a '<unknown (@0x76b575ee512a)>'
+# 36 0x000076b576567cf7 '<unknown (@0x76b576567cf7)>'
+# 37 0x000076b57653f13c '<unknown (@0x76b57653f13c)>'
+# 38 0x000076b575719fd3 '<unknown (@0x76b575719fd3)>'
+# 39 0x000076b575ee3cab '<unknown (@0x76b575ee3cab)>'
+# 40 0x000076b576f97df2 '<unknown (@0x76b576f97df2)>'
+# 41 0x00000000016ececb '<unknown (@0x16ececb)>'
+# 42 0x0000000001714a7b '<unknown (@0x1714a7b)>'
+# 43 0x000076b575f192fd '<unknown (@0x76b575f192fd)>'
+# 44 0x000076b576d9ee72 '<unknown (@0x76b576d9ee72)>'
+# 45 0x000076b576da1824 '<unknown (@0x76b576da1824)>'
+# 46 0x000076b576f17d62 '<unknown (@0x76b576f17d62)>'
+# 47 0x000076b576f1f3d1 '<unknown (@0x76b576f1f3d1)>'
+# 48 0x000076b576de3c5e '<unknown (@0x76b576de3c5e)>'
+# 49 0x000076b576da4e8f '<unknown (@0x76b576da4e8f)>'
+# 50 0x000076b576dac349 '<unknown (@0x76b576dac349)>'
+# 51 0x000076b575ee512a '<unknown (@0x76b575ee512a)>'
+# 52 0x000076b576daaee0 '<unknown (@0x76b576daaee0)>'
+# 53 0x000076b576dfcc50 '<unknown (@0x76b576dfcc50)>'
+# 54 0x000076b576dff1e5 '<unknown (@0x76b576dff1e5)>'
+# 55 0x000076b576da4e8f '<unknown (@0x76b576da4e8f)>'
+# 56 0x000076b575ee512a '<unknown (@0x76b575ee512a)>'
+# 57 0x000076b576567cf7 '<unknown (@0x76b576567cf7)>'
+# 58 0x000076b57653f13c '<unknown (@0x76b57653f13c)>'
+# 59 0x000076b575719fd3 '<unknown (@0x76b575719fd3)>'
+# 60 0x000076b575ee3cab '<unknown (@0x76b575ee3cab)>'
+# 61 0x000000000256092d '<unknown (@0x256092d)>'
+# 62 0x0000000002f2eb5b '<unknown (@0x2f2eb5b)>'
+# 63 0x0000000002eefe4c '<unknown (@0x2eefe4c)>'

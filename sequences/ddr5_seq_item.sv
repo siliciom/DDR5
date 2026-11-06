@@ -211,7 +211,7 @@ class ddr5_seq_item extends uvm_sequence_item;
 
   rand bit dm;
 
-  rand bit ap_n; //Auto precharge pin
+   bit ap_n = 1'b1; //Auto precharge pin
 
   rand bit [7:0]mra;
 
@@ -270,13 +270,21 @@ bit bl32_upper_half;
 
 //data mask for x16
 
-rand bit dml_burst[16];
+rand bit dml_burst[18];
 
-rand bit dmu_burst[16];
+rand bit dmu_burst[18];
  
 //Data mask for x8
 
 rand bit dm_burst[16];
+
+bit crc_corrupt_en;
+
+bit alert_n_sample;
+
+bit [`DATA_WIDTH-1:0] crc_dq_17;
+
+bit [`DATA_WIDTH-1:0] crc_dq_18;
 
    constraint c1 {soft reset_n == 1'b1;}
   // constraint c1 {soft foreach (dm_burst[i])

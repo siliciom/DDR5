@@ -40,4 +40,7 @@ package ddr5_test_pkg;
    `include "ddr5_write_DM_test_x16.sv"
    `include "ddr5_read_AP_test_x8.sv"
 
+   `include "ddr5_test_crc.sv"
+   `include "ddr5_test_corrupt_crc.sv"
+
 endpackage

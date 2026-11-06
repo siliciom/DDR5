@@ -20,8 +20,48 @@ if {$testname == "ddr5_test"} {
 
 
 } elseif {$testname == "ddr5_tFAW_bank_1600_test"} {
+    
+    set comp_opts "+define+DDR_X8"
 
 } elseif {$testname == "ddr5_tFAW_4bank_1600_test"} {
+    
+    set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_tFAW_4bank_2400_test"} {
+    
+    set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_tFAW_4bank_2800_test"} {
+    
+    set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_tFAW_4bank_3200_test"} {
+    
+    set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_all_cmd_fsm_test"} {
+    
+   set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_bl16_bc8otf_wap_1600_test"} {
+    
+   set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_bl16_bc8otf_wap_2400_test"} {
+    
+   set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_bl16_bc8otf_wap_2800_test"} {
+    
+   set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_bl16_bc8otf_wap_3200_test"} {
+    
+   set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_mul_wr_bl16_otf_bc8_1600_test"} {
+    
+   set comp_opts "+define+DDR_X8"
 
 } elseif {$testname == "ddr5_mul_conseq_wr_rd_db_x8_test"} {
 
@@ -100,20 +140,51 @@ if {$testname == "ddr5_test"} {
  
     set comp_opts "+define+DDR_X8"
 
+} elseif {$testname == "ddr5_test_crc"} {
+
+    set comp_opts "+define+DDR_X8"
+
+} elseif {$testname == "ddr5_test_corrupt_crc"} {
+
+    set comp_opts "+define+DDR_X8"
+
 } elseif {$testname == "ddr5_wr_bl16_otf_bc8_1600_test"} {
 
-    set comp_opts "+define+DDR_X16"
+    set comp_opts "+define+DDR_X8"
 
 } elseif {$testname == "ddr5_wr_bl16_otf_bl32_1600_test"} {
 
-    set comp_opts "+define+DDR_X4"
+    set comp_opts "+define+DDR_X8"
 
 
 
- 
 
 }
 
+
+#==================================================
+# FREQUENCY SELECTION
+#==================================================
+
+set ddr5_freq 2800
+
+switch -- $ddr5_freq {
+    1600 {
+        append comp_opts "+define+DDR5_FREQ_1600"
+    }
+    2400 {
+        append comp_opts "+define+DDR5_FREQ_2400"
+    }
+    2800 {
+        append comp_opts "+define+DDR5_FREQ_2800"
+    }
+    3200 {
+        append comp_opts "+define+DDR5_FREQ_3200"
+    }
+    default {
+        error "Unsupported DDR5 frequency: $ddr5_freq"
+    }
+}
 
 
 # ==========================================
@@ -139,7 +210,18 @@ set valid_tests {
     ddr5_conseq_tccd5_test
 
     ddr5_tFAW_4bank_1600_test
+    ddr5_tFAW_4bank_2400_test
+    ddr5_tFAW_4bank_2800_test
+    ddr5_tFAW_4bank_3200_test
     ddr5_tFAW_bank_1600_test
+    ddr5_all_cmd_fsm_test
+    ddr5_bl16_bc8otf_wap_1600_test
+    ddr5_bl16_bc8otf_wap_2400_test
+    ddr5_bl16_bc8otf_wap_2800_test
+    ddr5_bl16_bc8otf_wap_3200_test
+    ddr5_mul_wr_bl16_otf_bc8_1600_test
+
+
 
      ddr5_write_AP_test_x8
      ddr5_read_AP_test_x8
@@ -149,8 +231,12 @@ set valid_tests {
      ddr5_wr_rd_test_x8
      ddr5_wr_rd_test_x4
 
+     ddr5_test_corrupt_crc
+     ddr5_test_crc
+
      ddr5_wr_bl16_otf_bc8_1600_test
      ddr5_wr_bl16_otf_bl32_1600_test
+     
 
 
 
@@ -221,16 +307,47 @@ vmap work work
  
    set comp_status [catch {
        vlog -work work -sv \
+        ../Design/ddr5_pkg.sv \
+        ../Design/ddr5_speed_profile.sv \
+        ../Design/ddr5_density_profile.sv \
+        ../Design/ddr5_address_map.sv \
+        ../Design/ddr5_alert_controller.sv \
+        ../Design/ddr5_bank_controller.sv \
+        ../Design/ddr5_burst_controller.sv \
+        ../Design/ddr5_cmd_capture.sv \
+        ../Design/ddr5_column_address_latch.sv \
+        ../Design/ddr5_column_decoder.sv \
+        ../Design/ddr5_command_decoder.sv \
+        ../Design/ddr5_dq_driver.sv \
+        ../Design/ddr5_dq_receiver.sv \
+        ../Design/ddr5_init_fsm.sv \
+        ../Design/ddr5_io_gating.sv \
+        ../Design/ddr5_memory_array.sv \
+        ../Design/ddr5_mode_register_file.sv \
+        ../Design/ddr5_mpc_controller.sv \
+        ../Design/ddr5_odt_vref_zq.sv \
+        ../Design/ddr5_phy_digital.sv \
+        ../Design/ddr5_power_controller.sv \
+        ../Design/ddr5_read_data_path.sv \
+        ../Design/ddr5_read_fifo.sv \
+        ../Design/ddr5_refresh_controller.sv \
+        ../Design/ddr5_row_buffer.sv \
+        ../Design/ddr5_row_decoder.sv \
+        ../Design/ddr5_timing_manager.sv \
+        ../Design/ddr5_training_controller.sv \
+        ../Design/ddr5_write_data_path.sv \
+        ../Design/ddr5_write_fifo.sv \
+        ../Design/ddr5_sdram_sanity.sv \
+        ../config/ddr5_tb_pkg.sv \
+        ../top/ddr5_interface.sv \
         ../sequences/ddr5_seq_pkg.sv \
         ../agents/ddr5_agent_pkg.sv \
         ../env/ddr5_env_pkg.sv \
         ../tests/ddr5_test_pkg.sv \
-        ../config/ddr5_pkg.sv \
-        ../top/ddr5_interface.sv \
         ../top/ddr5_top.sv \
         $comp_opts \
         -l $complog
-} comp_result]
+} comp_result] 
  
 if {$comp_status != 0} {
  
@@ -320,3 +437,4 @@ if {[regexp {UVM_ERROR :\s+[1-9]} $log_data] || \
  
 } 
 quit -f
+

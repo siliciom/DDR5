@@ -1,5 +1,6 @@
 BEGIN 3:ddr5_interface:fast__1:work
     reset_n :  1:ddr5_agent_pkg:fast:work
+    alert_n :  1:ddr5_env_pkg:fast:work
 END 
 BEGIN 3:ddr5_interface:fast__2:work
     ck_t :  3:ddr5_interface:fast__2:work

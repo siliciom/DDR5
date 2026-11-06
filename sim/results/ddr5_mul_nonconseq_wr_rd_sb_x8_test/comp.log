@@ -1,0 +1,50 @@
+QuestaSim-64 vlog 2026.2_1 Compiler 2026.06 Jun 25 2026
+Start time: 12:59:15 on Nov 04,2026
+vlog -work work -sv ../sequences/ddr5_seq_pkg.sv ../agents/ddr5_agent_pkg.sv ../env/ddr5_env_pkg.sv ../tests/ddr5_test_pkg.sv ../config/ddr5_pkg.sv ../top/ddr5_interface.sv ../top/ddr5_top.sv "+define+DDR_X8" -l ./results/ddr5_mul_nonconseq_wr_rd_sb_x8_test/comp.log 
+-- Compiling package ddr5_seq_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) ../sequences/ddr5_seq_pkg.sv(4): Using implicit +incdir+/opt/Siemens/questaone/2026.2/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+** Warning: ../sequences/ddr5_mul_conseq_wr_rd_db_x8_seq.sv(167): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+** Warning: ../sequences/ddr5_mul_nonconseq_wr_rd_db_seq.sv(141): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+** Warning: ../sequences/ddr5_mul_nonconseq_wr_rd_sb_x8_seq.sv(163): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+** Warning: ../sequences/ddr5_mul_con_noncon_wr_rd_x8_seq.sv(186): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+-- Compiling package ddr5_agent_pkg
+-- Importing package ddr5_seq_pkg
+** Warning: ** while parsing file included at ../agents/ddr5_agent_pkg.sv(8)
+** at ../config/ddr5_timingpar.sv(87): (vlog-13543) `timescale directive not allowed inside design elements.
+** Warning: ../agents/ddr5_monitor.sv(861): (vlog-8386) An enum variable 'wr_tr.wr_preamble' of type 'write_preamble' may only be assigned the same enum typed variable or one of its values. Value 'this.current_wr_preamble' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(863): (vlog-8386) An enum variable 'wr_tr.crc_en' of type 'crc_enable' may only be assigned the same enum typed variable or one of its values. Value 'this.current_crc_en' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(1038): (vlog-8386) An enum variable 'rd_tr.rd_preamble' of type 'read_preamble' may only be assigned the same enum typed variable or one of its values. Value 'this.current_rd_preamble' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(1040): (vlog-8386) An enum variable 'rd_tr.crc_en' of type 'crc_enable' may only be assigned the same enum typed variable or one of its values. Value 'this.current_crc_en' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(149): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+-- Compiling package ddr5_env_pkg
+-- Importing package ddr5_agent_pkg
+** Warning: ** while parsing file included at ../env/ddr5_env_pkg.sv(11)
+** while parsing file included at ../env/ddr5_scoreboard.sv(1)
+** at ../config/ddr5_timingpar.sv(87): (vlog-13543) `timescale directive not allowed inside design elements.
+** Warning: ../env/ddr5_scoreboard.sv(1274): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+-- Compiling package ddr5_test_pkg
+-- Importing package ddr5_env_pkg
+-- Compiling package ddr5_pkg
+** Warning: ** while parsing file included at ../config/ddr5_pkg.sv(7)
+** at ../config/ddr5_timingpar.sv(87): (vlog-13543) `timescale directive not allowed inside design elements.
+-- Importing package ddr5_test_pkg
+-- Compiling package ddr5_interface_sv_unit
+-- Compiling interface ddr5_interface
+-- Compiling interface ddr5_interface
+** Warning: ** while parsing file included at ../top/ddr5_top.sv(3)
+** at ../top/ddr5_interface.sv(4): (vlog-2275) Existing interface 'ddr5_interface' at line 4 will be overwritten.
+-- Compiling package ddr5_top_sv_unit
+-- Compiling interface ddr5_interface
+-- Compiling module ddr5_top
+-- Importing package ddr5_pkg
+
+Top level modules:
+	ddr5_top
+vlog: End time: 12:59:16 on Nov 04,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 14
+
+=================================
+COMPILE PASSED
+Time : Wed Nov 04 12:59:17 UTC 2026
+=================================

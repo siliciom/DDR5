@@ -1,0 +1,23 @@
+# Current time Wed Nov  4 17:55:06 2026
+# Program = hdlclient
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = acf2ea31c1b38fb374fb3a1bacfd19c0
+# lib_addresses = libc.so.6=0x000071f30e000000,libQt5Gui.so.5=0x000071f30f000000,libQt5XcbQpa.so.5=0x000071f30db17000,libQt5Core.so.5=0x000071f30e800000,libQt5Widgets.so.5=0x000071f30f800000
+# End of Stack Trace
+
+#  0 0x000071f30e13395b '<unknown (@0x71f30e13395b)>'
+#  1 0x000071f30e0b2352 '<unknown (@0x71f30e0b2352)>'
+#  2 0x000071f30f248593 '<unknown (@0x71f30f248593)>'
+#  3 0x000071f30e0485e1 '<unknown (@0x71f30e0485e1)>'
+#  4 0x000071f30e0486be '<unknown (@0x71f30e0486be)>'
+#  5 0x000071f30db4798d '<unknown (@0x71f30db4798d)>'
+#  6 0x000071f30db74fcc '<unknown (@0x71f30db74fcc)>'
+#  7 0x000071f30eae3cab '<unknown (@0x71f30eae3cab)>'
+#  8 0x000071f30fb97df2 '<unknown (@0x71f30fb97df2)>'
+#  9 0x0000000002374603 '<unknown (@0x2374603)>'
+# 10 0x000000000116a307 '<unknown (@0x116a307)>'
+# 11 0x000000000117461d '<unknown (@0x117461d)>'
+# 12 0x0000000001175b44 '<unknown (@0x1175b44)>'

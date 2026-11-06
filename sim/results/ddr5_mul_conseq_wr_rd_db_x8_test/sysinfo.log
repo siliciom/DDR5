@@ -9,10 +9,7 @@ GPU Info: N/A
 GPU RAM: N/A
 Starting RAM Info: 
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       3.9Gi       2.6Gi       8.2Mi       9.5Gi        11Gi
+Mem:            15Gi       3.7Gi       2.8Gi       9.3Mi       9.4Gi        11Gi
 Swap:             0B          0B          0B
 
 Ending RAM Info: 
-               total        used        free      shared  buff/cache   available
-Mem:            15Gi       4.0Gi       1.7Gi       8.2Mi        10Gi        11Gi
-Swap:             0B          0B          0B

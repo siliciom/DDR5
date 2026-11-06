@@ -5,6 +5,7 @@ import uvm_pkg::*;
    
    `include "ddr5_defines.sv"
    `include "ddr5_timingpar.sv"
+   `include "ddr5_crc.sv"
    import ddr5_seq_pkg::*;
    import ddr5_agent_pkg::*;
    import ddr5_env_pkg::*;

@@ -6,7 +6,7 @@ module ddr5_top;
 
   import uvm_pkg::*;
 
-  import ddr5_pkg::*;
+  import ddr5_tb_pkg::*;
 
   localparam realtime tCK = (1000.0 / `CK_FREQ_MHZ) * 1ns;
 
@@ -37,3 +37,4 @@ uvm_config_db#(realtime)::set(null, "*", "tCK", tCK);
 endmodule
 
  
+

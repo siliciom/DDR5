@@ -47,7 +47,7 @@ class ddr5_wr_bl16_otf_bc8_1600_seq extends uvm_sequence #(ddr5_seq_item);
 
 		// 3. WRITE - BC8 OTF
 		start_item(seq);
-		if(!seq.randomize() with {cmd == WRITE; bl == BC8_OTF; bg == target_bg; ba == target_ba; col == target_col; ca5 == 0;})
+		if(!seq.randomize() with {cmd == WRITE; bl == BC8_OTF; bg == target_bg; ba == target_ba; col == target_col; ca5 == 1;})
 			`uvm_error("SEQ_WRITE", "BC8 WRITE RANDOMIZATION FAILED")
 
 		`uvm_info("SEQ_DEBUG",
