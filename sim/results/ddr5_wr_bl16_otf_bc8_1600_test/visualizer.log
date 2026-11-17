@@ -1,0 +1,19 @@
+# VISUALIZERROOT = '/opt/Siemens/questaone/2026.2/questasim/linux_x86_64/VisualizerRls'
+# USER = 'bhaskar'
+# Siemens software version 2026.2_1 (Build on Jun 25 2026)
+# Unpublished work. Copyright 2026 Siemens
+
+# visualizer
+# Warning: The default value for the path separator will change from '.' to '/' in a future release and will be based on the value of PathSeparator in the ini file.
+# The -pathsep=. or -pathsep=/ command line option may be used to override the default and avoid any behavior change.
+# 15:03:49: Loading waveform header...
+# 15:03:49: Loaded  waveform header
+# visualizer -wavefile /home/bhaskar/ddr5_copy/DDR5/sim/results/ddr5_wr_bl16_otf_bc8_1600_test/qwave.db
+# 15:06:01: Loading waveform header...
+# 15:06:01: Loaded  waveform header
+# Window layout 'Default' saved in file: /home/bhaskar/.visualizer/layout.xml
+# Start  : Thu Nov 12 15:03:28 2026
+# End    : Thu Nov 12 15:19:26 2026
+# VMSize : 2965396 kB
+# VMPeak : 2998180 kB
+# MaxRSS : 309172 kB

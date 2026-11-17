@@ -1,4 +1,4 @@
-# set testname ddr5_test_crc
-# ddr5_test_crc
+# set testname ddr5_wr_bl32_test
+# ddr5_wr_bl32_test
 #  do run.do
 # Cannot open macro file: run.do

@@ -37,6 +37,8 @@ class ddr5_monitor extends uvm_monitor;
 
       [0:(1<<`BA_WIDTH)-1];
  
+  bit powerdown_active = 1'b0;
+
   int rd_preamble_tck;
 
   int rd_preamble_samples;
@@ -52,6 +54,31 @@ class ddr5_monitor extends uvm_monitor;
   bit [`BG_WIDTH-1:0] prev_write_bg = '0;
 
   bit prev_write_bl16 = 1'b0;
+
+    // BL32 two-WRITE pairing
+  ddr5_seq_item bl32_wr_tr;
+
+  bit bl32_pair_pending = 1'b0;
+  bit bl32_first_data_done = 1'b0;
+
+  bit [`BG_WIDTH-1:0] bl32_first_bg;
+  bit [`BA_WIDTH-1:0] bl32_first_ba;
+  bit [`ROW_WIDTH-1:0] bl32_first_row;
+
+  longint unsigned bl32_first_cycle;
+  
+   // BL32 two-READ pairing
+  ddr5_seq_item bl32_rd_tr;
+
+  bit bl32_rd_pair_pending = 1'b0;
+  bit bl32_rd_first_data_done = 1'b0;
+  bit bl32_rd_response_present = 1'b0;
+
+  bit [`BG_WIDTH-1:0] bl32_rd_first_bg;
+  bit [`BA_WIDTH-1:0] bl32_rd_first_ba;
+  bit [`ROW_WIDTH-1:0] bl32_rd_first_row;
+
+  longint unsigned bl32_rd_first_cycle;
  
   ddr5_seq_item mon_txn_q[$];
 
@@ -67,6 +94,8 @@ class ddr5_monitor extends uvm_monitor;
     current_rd_preamble = 3'b000;
 
     current_wr_preamble = 2'b00;
+
+    current_bl = BL16;
  
   endfunction
  
@@ -153,35 +182,43 @@ task publish_transactions();
         "SENDING TO SCOREBOARD: CMD=%s BG=%0d BA=%0d ROW=%0d COL=%0d",
         item.cmd.name(), item.bg, item.ba, item.row, item.col),
       UVM_LOW)
+    
+      if (item.cmd inside {READ, READ_AP, WRITE, WRITE_AP}) begin
 
-    if (item.cmd inside {READ, READ_AP, WRITE, WRITE_AP}) begin
+        if ((item.bl == BL32) ||
+            ((item.bl == BL32_OTF) && (item.ca5 == 1'b0)))
+            burst_limit = 32;
 
-      if ((item.bl == BC8_OTF) && (item.ca5 == 1'b0))
-        burst_limit = 8;
-      else
-        burst_limit = 16;
+        else if ((item.bl == BC8_OTF) && (item.ca5 == 1'b0))
+            burst_limit = 8;
 
-      // CRC adds two beats only to CRC-enabled BL16.
-      if (item.crc_en && (item.bl == BL16))
-        burst_limit = 18;
+        else
+            burst_limit = 16;
 
-      for (int i = 0; i < burst_limit; i++) begin
+            if (item.crc_en && (item.bl == BL16))
+                burst_limit = 18;
 
-        display_index = i;
+            for (int i = 0; i < burst_limit; i++) begin
 
-        if ((item.bl == BC8_OTF) &&
-            (item.ca5 == 1'b0) &&
-            (item.col[3] == 1'b1))
-          display_index = i + 8;
+                display_index = i;
 
-        `uvm_info("MON_TO_SB",
-          $sformatf("%s DATA[%0d] = %0h",
-            item.cmd.name(),
-            display_index,
-            item.dq_burst[i]),
-          UVM_LOW)
+            if ((item.bl == BC8_OTF) && (item.ca5 == 1'b0) && item.bc8_upper_half)
+            
+                display_index = i + 8;
 
-      end
+    `uvm_info("MON_TO_SB",
+  $sformatf(
+    "%s DATA[%0d] | BG=%0d BA=%0d ROW=%0d COL=%0d | DQ=%0h",
+    item.cmd.name(),
+    display_index,
+    item.bg,
+    item.ba,
+    item.row,
+    (item.col + display_index),
+    item.dq_burst[display_index]
+  ),
+  UVM_LOW)
+        end
     end
 
     ddr5_ap.write(item);
@@ -190,7 +227,7 @@ task publish_transactions();
 
 endtask
  
-  task enqueue_transaction(ddr5_seq_item item);
+task enqueue_transaction(ddr5_seq_item item);
 
   mon_q_sem.get(1);
 
@@ -230,8 +267,34 @@ task handle_reset();
 
   prev_write_bl16 = 1'b0;
 
+  powerdown_active = 1'b0;
+
   ck_cycle_count = 0;
- 
+
+  current_bl = BL16;
+
+  bl32_pair_pending = 1'b0;
+  
+  bl32_first_data_done = 1'b0;
+
+  bl32_wr_tr = null;
+
+  bl32_first_bg  = '0;
+  bl32_first_ba  = '0;
+  bl32_first_row = '0;
+  bl32_first_cycle = 0;
+
+  bl32_rd_pair_pending = 1'b0;
+  bl32_rd_first_data_done = 1'b0;
+  bl32_rd_response_present = 1'b0;
+
+  bl32_rd_tr = null;
+
+  bl32_rd_first_bg = '0;
+  bl32_rd_first_ba = '0;
+  bl32_rd_first_row = '0;
+  bl32_rd_first_cycle = 0; 
+
   `uvm_info("DDR5_MON", "MONITOR BANK STATE CLEARED AFTER RESET", UVM_LOW)
  
 endtask
@@ -346,7 +409,7 @@ task sample_command();
  
     //  NOP commands.
 
-    if (ca1[4:0] == 5'b11111) begin
+    if (ca1[4:0] == 5'b11111 && !powerdown_active) begin
 
       `uvm_info("DDR5_MON", "NOP COMMAND DETECTED", UVM_LOW)
 
@@ -631,6 +694,30 @@ end
  
   
 
+task monitor_powerdown_entry(ref ddr5_seq_item tr);
+
+    tr.cmd = PD_E;
+    powerdown_active = 1'b1;
+
+    `uvm_info("DDR5_MON", "POWER-DOWN ENTRY DETECTED", UVM_LOW)
+
+    tr.data_capture_done = 1'b1;
+    enqueue_transaction(tr);
+
+endtask
+
+task monitor_powerdown_exit(ref ddr5_seq_item tr);
+
+    tr.cmd = PD_X;
+    powerdown_active = 1'b0;
+
+    `uvm_info("DDR5_MON", "POWER-DOWN EXIT DETECTED", UVM_LOW)
+
+    tr.data_capture_done = 1'b1;
+    enqueue_transaction(tr);
+
+endtask
+
 // PRECHARGE: One bank in one bank group
 
 task monitor_precharge(
@@ -767,6 +854,10 @@ endtask
     longint unsigned tccd_cycles;
 
     bit current_bl16;
+
+    bit is_bl32;
+
+    bit is_bl32_second;
  
     wr_tr = ddr5_seq_item::type_id::create("wr_tr", this);
 
@@ -791,7 +882,15 @@ endtask
     
     wr_tr.bc8_upper_half = ((wr_tr.bl == BC8_OTF) &&
                         (wr_tr.ca5 == 1'b0) &&
-                        (wr_tr.col[3] == 1'b1)); 
+                        (wr_tr.col[3] == 1'b1));
+
+    wr_tr.bl32_upper_half = ((wr_tr.bl == BL32_OTF) && (wr_tr.ca5 == 1'b1) && (wr_tr.col[10] == 1'b1));
+    
+    is_bl32 = (`DATA_WIDTH == 4) && ((wr_tr.bl == BL32) || ((wr_tr.bl == BL32_OTF) && (wr_tr.ca5 == 1'b0)));
+
+    is_bl32_second = 1'b0;
+
+    wr_tr.bl32_second_write = 1'b0;
     
     wr_tr.wr_preamble = current_wr_preamble;
 
@@ -800,14 +899,76 @@ endtask
 `uvm_info("MON_CRC",
   $sformatf("WRITE CRC_EN=%0b", wr_tr.crc_en),
   UVM_LOW)
+if (is_bl32) begin
 
-      `uvm_info("MON_BANK_STATE",
+  if (!bl32_pair_pending) begin
 
-        $sformatf("BEFORE WRITE: BG=%0d BA=%0d OPEN=%0b",
+    // First BL32 WRITE: C10 must be 0.
+    if (wr_tr.col[10] !== 1'b0)
+      `uvm_error("MON_BL32",
+        "FIRST BL32 WRITE MUST HAVE C10=0")
 
-              wr_tr.bg, wr_tr.ba,
+    bl32_pair_pending = 1'b1;
+    bl32_first_data_done = 1'b0;
 
-              bank_active[wr_tr.bg][wr_tr.ba]),
+    bl32_wr_tr = wr_tr;
+
+    bl32_first_bg = wr_tr.bg;
+    bl32_first_ba = wr_tr.ba;
+    bl32_first_row = active_row[wr_tr.bg][wr_tr.ba];
+
+    bl32_first_cycle = ck_cycle_count;
+
+    `uvm_info("MON_BL32",
+      "FIRST BL32 WRITE DETECTED - C10=0",
+      UVM_LOW)
+
+  end
+  else begin
+
+    // Validate the second command BEFORE replacing wr_tr
+    // with the saved first transaction.
+
+    is_bl32_second = 1'b1;
+
+    if (wr_tr.col[10] !== 1'b1)
+      `uvm_error("MON_BL32",
+        "SECOND BL32 WRITE MUST HAVE C10=1")
+
+    if ((wr_tr.bg != bl32_first_bg) ||
+        (wr_tr.ba != bl32_first_ba))
+      `uvm_error("MON_BL32",
+        "SECOND BL32 WRITE BG/BA DOES NOT MATCH FIRST WRITE")
+
+    if (active_row[wr_tr.bg][wr_tr.ba] != bl32_first_row)
+      `uvm_error("MON_BL32",
+        "SECOND BL32 WRITE ROW DOES NOT MATCH FIRST WRITE")
+
+    if ((ck_cycle_count - bl32_first_cycle) != `BL32_SECOND_CMD)
+      `uvm_error("MON_BL32",
+        $sformatf("BL32 CMD SPACING=%0d EXPECTED=%0d",
+          (ck_cycle_count - bl32_first_cycle),
+          `BL32_SECOND_CMD))
+
+    // Reuse the first transaction so the scoreboard
+    // receives one combined 32-beat transaction.
+    wr_tr = bl32_wr_tr;
+
+    wr_tr.bl32_second_write = 1'b1;
+
+    bl32_pair_pending = 1'b0;
+
+    `uvm_info("MON_BL32",
+      "SECOND BL32 WRITE DETECTED - C10=1",
+      UVM_LOW)
+
+  end
+
+end
+
+    `uvm_info("MON_BANK_STATE",
+
+        $sformatf("BEFORE WRITE: BG=%0d BA=%0d OPEN=%0b", wr_tr.bg, wr_tr.ba, bank_active[wr_tr.bg][wr_tr.ba]),
 
     UVM_LOW)
 
@@ -829,8 +990,7 @@ endtask
 
     // Keep the existing driver's command encoding assumption.
 
-    current_bl16 = (wr_tr.bl == BL16);
-
+    current_bl16 = (wr_tr.bl == BL16) || (((wr_tr.bl == BC8_OTF) || (wr_tr.bl == BL32_OTF)) && (wr_tr.ca5 == 1'b1));    
     tccd_cycles = 0;
 
     wr_tr.seamless_write = 1'b0;
@@ -900,157 +1060,274 @@ endtask
     end
  
     wr_tr.data_capture_done = 1'b0;
-
-enqueue_transaction(wr_tr);
+    
+    if (!(is_bl32 && is_bl32_second))
+        enqueue_transaction(wr_tr);
  
     fork
 
-      capture_write_and_send(wr_tr);
+      capture_write_and_send(wr_tr, is_bl32, is_bl32_second);
 
     join_none
  
   endtask
- 
-  task automatic capture_write_and_send(ddr5_seq_item wr_tr);
- 
-  sample_write_data(wr_tr);
- 
-  `uvm_info("MON_SB", $sformatf("WRITE data capture complete: CMD=%s", wr_tr.cmd.name()), UVM_LOW)
- 
-  // Mark this exact WRITE transaction as ready.
+task automatic capture_write_and_send(
+  ddr5_seq_item wr_tr,
+  bit is_bl32,
+  bit is_bl32_second
+);
 
-  wr_tr.data_capture_done = 1'b1;
- 
+  if (is_bl32_second) begin
+
+    // Wait until the first 16 beats have been captured.
+    wait (bl32_first_data_done);
+
+    // Capture the second 16 beats into [16:31].
+    sample_write_data(wr_tr, 1'b1);
+
+    bl32_first_data_done = 1'b0;
+
+    wr_tr.bl32_second_write = 1'b0;
+    wr_tr.data_capture_done = 1'b1;
+
+    `uvm_info("MON_BL32",
+      "ALL 32 BL32 BEATS CAPTURED",
+      UVM_LOW)
+
+  end
+  else begin
+
+    // Capture the first 16 beats into [0:15].
+    sample_write_data(wr_tr, 1'b0);
+
+    if (is_bl32) begin
+
+      // Keep the transaction incomplete until the second WRITE.
+      bl32_first_data_done = 1'b1;
+
+      `uvm_info("MON_BL32",
+        "FIRST 16 BL32 BEATS CAPTURED",
+        UVM_LOW)
+
+    end
+    else begin
+
+      // Normal BL16, BC8 and single-WRITE BL32_OTF.
+      wr_tr.data_capture_done = 1'b1;
+
+    end
+
+  end
+
 endtask
- 
   
 
   // Common READ / READ_AP Processing
-
 task monitor_read(
-
     input bit [13:0] ca1,
-
     input bit [13:0] ca2,
-
     input bit        auto_precharge
-
 );
- 
+
     ddr5_seq_item rd_tr;
- 
+
+    bit is_bl32;
+    bit is_bl32_second;
+
     rd_tr = ddr5_seq_item::type_id::create("rd_tr", this);
 
     rd_tr.reset_n = 1'b1;
-
     rd_tr.cmd = auto_precharge ? READ_AP : READ;
- 
-    // Decode bank and column.
 
     rd_tr.bg = ca1[10:8];
-
     rd_tr.ba = ca1[7:6];
 
     rd_tr.bl  = current_bl;
-    
     rd_tr.ca5 = ca1[5];
 
-     
     if (`DATA_WIDTH == 4)
-      
         rd_tr.col = {ca2[8:1], 3'b000};
-
     else
-
         rd_tr.col = {ca2[7:1], 3'b000};
- 
+
     rd_tr.rd_preamble = current_rd_preamble;
-    
     rd_tr.crc_en = current_crc_en;
 
-`uvm_info("MON_CRC",
-  $sformatf("READ CRC_EN=%0b", rd_tr.crc_en),
-  UVM_LOW)
+    rd_tr.bc8_upper_half =
+        ((rd_tr.bl == BC8_OTF) &&
+         (rd_tr.ca5 == 1'b0) &&
+         (rd_tr.col[3] == 1'b1));
 
-     rd_tr.bc8_upper_half = ((rd_tr.bl == BC8_OTF) &&
-                            (rd_tr.ca5 == 1'b0) && (rd_tr.col[3] == 1'b1));
+    rd_tr.bl32_upper_half =
+        ((rd_tr.bl == BL32_OTF) &&
+         (rd_tr.ca5 == 1'b1) &&
+         (rd_tr.col[10] == 1'b1));
 
-   
-    `uvm_info("READ_BURST_MODE",
-      $sformatf("READ BL=%s CA5=%0d COL=%0d BC8_UPPER=%0b",
-          rd_tr.bl.name(),
-          rd_tr.ca5,
-          rd_tr.col,
-          rd_tr.bc8_upper_half),
-      UVM_LOW)
- 
-    // Capture the row associated with the READ command.
+    is_bl32 = (`DATA_WIDTH == 4) &&
+              ((rd_tr.bl == BL32) ||
+               ((rd_tr.bl == BL32_OTF) && (rd_tr.ca5 == 1'b0)));
 
+    is_bl32_second = 1'b0;
+
+    `uvm_info("MON_CRC",
+        $sformatf("READ CRC_EN=%0b", rd_tr.crc_en),
+        UVM_LOW)
+
+    // Capture the row associated with the READ.
     if (bank_active[rd_tr.bg][rd_tr.ba]) begin
-
         rd_tr.row = active_row[rd_tr.bg][rd_tr.ba];
-
     end
-
     else begin
-
         rd_tr.row = '0;
 
         `uvm_error("DDR5_MON",
-
-          $sformatf("%s detected on inactive bank BG=%0d BA=%0d",
-
+            $sformatf("%s detected on inactive bank BG=%0d BA=%0d",
                 auto_precharge ? "READ_AP" : "READ",
-
                 rd_tr.bg, rd_tr.ba))
+    end
+
+    // BL32 / BL32 OTF two-READ pairing.
+    if (is_bl32) begin
+
+        if (!bl32_rd_pair_pending) begin
+
+            // First READ must have C10=0.
+            if (rd_tr.col[10] !== 1'b0)
+                `uvm_error("MON_BL32_READ",
+                    "FIRST BL32 READ MUST HAVE C10=0")
+
+            bl32_rd_pair_pending = 1'b1;
+            bl32_rd_first_data_done = 1'b0;
+            bl32_rd_response_present = 1'b0;
+
+            bl32_rd_tr = rd_tr;
+
+            bl32_rd_first_bg = rd_tr.bg;
+            bl32_rd_first_ba = rd_tr.ba;
+            bl32_rd_first_row = rd_tr.row;
+
+            bl32_rd_first_cycle = ck_cycle_count;
+
+            `uvm_info("MON_BL32_READ",
+                "FIRST BL32 READ DETECTED - C10=0",
+                UVM_LOW)
+
+        end
+        else begin
+
+            is_bl32_second = 1'b1;
+
+            // Second READ must have C10=1.
+            if (rd_tr.col[10] !== 1'b1)
+                `uvm_error("MON_BL32_READ",
+                    "SECOND BL32 READ MUST HAVE C10=1")
+
+            if ((rd_tr.bg != bl32_rd_first_bg) ||
+                (rd_tr.ba != bl32_rd_first_ba))
+                `uvm_error("MON_BL32_READ",
+                    "SECOND BL32 READ BG/BA DOES NOT MATCH FIRST READ")
+
+            if (rd_tr.row != bl32_rd_first_row)
+                `uvm_error("MON_BL32_READ",
+                    "SECOND BL32 READ ROW DOES NOT MATCH FIRST READ")
+
+            if ((ck_cycle_count - bl32_rd_first_cycle) != `BL32_SECOND_CMD)
+                `uvm_error("MON_BL32_READ",
+                    $sformatf("BL32 READ CMD SPACING=%0d EXPECTED=%0d",
+                        (ck_cycle_count - bl32_rd_first_cycle),
+                        `BL32_SECOND_CMD))
+
+            // Reuse the first transaction.
+            rd_tr = bl32_rd_tr;
+
+            bl32_rd_pair_pending = 1'b0;
+
+            `uvm_info("MON_BL32_READ",
+                "SECOND BL32 READ DETECTED - C10=1",
+                UVM_LOW)
+
+        end
+    end
+
+    `uvm_info("DDR5_MON",
+        $sformatf("%s COMMAND: BG=%0d BA=%0d ROW=%0d COL=%0d",
+            auto_precharge ? "READ_AP" : "READ",
+            rd_tr.bg, rd_tr.ba, rd_tr.row, rd_tr.col),
+        UVM_LOW)
+
+    rd_tr.data_capture_done = 1'b0;
+
+    // Queue only the first BL32 READ.
+    if (!(is_bl32 && is_bl32_second))
+        enqueue_transaction(rd_tr);
+
+    if (auto_precharge) begin
+        bank_active[rd_tr.bg][rd_tr.ba] = 1'b0;
+        active_row[rd_tr.bg][rd_tr.ba] = '0;
+    end
+
+    fork
+        capture_read_and_send(rd_tr, is_bl32, is_bl32_second);
+    join_none
+
+endtask
+
+task automatic capture_read_and_send(
+    ddr5_seq_item rd_tr,
+    bit is_bl32,
+    bit is_bl32_second
+);
+
+    if (is_bl32_second) begin
+
+        // Wait until the first 16 beats are captured.
+        wait (bl32_rd_first_data_done);
+
+        // Capture second 16 beats into [16:31].
+        sample_read_data(rd_tr, 1'b1);
+
+        bl32_rd_first_data_done = 1'b0;
+        bl32_rd_response_present = 1'b0;
+
+        rd_tr.data_capture_done = 1'b1;
+
+        `uvm_info("MON_BL32_READ",
+            "ALL 32 BL32 READ BEATS CAPTURED",
+            UVM_LOW)
 
     end
- 
-    `uvm_info("DDR5_MON", $sformatf("%s COMMAND: BG=%0d BA=%0d ROW=%0d COL=%0d", auto_precharge ? "READ_AP" : "READ", rd_tr.bg, rd_tr.ba, rd_tr.row, rd_tr.col), UVM_LOW)
- 
-        // Queue READ before starting data capture.
+    else begin
 
-        // It cannot be published until capture completes.
+        // Capture first 16 beats into [0:15].
+        sample_read_data(rd_tr, 1'b0);
 
-        rd_tr.data_capture_done = 1'b0;
+        if (is_bl32) begin
 
-        enqueue_transaction(rd_tr);
- 
-// Update monitor bank state for READ_AP.
+            // Keep transaction incomplete until second READ.
+            bl32_rd_first_data_done = 1'b1;
 
-if (auto_precharge) begin
+            `uvm_info("MON_BL32_READ",
+                "FIRST 16 BL32 READ BEATS CAPTURED",
+                UVM_LOW)
 
-  bank_active[rd_tr.bg][rd_tr.ba] = 1'b0;
+        end
+        else begin
 
-  active_row[rd_tr.bg][rd_tr.ba] = '0;
+            // BL16, BC8 OTF and single-command BL32 OTF.
+            rd_tr.data_capture_done = 1'b1;
 
-end
- 
-fork
+        end
 
-  begin
+    end
 
-    sample_read_data(rd_tr);
- 
-    // Mark complete only after the capture task returns.
-
-    rd_tr.data_capture_done = 1'b1;
- 
-//    `uvm_info("DDR5_MON", $sformatf("%s DATA CAPTURE COMPLETE: BG=%0d BA=%0d", auto_precharge ? "READ_AP" : "READ", rd_tr.bg, rd_tr.ba), UVM_LOW)
- 
-  end
- 
-join_none
- 
-    endtask
- 
+endtask 
     //==========================================================
 
   // Sample WRITE Data
 
   //==========================================================
  
-task sample_write_data(ddr5_seq_item tr);
+task sample_write_data(ddr5_seq_item tr, bit bl32_second_half);
 	
  
   int preamble_tck;
@@ -1065,29 +1342,57 @@ task sample_write_data(ddr5_seq_item tr);
 
   int capture_limit;
 
+  int burst_start;
 
-  if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0))
+  if ((`DATA_WIDTH == 4) &&
+    ((tr.bl == BL32) ||
+     ((tr.bl == BL32_OTF) && (tr.ca5 == 1'b0))))
+    
+    burst_limit = 16;
+
+  else if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0))
     burst_limit = 8;
+
   else
     burst_limit = 16;
+
+
+ // Select the destination indices.
+  if (bl32_second_half)
+    burst_start = 16;
+
+  else if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0) && tr.bc8_upper_half)
+    burst_start = 8;
+
+  else
+    burst_start = 0;
+
+
+    `uvm_info("MON_BURST_DEBUG",
+        $sformatf(
+    "BL=%s CA5=%0b SECOND_HALF=%0b BURST_LIMIT=%0d BURST_START=%0d",
+    tr.bl.name(), tr.ca5, bl32_second_half,
+    burst_limit, burst_start),
+  UVM_LOW)
 
   capture_limit = burst_limit;
 
 // CRC adds two UIs after a normal BL16 WRITE.
-if (tr.crc_en && (tr.bl == BL16))
-  capture_limit = 18;
+    if (tr.crc_en && (tr.bl == BL16))
+        capture_limit = 18;
 
 
-`uvm_info("WRITE_CRC_DEBUG",
-  $sformatf("CRC_EN=%0b BURST_LIMIT=%0d CAPTURE_LIMIT=%0d",
+    `uvm_info("WRITE_CRC_DEBUG",
+        $sformatf("CRC_EN=%0b BURST_LIMIT=%0d CAPTURE_LIMIT=%0d",
             tr.crc_en, burst_limit, capture_limit),
   UVM_LOW)
 
 
-    `uvm_info("MON_BURST_MODE", $sformatf("WRITE BL=%s CA5=%0d BURST_LIMIT=%0d",
+    `uvm_info("MON_BURST_DEBUG", $sformatf("WRITE BL=%s CA5=%0d SECOND_HALF+%0b BURST_LIMIT=%0d BURST_START=%0d",
             tr.bl.name(),
             tr.ca5,
-            burst_limit),
+            bl32_second_half,
+            burst_limit, burst_start),
             UVM_LOW)
  
   case (tr.wr_preamble)
@@ -1133,8 +1438,12 @@ if (tr.crc_en && (tr.bl == BL16))
   fork
  
     begin : PREAMBLE_THREAD
+      
+      if (bl32_second_half) begin
+          `uvm_info("WR_PRE", "BL32 SECOND WRITE: SKIPPING PREAMBLE CAPTURE", UVM_LOW)
+      end
  
-      if (tr.seamless_write) begin
+      else if (tr.seamless_write) begin
 
         `uvm_info("WR_PRE",
 
@@ -1223,11 +1532,22 @@ if (tr.crc_en && (tr.bl == BL16))
  
     begin : DQ_THREAD
  
-      repeat (dq_wait_cycles)
 
+   // The first WRITE waits for TCWL.
+    // The second BL32 WRITE continues with the next data beats.
+    if (!bl32_second_half) begin
+        repeat (dq_wait_cycles)
         @(vif.ddr5_mon_cb_t);
- 
-      `uvm_info("WRITE_DQ","DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED",UVM_LOW)
+    end
+    else begin
+        `uvm_info("MON_BL32",
+        "SECOND HALF: NO ADDITIONAL TCWL WAIT",
+        UVM_LOW)
+    end
+
+    `uvm_info("WRITE_DQ",
+        "DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED",
+        UVM_LOW)
  
       if (`DATA_WIDTH == 16) begin
  
@@ -1255,7 +1575,7 @@ if (tr.crc_en && (tr.bl == BL16))
 
           disp_indx = i;
 
-	  if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0) && (tr.col[3] == 1'b1))
+	      if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0) && (tr.col[3] == 1'b1))
 	  	disp_indx = i + 8;
  
           if ((i % 2) == 1) begin
@@ -1302,36 +1622,47 @@ if (tr.crc_en && (tr.bl == BL16))
  
           end
 
-	  if (tr.crc_en && (tr.bl == BL16)) begin
-  if (i == 16) begin
-    tr.crc_dq_17 = tr.dq_burst[i];
-    `uvm_info("MON_WRITE_CRC",
+	      if (tr.crc_en && (tr.bl == BL16)) begin
+            if (i == 16) begin
+                tr.crc_dq_17 = tr.dq_burst[i];
+                `uvm_info("MON_WRITE_CRC",
       $sformatf("WRITE CRC UI17 = %0h", tr.crc_dq_17), UVM_LOW)
-  end
-  else if (i == 17) begin
-    tr.crc_dq_18 = tr.dq_burst[i];
-    `uvm_info("MON_WRITE_CRC",
+            end
+            
+            else if (i == 17) begin
+                tr.crc_dq_18 = tr.dq_burst[i];
+                
+                `uvm_info("MON_WRITE_CRC",
       $sformatf("WRITE CRC UI18 = %0h", tr.crc_dq_18), UVM_LOW)
-  end
-end
- 
+            end
         end
  
-      end
+    end
+   end
 
-      else begin
+   else begin
  
         @(vif.ddr5_mon_dqs_t_cb);
  
-        tr.dq_burst[0] = vif.ddr5_mon_dqs_t_cb.dq;
+        tr.dq_burst[burst_start] = vif.ddr5_mon_dqs_t_cb.dq;
 
-        tr.dqs_t_burst[0] = vif.ddr5_mon_dqs_t_cb.dqs_t;
+        tr.dqs_t_burst[burst_start] = vif.ddr5_mon_dqs_t_cb.dqs_t;
 
-        tr.dqs_c_burst[0] = vif.ddr5_mon_dqs_t_cb.dqs_c;
- 
+        tr.dqs_c_burst[burst_start] = vif.ddr5_mon_dqs_t_cb.dqs_c;
+    
+       `uvm_info("WRITE_DQ",
+            $sformatf(
+              "WRITE[%0d] T | DQ=%02h DQS_T=%0b DQS_C=%0b DM_n=%0b",
+              burst_start,
+              tr.dq_burst[burst_start],
+              tr.dqs_t_burst[burst_start],
+              tr.dqs_c_burst[burst_start],
+              tr.dm_burst[burst_start]),
+            UVM_LOW)
+
         if (`DATA_WIDTH == 8) begin
 
-          tr.dm_burst[0] = vif.ddr5_mon_dqs_t_cb.dm_n;
+          tr.dm_burst[burst_start] = vif.ddr5_mon_dqs_t_cb.dm_n;
 
           `uvm_info("WRITE_DQ",$sformatf("WRITE[0] DQ=%02h DQS_T=%0b DQS_C=%0b DM_n=%0b",tr.dq_burst[0],tr.dqs_t_burst[0],tr.dqs_c_burst[0],tr.dm_burst[0]),UVM_LOW)
 
@@ -1339,39 +1670,40 @@ end
 
         else begin
 
-          `uvm_info("WRITE_DQ",$sformatf("WRITE[0] DQ=%01h DQS_T=%0b DQS_C=%0b x4 | DM NOT SUPPORTED",tr.dq_burst[0],tr.dqs_t_burst[0],tr.dqs_c_burst[0]),UVM_LOW)
+          `uvm_info("WRITE_DQ",$sformatf("WRITE[%0d] DQ=%01h DQS_T=%0b DQS_C=%0b x4 | DM NOT SUPPORTED",burst_start, tr.dq_burst[burst_start],tr.dqs_t_burst[burst_start],tr.dqs_c_burst[burst_start]),UVM_LOW)
 
         end
 
        for (int i = 1; i < capture_limit; i++) begin
 
-  int disp_indx;
-  disp_indx = i;
+        int data_index;
+        
+        data_index = burst_start + i;
 
-  if (tr.bc8_upper_half)
-    disp_indx = i + 8;
 
-  if ((i % 2) == 1) begin
+        if ((i % 2) == 1) begin
 
-    @(vif.ddr5_mon_dqs_c_cb);
+            @(vif.ddr5_mon_dqs_c_cb);
 
-    tr.dq_burst[i] = vif.ddr5_mon_dqs_c_cb.dq;
-    tr.dqs_t_burst[i] = vif.ddr5_mon_dqs_c_cb.dqs_t;
-    tr.dqs_c_burst[i] = vif.ddr5_mon_dqs_c_cb.dqs_c;
+            tr.dq_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dq;
+            tr.dqs_t_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dqs_t;
+            tr.dqs_c_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dqs_c;
 
-    if (`DATA_WIDTH == 8) begin
-      tr.dm_burst[i] = vif.ddr5_mon_dqs_c_cb.dm_n;
 
-      `uvm_info("WRITE_DQ",
+
+        if (`DATA_WIDTH == 8) begin
+            tr.dm_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dm_n;
+    
+            `uvm_info("WRITE_DQ",
         $sformatf("WRITE[%0d] C | DQ=%02h | DQS_T=%0b DQS_C=%0b | DM_n=%0b",
-          disp_indx, tr.dq_burst[i], tr.dqs_t_burst[i],
-          tr.dqs_c_burst[i], tr.dm_burst[i]), UVM_LOW)
+          data_index, tr.dq_burst[data_index], tr.dqs_t_burst[data_index],
+          tr.dqs_c_burst[data_index], tr.dm_burst[data_index]), UVM_LOW)
     end
     else begin
       `uvm_info("WRITE_DQ",
         $sformatf("WRITE[%0d] C | DQ=%01h | DQS_T=%0b DQS_C=%0b | x4",
-          disp_indx, tr.dq_burst[i], tr.dqs_t_burst[i],
-          tr.dqs_c_burst[i]), UVM_LOW)
+          data_index, tr.dq_burst[data_index], tr.dqs_t_burst[data_index],
+          tr.dqs_c_burst[data_index]), UVM_LOW)
     end
 
   end
@@ -1379,23 +1711,23 @@ end
 
     @(vif.ddr5_mon_dqs_t_cb);
 
-    tr.dq_burst[i] = vif.ddr5_mon_dqs_t_cb.dq;
-    tr.dqs_t_burst[i] = vif.ddr5_mon_dqs_t_cb.dqs_t;
-    tr.dqs_c_burst[i] = vif.ddr5_mon_dqs_t_cb.dqs_c;
+    tr.dq_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dq;
+    tr.dqs_t_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dqs_t;
+    tr.dqs_c_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dqs_c;
 
     if (`DATA_WIDTH == 8) begin
-      tr.dm_burst[i] = vif.ddr5_mon_dqs_t_cb.dm_n;
+      tr.dm_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dm_n;
 
       `uvm_info("WRITE_DQ",
         $sformatf("WRITE[%0d] T | DQ=%02h | DQS_T=%0b DQS_C=%0b | DM_n=%0b",
-          disp_indx, tr.dq_burst[i], tr.dqs_t_burst[i],
-          tr.dqs_c_burst[i], tr.dm_burst[i]), UVM_LOW)
+          data_index, tr.dq_burst[data_index], tr.dqs_t_burst[data_index],
+          tr.dqs_c_burst[data_index], tr.dm_burst[data_index]), UVM_LOW)
     end
     else begin
       `uvm_info("WRITE_DQ",
         $sformatf("WRITE[%0d] T | DQ=%01h | DQS_T=%0b DQS_C=%0b | x4",
-          disp_indx, tr.dq_burst[i], tr.dqs_t_burst[i],
-          tr.dqs_c_burst[i]), UVM_LOW)
+          data_index, tr.dq_burst[data_index], tr.dqs_t_burst[data_index],
+          tr.dqs_c_burst[data_index]), UVM_LOW)
     end
 
   end // DQS T/C sampling
@@ -1427,7 +1759,7 @@ end
   join
  
  `uvm_info("WRITE_DQ",
-  $sformatf("ALL %0d WRITE DQ BEATS CAPTURED", capture_limit),UVM_LOW)  
+  $sformatf("WRITE DQ BEATS CAPTURE COMPLETE: START=%0d BEATS=%0d",burst_start, capture_limit), UVM_LOW)  
 endtask
  
 
@@ -1469,24 +1801,51 @@ endtask
  
     // Sample READ Preamble + BL16 Data
 
-  task sample_read_data(ddr5_seq_item tr);
+  task sample_read_data(ddr5_seq_item tr, bit bl32_second_half);
  
   int wait_cycles;
 
   bit read_response_present;
 
   int burst_limit;
+
+  int burst_start;
   
   int capture_limit;
 
-  if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0))
+  bit is_bl32;
+
+  is_bl32 = (`DATA_WIDTH == 4) &&
+          ((tr.bl == BL32) ||
+           ((tr.bl == BL32_OTF) && (tr.ca5 == 1'b0)));
+
+  // Select the number of beats for this READ command.
+  if ((`DATA_WIDTH == 4) &&
+      ((tr.bl == BL32) ||
+       ((tr.bl == BL32_OTF) && (tr.ca5 == 1'b0))))
+    burst_limit = 16;
+
+  else if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0))
     burst_limit = 8;
+
   else
     burst_limit = 16;
 
+    // Select where the captured data is stored.
+  if (bl32_second_half)
+    burst_start = 16;
+
+  else if ((tr.bl == BC8_OTF) &&
+         (tr.ca5 == 1'b0) &&
+         tr.bc8_upper_half)
+    burst_start = 8;
+
+  else
+    burst_start = 0;
+
   capture_limit = burst_limit;
 
- if (tr.crc_en && (tr.bl == BL16))
+  if (tr.crc_en && (tr.bl == BL16))
     capture_limit = 18;
 
   `uvm_info("READ_CRC_DEBUG",
@@ -1499,164 +1858,191 @@ endtask
           burst_limit),
         UVM_LOW)
  
-  get_rd_preamble_info();
- 
-  `uvm_info("READ_DEBUG",$sformatf("READ PREAMBLE MODE=%b PREAMBLE=%0d tCK TCL=%0d DATA_WIDTH=%0d",current_rd_preamble,rd_preamble_tck,`TCL,`DATA_WIDTH),UVM_LOW)
- 
-  wait_cycles = `TCL - rd_preamble_tck;
- 
-  if (wait_cycles < 0) begin
 
-    `uvm_error("DDR5_MON",$sformatf("Invalid timing: TCL=%0d PREAMBLE=%0d",`TCL,rd_preamble_tck))
+  // ---------------------------------------------------------
+  // READ PREAMBLE AND RESPONSE DETECTION
+  // BL32 second half reuses first-half response detection.
+  // ---------------------------------------------------------
 
-    return;
+  if (bl32_second_half) begin
+
+    // First half has already detected the READ response.
+    // Do not wait for TCL again.
+    // Do not detect another READ preamble.
+
+    read_response_present = bl32_rd_response_present;
+
+    `uvm_info("MON_BL32_READ",
+      $sformatf("SECOND HALF: REUSING FIRST HALF RESPONSE=%0b",
+                read_response_present),
+      UVM_LOW)
 
   end
- 
-  repeat (wait_cycles)
-
-    @(vif.ddr5_mon_cb_t);
- 
-  for (int i = 0; i < rd_preamble_samples; i++) begin
- 
-    if ((i % 2) == 0) begin
- 
-      @(vif.ddr5_mon_cb_t);
- 
-      if (`DATA_WIDTH == 16) begin
- 
-        tr.dqsl_t_preamble[i] = vif.ddr5_mon_cb_t.dqsl_t;
-
-        tr.dqsl_c_preamble[i] = vif.ddr5_mon_cb_t.dqsl_c;
-
-        tr.dqsu_t_preamble[i] = vif.ddr5_mon_cb_t.dqsu_t;
-
-        tr.dqsu_c_preamble[i] = vif.ddr5_mon_cb_t.dqsu_c;
- 
-        `uvm_info("DDR5_MON_RD_PRE",$sformatf("PREAMBLE[%0d] T : DQSL_T=%b DQSL_C=%b DQSU_T=%b DQSU_C=%b",i,tr.dqsl_t_preamble[i],tr.dqsl_c_preamble[i],tr.dqsu_t_preamble[i],tr.dqsu_c_preamble[i]),UVM_LOW)
- 
-      end
-
-      else begin
- 
-        tr.dqs_t_preamble[i] = vif.ddr5_mon_cb_t.dqs_t;
-
-        tr.dqs_c_preamble[i] = vif.ddr5_mon_cb_t.dqs_c;
- 
-        `uvm_info("DDR5_MON_RD_PRE",$sformatf("PREAMBLE[%0d] T : DQS_T=%b DQS_C=%b",i,tr.dqs_t_preamble[i],tr.dqs_c_preamble[i]),UVM_LOW)
- 
-      end
- 
-    end
-
-    else begin
- 
-      @(vif.ddr5_mon_cb_c);
- 
-      if (`DATA_WIDTH == 16) begin
- 
-        tr.dqsl_t_preamble[i] = vif.ddr5_mon_cb_c.dqsl_t;
-
-        tr.dqsl_c_preamble[i] = vif.ddr5_mon_cb_c.dqsl_c;
-
-        tr.dqsu_t_preamble[i] = vif.ddr5_mon_cb_c.dqsu_t;
-
-        tr.dqsu_c_preamble[i] = vif.ddr5_mon_cb_c.dqsu_c;
- 
-        `uvm_info("DDR5_MON_RD_PRE",$sformatf("PREAMBLE[%0d] C : DQSL_T=%b DQSL_C=%b DQSU_T=%b DQSU_C=%b",i,tr.dqsl_t_preamble[i],tr.dqsl_c_preamble[i],tr.dqsu_t_preamble[i],tr.dqsu_c_preamble[i]),UVM_LOW)
- 
-      end
-
-      else begin
- 
-        tr.dqs_t_preamble[i] = vif.ddr5_mon_cb_c.dqs_t;
-
-        tr.dqs_c_preamble[i] = vif.ddr5_mon_cb_c.dqs_c;
- 
-        `uvm_info("DDR5_MON_RD_PRE",$sformatf("PREAMBLE[%0d] C : DQS_T=%b DQS_C=%b",i,tr.dqs_t_preamble[i],tr.dqs_c_preamble[i]),UVM_LOW)
- 
-      end
- 
-    end
- 
-  end
- 
-  read_response_present = 1'b1;
- 
-  if (`DATA_WIDTH == 16) begin
- 
-    for (int i = 0; i < rd_preamble_samples; i++) begin
- 
-      if ((tr.dqsl_t_preamble[i] !== 1'b0 && tr.dqsl_t_preamble[i] !== 1'b1) ||
-
-          (tr.dqsl_c_preamble[i] !== 1'b0 && tr.dqsl_c_preamble[i] !== 1'b1) ||
-
-          (tr.dqsu_t_preamble[i] !== 1'b0 && tr.dqsu_t_preamble[i] !== 1'b1) ||
-
-          (tr.dqsu_c_preamble[i] !== 1'b0 && tr.dqsu_c_preamble[i] !== 1'b1)) begin
- 
-        read_response_present = 1'b0;
-
-        break;
- 
-      end
- 
-    end
- 
-  end
-
   else begin
- 
-    for (int i = 0; i < rd_preamble_samples; i++) begin
- 
-      if ((tr.dqs_t_preamble[i] !== 1'b0 && tr.dqs_t_preamble[i] !== 1'b1) ||
 
-          (tr.dqs_c_preamble[i] !== 1'b0 && tr.dqs_c_preamble[i] !== 1'b1)) begin
- 
-        read_response_present = 1'b0;
+    get_rd_preamble_info();
 
-        break;
- 
-      end
- 
+    `uvm_info("READ_DEBUG",
+      $sformatf("READ PREAMBLE MODE=%b PREAMBLE=%0d tCK TCL=%0d DATA_WIDTH=%0d",
+        current_rd_preamble, rd_preamble_tck, `TCL, `DATA_WIDTH),
+      UVM_LOW)
+
+    wait_cycles = `TCL - rd_preamble_tck;
+
+    if (wait_cycles < 0) begin
+
+      `uvm_error("DDR5_MON",
+        $sformatf("Invalid timing: TCL=%0d PREAMBLE=%0d",
+                  `TCL, rd_preamble_tck))
+
+      return;
+
     end
- 
+
+    repeat (wait_cycles)
+      @(vif.ddr5_mon_cb_t);
+
+    // Capture READ preamble.
+    for (int i = 0; i < rd_preamble_samples; i++) begin
+
+      if ((i % 2) == 0) begin
+
+        @(vif.ddr5_mon_cb_t);
+
+        if (`DATA_WIDTH == 16) begin
+
+          tr.dqsl_t_preamble[i] = vif.ddr5_mon_cb_t.dqsl_t;
+          tr.dqsl_c_preamble[i] = vif.ddr5_mon_cb_t.dqsl_c;
+          tr.dqsu_t_preamble[i] = vif.ddr5_mon_cb_t.dqsu_t;
+          tr.dqsu_c_preamble[i] = vif.ddr5_mon_cb_t.dqsu_c;
+
+          `uvm_info("DDR5_MON_RD_PRE",
+            $sformatf("PREAMBLE[%0d] T : DQSL_T=%b DQSL_C=%b DQSU_T=%b DQSU_C=%b",
+              i, tr.dqsl_t_preamble[i], tr.dqsl_c_preamble[i],
+              tr.dqsu_t_preamble[i], tr.dqsu_c_preamble[i]),
+            UVM_LOW)
+
+        end
+        else begin
+
+          tr.dqs_t_preamble[i] = vif.ddr5_mon_cb_t.dqs_t;
+          tr.dqs_c_preamble[i] = vif.ddr5_mon_cb_t.dqs_c;
+
+          `uvm_info("DDR5_MON_RD_PRE",
+            $sformatf("PREAMBLE[%0d] T : DQS_T=%b DQS_C=%b",
+              i, tr.dqs_t_preamble[i], tr.dqs_c_preamble[i]),
+            UVM_LOW)
+
+        end
+
+      end
+      else begin
+
+        @(vif.ddr5_mon_cb_c);
+
+        if (`DATA_WIDTH == 16) begin
+
+          tr.dqsl_t_preamble[i] = vif.ddr5_mon_cb_c.dqsl_t;
+          tr.dqsl_c_preamble[i] = vif.ddr5_mon_cb_c.dqsl_c;
+          tr.dqsu_t_preamble[i] = vif.ddr5_mon_cb_c.dqsu_t;
+          tr.dqsu_c_preamble[i] = vif.ddr5_mon_cb_c.dqsu_c;
+
+          `uvm_info("DDR5_MON_RD_PRE",
+            $sformatf("PREAMBLE[%0d] C : DQSL_T=%b DQSL_C=%b DQSU_T=%b DQSU_C=%b",
+              i, tr.dqsl_t_preamble[i], tr.dqsl_c_preamble[i],
+              tr.dqsu_t_preamble[i], tr.dqsu_c_preamble[i]),
+            UVM_LOW)
+
+        end
+        else begin
+
+          tr.dqs_t_preamble[i] = vif.ddr5_mon_cb_c.dqs_t;
+          tr.dqs_c_preamble[i] = vif.ddr5_mon_cb_c.dqs_c;
+
+          `uvm_info("DDR5_MON_RD_PRE",
+            $sformatf("PREAMBLE[%0d] C : DQS_T=%b DQS_C=%b",
+              i, tr.dqs_t_preamble[i], tr.dqs_c_preamble[i]),
+            UVM_LOW)
+
+        end
+
+      end
+
+    end
+
+    // Check whether the READ response is present.
+    read_response_present = 1'b1;
+
+    if (`DATA_WIDTH == 16) begin
+
+      for (int i = 0; i < rd_preamble_samples; i++) begin
+
+        if ((tr.dqsl_t_preamble[i] !== 1'b0 && tr.dqsl_t_preamble[i] !== 1'b1) ||
+            (tr.dqsl_c_preamble[i] !== 1'b0 && tr.dqsl_c_preamble[i] !== 1'b1) ||
+            (tr.dqsu_t_preamble[i] !== 1'b0 && tr.dqsu_t_preamble[i] !== 1'b1) ||
+            (tr.dqsu_c_preamble[i] !== 1'b0 && tr.dqsu_c_preamble[i] !== 1'b1)) begin
+
+          read_response_present = 1'b0;
+          break;
+
+        end
+
+      end
+
+    end
+    else begin
+
+      for (int i = 0; i < rd_preamble_samples; i++) begin
+
+        if ((tr.dqs_t_preamble[i] !== 1'b0 && tr.dqs_t_preamble[i] !== 1'b1) ||
+            (tr.dqs_c_preamble[i] !== 1'b0 && tr.dqs_c_preamble[i] !== 1'b1)) begin
+
+          read_response_present = 1'b0;
+          break;
+
+        end
+
+      end
+
+    end
+
+    // Save the response result for the BL32 second half.
+    if (is_bl32)
+      bl32_rd_response_present = read_response_present;
+
   end
- 
+  
   if (!read_response_present) begin
  
     `uvm_info("DDR5_MON","NO READ DATA STROBE DETECTED - FILLING ALL 16 READ BEATS WITH X",UVM_LOW)
  
     for (int i = 0; i < capture_limit; i++) begin
-      
-      int disp_indx;
+       
+        int data_index;
 
-      disp_indx = i;
+      data_index = burst_start + i;
 
-      if ((tr.bl == BC8_OTF) && (tr.ca5 == 1'b0) && (tr.col[3] == 1'b1))
-        disp_indx = i + 8;
+      tr.dq_burst[data_index] = 'x;
 
-      tr.dq_burst[i] = 'x;
+      tr.dqs_t_burst[data_index] = 1'bx;
 
-      tr.dqs_t_burst[i] = 1'bx;
-
-      tr.dqs_c_burst[i] = 1'bx;
+      tr.dqs_c_burst[data_index] = 1'bx;
  
-      tr.dqsl_t_burst[i] = 1'bx;
+      tr.dqsl_t_burst[data_index] = 1'bx;
 
-      tr.dqsl_c_burst[i] = 1'bx;
+      tr.dqsl_c_burst[data_index] = 1'bx;
 
-      tr.dqsu_t_burst[i] = 1'bx;
+      tr.dqsu_t_burst[data_index] = 1'bx;
 
-      tr.dqsu_c_burst[i] = 1'bx;
+      tr.dqsu_c_burst[data_index] = 1'bx;
  
-      tr.dml_burst[i] = 1'bx;
+      tr.dml_burst[data_index] = 1'bx;
 
-      tr.dmu_burst[i] = 1'bx;
+      tr.dmu_burst[data_index] = 1'bx;
 
-      tr.dm_burst[i] = 1'bx;
+      tr.dm_burst[data_index] = 1'bx;
  
-      `uvm_info("DDR5_MON",$sformatf("READ[%0d] NO RESPONSE -> DQ=X",disp_indx),UVM_LOW)
+      `uvm_info("DDR5_MON",$sformatf("READ[%0d] NO RESPONSE -> DQ=X",data_index),UVM_LOW)
 
           // Mark CRC beats invalid when READ response is missing.
     if (tr.crc_en && (tr.bl == BL16)) begin
@@ -1682,32 +2068,28 @@ endtask
  
       for (int i = 0; i < capture_limit; i++) begin
 
-        int disp_indx;
+        int data_index;
 
-        disp_indx = i;
+        data_index = i;
 
-        if (tr.bc8_upper_half)
-          disp_indx = i + 8;
-        else if (tr.bl32_upper_half)
-          disp_indx = i + 16;
  
         if ((i % 2) == 0) begin
  
           @(vif.ddr5_mon_dqsl_t_cb);
  
-          tr.dq_burst[i] = vif.ddr5_mon_dqsl_t_cb.dq;
+          tr.dq_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dq;
 
-          tr.dqsl_t_burst[i] = vif.ddr5_mon_dqsl_t_cb.dqsl_t;
+          tr.dqsl_t_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dqsl_t;
 
-          tr.dqsl_c_burst[i] = vif.ddr5_mon_dqsl_t_cb.dqsl_c;
+          tr.dqsl_c_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dqsl_c;
 
-          tr.dqsu_t_burst[i] = vif.ddr5_mon_dqsl_t_cb.dqsu_t;
+          tr.dqsu_t_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dqsu_t;
 
-          tr.dqsu_c_burst[i] = vif.ddr5_mon_dqsl_t_cb.dqsu_c;
+          tr.dqsu_c_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dqsu_c;
  
-          tr.dml_burst[i] = vif.ddr5_mon_dqsl_t_cb.dml_n;
+          tr.dml_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dml_n;
 
-          tr.dmu_burst[i] = vif.ddr5_mon_dqsl_t_cb.dmu_n;
+          tr.dmu_burst[data_index] = vif.ddr5_mon_dqsl_t_cb.dmu_n;
  
         end
 
@@ -1715,23 +2097,23 @@ endtask
  
           @(vif.ddr5_mon_dqsl_c_cb);
  
-          tr.dq_burst[i] = vif.ddr5_mon_dqsl_c_cb.dq;
+          tr.dq_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dq;
 
-          tr.dqsl_t_burst[i] = vif.ddr5_mon_dqsl_c_cb.dqsl_t;
+          tr.dqsl_t_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dqsl_t;
 
-          tr.dqsl_c_burst[i] = vif.ddr5_mon_dqsl_c_cb.dqsl_c;
+          tr.dqsl_c_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dqsl_c;
 
-          tr.dqsu_t_burst[i] = vif.ddr5_mon_dqsl_c_cb.dqsu_t;
+          tr.dqsu_t_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dqsu_t;
 
-          tr.dqsu_c_burst[i] = vif.ddr5_mon_dqsl_c_cb.dqsu_c;
+          tr.dqsu_c_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dqsu_c;
  
-          tr.dml_burst[i] = vif.ddr5_mon_dqsl_c_cb.dml_n;
+          tr.dml_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dml_n;
 
-          tr.dmu_burst[i] = vif.ddr5_mon_dqsl_c_cb.dmu_n;
+          tr.dmu_burst[data_index] = vif.ddr5_mon_dqsl_c_cb.dmu_n;
  
         end
  
-        `uvm_info("DDR5_MON_READ_DQ",$sformatf("READ[%0d] DQ=%04h DQSL_T=%b DQSL_C=%b DQSU_T=%b DQSU_C=%b DML_n=%b DMU_n=%b",disp_indx,tr.dq_burst[i],tr.dqsl_t_burst[i],tr.dqsl_c_burst[i],tr.dqsu_t_burst[i],tr.dqsu_c_burst[i],tr.dml_burst[i],tr.dmu_burst[i]),UVM_LOW)
+        `uvm_info("DDR5_MON_READ_DQ",$sformatf("READ[%0d] DQ=%04h DQSL_T=%b DQSL_C=%b DQSU_T=%b DQSU_C=%b DML_n=%b DMU_n=%b",data_index,tr.dq_burst[data_index],tr.dqsl_t_burst[data_index],tr.dqsl_c_burst[data_index],tr.dqsu_t_burst[data_index],tr.dqsu_c_burst[data_index],tr.dml_burst[data_index],tr.dmu_burst[data_index]),UVM_LOW)
 
 	if (tr.crc_en && (tr.bl == BL16)) begin
   if (i == 16) begin
@@ -1756,28 +2138,23 @@ end
  
       for (int i = 0; i < capture_limit; i++) begin
 
-        int disp_indx;
+        int data_index;
 
-        disp_indx = i;
-
-        if (tr.bc8_upper_half)
-          disp_indx = i + 8;
-        else if (tr.bl32_upper_half)
-          disp_indx = i + 16;
+        data_index = burst_start + i;
  
         if ((i % 2) == 0) begin
  
           @(vif.ddr5_mon_dqs_t_cb);
  
-          tr.dq_burst[i] = vif.ddr5_mon_dqs_t_cb.dq;
+          tr.dq_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dq;
 
-          tr.dqs_t_burst[i] = vif.ddr5_mon_dqs_t_cb.dqs_t;
+          tr.dqs_t_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dqs_t;
 
-          tr.dqs_c_burst[i] = vif.ddr5_mon_dqs_t_cb.dqs_c;
+          tr.dqs_c_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dqs_c;
  
           if (`DATA_WIDTH == 8)
 
-            tr.dm_burst[i] = vif.ddr5_mon_dqs_t_cb.dm_n;
+            tr.dm_burst[data_index] = vif.ddr5_mon_dqs_t_cb.dm_n;
  
         end
 
@@ -1785,19 +2162,19 @@ end
  
           @(vif.ddr5_mon_dqs_c_cb);
  
-          tr.dq_burst[i] = vif.ddr5_mon_dqs_c_cb.dq;
+          tr.dq_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dq;
 
-          tr.dqs_t_burst[i] = vif.ddr5_mon_dqs_c_cb.dqs_t;
+          tr.dqs_t_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dqs_t;
 
-          tr.dqs_c_burst[i] = vif.ddr5_mon_dqs_c_cb.dqs_c;
+          tr.dqs_c_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dqs_c;
  
           if (`DATA_WIDTH == 8)
 
-            tr.dm_burst[i] = vif.ddr5_mon_dqs_c_cb.dm_n;
+            tr.dm_burst[data_index] = vif.ddr5_mon_dqs_c_cb.dm_n;
  
         end
  
-        `uvm_info("DDR5_MON_READ_DQ",$sformatf("READ[%0d] DQ=%0h DQS_T=%b DQS_C=%b",disp_indx,tr.dq_burst[i],tr.dqs_t_burst[i],tr.dqs_c_burst[i]),UVM_LOW)
+        `uvm_info("DDR5_MON_READ_DQ",$sformatf("READ[%0d] DQ=%0h DQS_T=%b DQS_C=%b",data_index,tr.dq_burst[data_index],tr.dqs_t_burst[data_index],tr.dqs_c_burst[data_index]),UVM_LOW)
 
 	if (tr.crc_en && (tr.bl == BL16)) begin
 

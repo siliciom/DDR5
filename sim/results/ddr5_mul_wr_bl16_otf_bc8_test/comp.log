@@ -1,0 +1,84 @@
+QuestaSim-64 vlog 2026.2_1 Compiler 2026.06 Jun 25 2026
+** Warning: (vlog-13288) Multiple macros defined in +define+ command line switch.
+Start time: 10:32:47 on Nov 12,2026
+vlog -work work -sv ../Design/ddr5_pkg.sv ../Design/ddr5_speed_profile.sv ../Design/ddr5_density_profile.sv ../Design/ddr5_address_map.sv ../Design/ddr5_alert_controller.sv ../Design/ddr5_bank_controller.sv ../Design/ddr5_burst_controller.sv ../Design/ddr5_cmd_capture.sv ../Design/ddr5_column_address_latch.sv ../Design/ddr5_column_decoder.sv ../Design/ddr5_command_decoder.sv ../Design/ddr5_dq_driver.sv ../Design/ddr5_dq_receiver.sv ../Design/ddr5_init_fsm.sv ../Design/ddr5_io_gating.sv ../Design/ddr5_memory_array.sv ../Design/ddr5_mode_register_file.sv ../Design/ddr5_mpc_controller.sv ../Design/ddr5_odt_vref_zq.sv ../Design/ddr5_phy_digital.sv ../Design/ddr5_power_controller.sv ../Design/ddr5_read_data_path.sv ../Design/ddr5_read_fifo.sv ../Design/ddr5_refresh_controller.sv ../Design/ddr5_row_buffer.sv ../Design/ddr5_row_decoder.sv ../Design/ddr5_timing_manager.sv ../Design/ddr5_training_controller.sv ../Design/ddr5_write_data_path.sv ../Design/ddr5_write_fifo.sv ../Design/ddr5_sdram_sanity.sv ../config/ddr5_tb_pkg.sv ../top/ddr5_interface.sv ../sequences/ddr5_seq_pkg.sv ../agents/ddr5_agent_pkg.sv ../env/ddr5_env_pkg.sv ../tests/ddr5_test_pkg.sv ../top/ddr5_top.sv "+define+DDR_X8+define+DDR5_FREQ_2400" -l ./results/ddr5_mul_wr_bl16_otf_bc8_test/comp.log 
+-- Compiling package ddr5_pkg
+-- Compiling package ddr5_speed_profile
+-- Compiling package ddr5_density_profile
+-- Compiling module ddr5_address_map
+-- Compiling module ddr5_alert_controller
+-- Compiling module ddr5_bank_controller
+-- Compiling module ddr5_burst_controller
+-- Compiling module ddr5_cmd_capture
+-- Compiling module ddr5_column_address_latch
+-- Compiling module ddr5_column_decoder
+-- Compiling module ddr5_command_decoder
+-- Importing package ddr5_pkg
+-- Compiling module ddr5_dq_driver
+-- Compiling module ddr5_dq_receiver
+-- Compiling module ddr5_init_fsm
+-- Compiling module ddr5_io_gating
+-- Compiling module ddr5_memory_array
+-- Compiling module ddr5_mode_register_file
+-- Compiling module ddr5_mpc_controller
+-- Compiling module ddr5_odt_vref_zq
+-- Compiling module ddr5_phy_digital
+-- Compiling module ddr5_power_controller
+-- Compiling module ddr5_read_data_path
+-- Compiling module ddr5_read_fifo
+-- Compiling module ddr5_refresh_controller
+-- Compiling module ddr5_row_buffer
+-- Compiling module ddr5_row_decoder
+-- Compiling module ddr5_timing_manager
+-- Compiling module ddr5_training_controller
+-- Compiling module ddr5_write_data_path
+-- Compiling module ddr5_write_fifo
+-- Compiling module ddr5_sdram_sanity
+-- Importing package ddr5_speed_profile
+-- Compiling package ddr5_tb_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) ../config/ddr5_tb_pkg.sv(4): Using implicit +incdir+/opt/Siemens/questaone/2026.2/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+** Warning: ** while parsing file included at ../config/ddr5_tb_pkg.sv(7)
+** at ../config/ddr5_timingpar.sv(86): (vlog-13543) `timescale directive not allowed inside design elements.
+-- Importing package ddr5_seq_pkg
+-- Importing package ddr5_agent_pkg
+-- Importing package ddr5_env_pkg
+-- Importing package ddr5_test_pkg
+-- Compiling package ddr5_interface_sv_unit
+-- Compiling interface ddr5_interface
+-- Compiling package ddr5_seq_pkg
+** Warning: ../sequences/ddr5_mul_conseq_wr_rd_db_x8_seq.sv(167): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+** Warning: ../sequences/ddr5_mul_nonconseq_wr_rd_db_seq.sv(141): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+** Warning: ../sequences/ddr5_mul_nonconseq_wr_rd_sb_x8_seq.sv(163): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+** Warning: ../sequences/ddr5_mul_con_noncon_wr_rd_x8_seq.sv(186): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+-- Compiling package ddr5_agent_pkg
+** Warning: ** while parsing file included at ../agents/ddr5_agent_pkg.sv(8)
+** at ../config/ddr5_timingpar.sv(86): (vlog-13543) `timescale directive not allowed inside design elements.
+** Warning: ../agents/ddr5_monitor.sv(824): (vlog-8386) An enum variable 'wr_tr.wr_preamble' of type 'write_preamble' may only be assigned the same enum typed variable or one of its values. Value 'this.current_wr_preamble' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(826): (vlog-8386) An enum variable 'wr_tr.crc_en' of type 'crc_enable' may only be assigned the same enum typed variable or one of its values. Value 'this.current_crc_en' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(995): (vlog-8386) An enum variable 'rd_tr.rd_preamble' of type 'read_preamble' may only be assigned the same enum typed variable or one of its values. Value 'this.current_rd_preamble' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(997): (vlog-8386) An enum variable 'rd_tr.crc_en' of type 'crc_enable' may only be assigned the same enum typed variable or one of its values. Value 'this.current_crc_en' requires an explicit cast.
+** Warning: ../agents/ddr5_monitor.sv(148): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+-- Compiling package ddr5_env_pkg
+** Warning: ** while parsing file included at ../env/ddr5_env_pkg.sv(11)
+** while parsing file included at ../env/ddr5_scoreboard.sv(1)
+** at ../config/ddr5_timingpar.sv(86): (vlog-13543) `timescale directive not allowed inside design elements.
+** Warning: ../env/ddr5_scoreboard.sv(1280): (vlog-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+-- Compiling package ddr5_test_pkg
+-- Compiling interface ddr5_interface
+** Warning: ** while parsing file included at ../top/ddr5_top.sv(3)
+** at ../top/ddr5_interface.sv(4): (vlog-2275) Existing interface 'ddr5_interface' at line 4 will be overwritten.
+-- Compiling package ddr5_top_sv_unit
+-- Compiling interface ddr5_interface
+-- Compiling module ddr5_top
+-- Importing package ddr5_tb_pkg
+
+Top level modules:
+	ddr5_top
+vlog: End time: 10:32:48 on Nov 12,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 15
+
+=================================
+COMPILE PASSED
+Time : Thu Nov 12 10:32:48 UTC 2026
+=================================

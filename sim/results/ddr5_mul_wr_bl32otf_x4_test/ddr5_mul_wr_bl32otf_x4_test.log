@@ -1,0 +1,1391 @@
+# ** Note: (vsim-220) 'questa.ini' is used as the ini file.
+# vsim -debugDB -voptargs="+acc" work.ddr5_top "+UVM_TESTNAME=ddr5_mul_wr_bl32otf_x4_test" "+UVM_VERBOSITY=UVM_LOW" -l ./results/ddr5_mul_wr_bl32otf_x4_test/ddr5_mul_wr_bl32otf_x4_test.log -qwavedb=+wavefile=./results/ddr5_mul_wr_bl32otf_x4_test/qwave.db 
+# Start time: 06:11:12 on Nov 17,2026
+# Loading Siemens Visualizer shared object '/opt/Siemens/questaone/2026.2/questasim/linux_x86_64/VisualizerRls/bin/libqvisualizer.so'
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Note: (vsim-8611) Generating debug db.
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Warning: ../sequences/ddr5_mul_conseq_wr_rd_db_x8_seq.sv(167): (vopt-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+# ** Warning: ../sequences/ddr5_mul_nonconseq_wr_rd_sb_x8_seq.sv(163): (vopt-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+# ** Warning: ../sequences/ddr5_mul_con_noncon_wr_rd_x8_seq.sv(186): (vopt-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+# ** Warning: ../env/ddr5_scoreboard.sv(1292): (vopt-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+# ** Warning: ../agents/ddr5_monitor.sv(175): (vopt-2240) Treating stand-alone use of function 'pop_front' as an implicit VOID cast.
+# ** Note: (vopt-143) Recognized 1 FSM in module "ddr5_training_controller(fast)".
+# ** Note: (vopt-4301) Memory core inferred for signal 'mem' width=128, depth=4, type=RAM at location ../Design/ddr5_read_fifo.sv:20
+# ** Note: (vopt-4301) Memory core inferred for signal 'ecc_mem' width=16, depth=131072, type=RAM at location ../Design/ddr5_memory_array.sv:23
+# ** Note: (vopt-4301) Memory core inferred for signal 'mem' width=128, depth=131072, type=RAM at location ../Design/ddr5_memory_array.sv:22
+# ** Note: (vopt-143) Recognized 1 FSM in module "ddr5_init_fsm(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=6.
+# //  Questa Sim-64
+# //  Version 2026.2_1 linux_x86_64 Jun 25 2026
+# //
+# // Unpublished work. Copyright 2026 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.ddr5_interface(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.ddr5_seq_pkg(fast)
+# Loading work.ddr5_agent_pkg(fast)
+# Loading work.ddr5_env_pkg(fast)
+# Loading work.ddr5_test_pkg(fast)
+# Loading work.ddr5_tb_pkg(fast)
+# Loading work.ddr5_top_sv_unit(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.ddr5_top(fast)
+# Loading work.ddr5_interface(fast__2)
+# Loading work.ddr5_speed_profile(fast)
+# Loading work.ddr5_pkg(fast)
+# Loading work.ddr5_sdram_sanity(fast)
+# Loading work.ddr5_cmd_capture(fast)
+# Loading work.ddr5_command_decoder(fast)
+# Loading work.ddr5_address_map(fast)
+# Loading work.ddr5_timing_manager(fast)
+# Loading work.ddr5_bank_controller(fast)
+# Loading work.ddr5_row_buffer(fast)
+# Loading work.ddr5_row_decoder(fast)
+# Loading work.ddr5_column_address_latch(fast)
+# Loading work.ddr5_column_decoder(fast)
+# Loading work.ddr5_mode_register_file(fast)
+# Loading work.ddr5_burst_controller(fast)
+# Loading work.ddr5_memory_array(fast)
+# Loading work.ddr5_read_fifo(fast)
+# Loading work.ddr5_read_data_path(fast)
+# Loading work.ddr5_write_fifo(fast)
+# Loading work.ddr5_write_data_path(fast)
+# Loading work.ddr5_phy_digital(fast)
+# Loading work.ddr5_io_gating(fast)
+# Loading work.ddr5_dq_receiver(fast)
+# Loading work.ddr5_dq_driver(fast)
+# Loading work.ddr5_refresh_controller(fast)
+# Loading work.ddr5_init_fsm(fast)
+# Loading work.ddr5_training_controller(fast)
+# Loading work.ddr5_mpc_controller(fast)
+# Loading work.ddr5_power_controller(fast)
+# Loading work.ddr5_odt_vref_zq(fast)
+# Loading work.ddr5_alert_controller(fast)
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum bit[1:0] ddr5_seq_pkg::write_preamble' from type 'bit[1:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /ddr5_agent_pkg File: ../agents/ddr5_monitor.sv Line: 895
+# ** Warning: (vsim-8386) Illegal assignment to type 'enum bit[2:0] ddr5_seq_pkg::read_preamble' from type 'bit[2:0]': An enum variable may only be assigned the same enum typed variable or one of its values.
+#    Time: 0 ps  Iteration: 0  Region: /ddr5_agent_pkg File: ../agents/ddr5_monitor.sv Line: 1153
+# ** Warning: (vsim-3015) [PCDPC] - Port size (8) does not match connection size (4) for port 'dq'. The port definition is at: ../Design/ddr5_sdram_sanity.sv(505).
+#    Time: 0 ps  Iteration: 0  Instance: /ddr5_top/DUT File: ../top/ddr5_top.sv Line: 35
+# Loading /opt/Siemens/questaone/2026.2/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# ** Note: (vsim-8900) Creating design debug database vsim.dbg.
+# Design was not optimized with -debug, pdi flow is disabled
+# +nopdi flow is activated
+#  wave file name = ./results/ddr5_mul_wr_bl32otf_x4_test/qwave.db
+# 
+# *****************************************************************
+#    Using QuickLZ compression software.
+# *****************************************************************
+# 
+# Siemens software version 2026.2_1 (Build number 0)
+# Unpublished work. Copyright 2026 Siemens
+# qwavedb_dumpvars: Initiating qwavedb waveform capturing
+# 
+# 
+# qwavedb_dumpvars: Done initiating qwavedb waveform capturing
+# 
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO @ 0: reporter [RNTST] Running test ddr5_mul_wr_bl32otf_x4_test...
+# 
+#### Factory Configuration (*)
+# 
+#   No instance or type overrides are registered with this factory
+# 
+# All types registered with the factory: 120 total
+# (types without type names will not be printed)
+# 
+#   Type Name
+#   ---------
+#   ddr5_2act_without_pre_sb_seq_x8
+#   ddr5_2act_without_pre_sb_test_x8
+#   ddr5_act4_wr_pre_same_bg_1600_seq
+#   ddr5_act4_wr_pre_same_bg_1600_test
+#   ddr5_agent
+#   ddr5_all_cmd_fsm_seq
+#   ddr5_all_cmd_fsm_test
+#   ddr5_bl16_bc8otf_wap_seq
+#   ddr5_bl16_bc8otf_wap_test
+#   ddr5_bl32_wap_x4_seq
+#   ddr5_bl32_wap_x4_test
+#   ddr5_conseq_tccd1_test
+#   ddr5_conseq_tccd2_test
+#   ddr5_conseq_tccd3_test
+#   ddr5_conseq_tccd4_test
+#   ddr5_conseq_tccd5_test
+#   ddr5_driver
+#   ddr5_env
+#   ddr5_monitor
+#   ddr5_mul_con_noncon_wr_rd_x8_seq
+#   ddr5_mul_con_noncon_wr_rd_x8_test
+#   ddr5_mul_conseq_wr_rd_db_x8_seq
+#   ddr5_mul_conseq_wr_rd_db_x8_test
+#   ddr5_mul_nonconseq_wr_rd_sb_x8_seq
+#   ddr5_mul_nonconseq_wr_rd_sb_x8_test
+#   ddr5_mul_wr_bl16_1600_x16_seq
+#   ddr5_mul_wr_bl16_1600_x16_test
+#   ddr5_mul_wr_bl16_1600_x4_seq
+#   ddr5_mul_wr_bl16_1600_x4_test
+#   ddr5_mul_wr_bl16_1600_x8_seq
+#   ddr5_mul_wr_bl16_1600_x8_test
+#   ddr5_mul_wr_bl16_otf_bc8_seq
+#   ddr5_mul_wr_bl16_otf_bc8_test
+#   ddr5_mul_wr_bl32_x4_seq
+#   ddr5_mul_wr_bl32_x4_test
+#   ddr5_mul_wr_bl32otf_x4_seq
+#   ddr5_mul_wr_bl32otf_x4_test
+#   ddr5_powerdown_seq
+#   ddr5_powerdown_test
+#   ddr5_read_AP_seq_x8
+#   ddr5_read_AP_test_x8
+#   ddr5_reset_seq_x8
+#   ddr5_reset_test_x8
+#   ddr5_scoreboard
+#   ddr5_seq
+#   ddr5_seq_corrupt_crc
+#   ddr5_seq_crc
+#   ddr5_seq_crc_m_wr
+#   ddr5_seq_item
+#   ddr5_seq_mr_fill
+#   ddr5_seq_x8
+#   ddr5_sequencer
+#   ddr5_tFAW_4bank_1600_seq
+#   ddr5_tFAW_4bank_1600_test
+#   ddr5_tFAW_bank_1600_seq
+#   ddr5_tFAW_bank_1600_test
+#   ddr5_test
+#   ddr5_test_corrupt_crc
+#   ddr5_test_crc
+#   ddr5_test_crc_m_wr
+#   ddr5_test_mr_fill
+#   ddr5_test_x8
+#   ddr5_wr_bl16_otf_bc8_1600_seq
+#   ddr5_wr_bl16_otf_bc8_1600_test
+#   ddr5_wr_bl16_otf_bl32_1600_seq
+#   ddr5_wr_bl16_otf_bl32_1600_test
+#   ddr5_wr_bl32_seq
+#   ddr5_wr_bl32_test
+#   ddr5_wr_rd_seq_x16
+#   ddr5_wr_rd_seq_x4
+#   ddr5_wr_rd_seq_x8
+#   ddr5_wr_rd_test_x16
+#   ddr5_wr_rd_test_x4
+#   ddr5_wr_rd_test_x8
+#   ddr5_wr_rd_without_act_seq_x8
+#   ddr5_wr_rd_without_act_test_x8
+#   ddr5_write_AP_seq_x8
+#   ddr5_write_AP_test_x8
+#   ddr5_write_DM_seq_x16
+#   ddr5_write_DM_seq_x8
+#   ddr5_write_DM_test_x16
+#   ddr5_write_DM_test_x8
+#   questa_uvm_recorder
+# (*) Types with no associated type name will be printed as <unknown>
+# 
+####
+# 
+# UVM_INFO ../agents/ddr5_driver.sv(100) @ 0: uvm_test_top.envh.agt.drvh [DDR5_TCCD_CFG] Configured tCCD_S=8 CK
+# UVM_INFO ../env/ddr5_scoreboard.sv(59) @ 0: uvm_test_top.envh.scrb [DDR5_SB] tCK = 0.417 ns
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# -------------------------------------------------------------------
+# Name                       Type                         Size  Value
+# -------------------------------------------------------------------
+# uvm_test_top               ddr5_mul_wr_bl32otf_x4_test  -     @476 
+#   envh                     ddr5_env                     -     @486 
+#     agt                    ddr5_agent                   -     @493 
+#       drvh                 ddr5_driver                  -     @531 
+#         rsp_port           uvm_analysis_port            -     @546 
+#         seq_item_port      uvm_seq_item_pull_port       -     @538 
+#       monh                 ddr5_monitor                 -     @516 
+#         ddr5_ap            uvm_analysis_port            -     @523 
+#       seqh                 ddr5_sequencer               -     @554 
+#         rsp_export         uvm_analysis_export          -     @561 
+#         seq_item_export    uvm_seq_item_pull_imp        -     @655 
+#         arbitration_queue  array                        0     -    
+#         lock_queue         array                        0     -    
+#         num_last_reqs      integral                     32    'd1  
+#         num_last_rsps      integral                     32    'd1  
+#     scrb                   ddr5_scoreboard              -     @500 
+#       sb_port              uvm_analysis_imp             -     @507 
+# -------------------------------------------------------------------
+# 
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(26) @ 0: uvm_test_top.envh.agt.seqh@@seqh [SEQ] GENERATING TRANSACTION
+# UVM_INFO ../agents/ddr5_monitor.sv(313) @ 416: uvm_test_top.envh.agt.monh [DDR5_MON] STABLE-POWER RESET DETECTED - RESET_n LOW
+# UVM_INFO ../agents/ddr5_monitor.sv(242) @ 416: uvm_test_top.envh.agt.monh [DDR5_MON] STABLE-POWER RESET DETECTED - CLEARING MONITOR STATE
+# UVM_INFO ../agents/ddr5_monitor.sv(298) @ 416: uvm_test_top.envh.agt.monh [DDR5_MON] MONITOR BANK STATE CLEARED AFTER RESET
+# UVM_INFO ../env/ddr5_scoreboard.sv(1269) @ 416: uvm_test_top.envh.scrb [DDR5_SB] RESET TRANSACTION RECEIVED
+# UVM_INFO ../env/ddr5_scoreboard.sv(418) @ 416: uvm_test_top.envh.scrb [DDR5_SB] RESET RECEIVED - BANK STATE CLEARED
+# UVM_INFO ../agents/ddr5_monitor.sv(333) @ 416: uvm_test_top.envh.agt.monh [DDR5_MON] RESET TRANSACTION SENT TO SCOREBOARD
+# UVM_INFO ../agents/ddr5_monitor.sv(339) @ 133536: uvm_test_top.envh.agt.monh [DDR5_MON] STABLE-POWER RESET RELEASED - RESET_n HIGH
+# UVM_INFO ../agents/ddr5_driver.sv(787) @ 137904: uvm_test_top.envh.agt.drvh [DDR5_MRW] Driving MRW: MRA=0 OPCODE=0x03
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 138736: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00000000000101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 139152: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00000000000011
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 139152: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00000000000101 CA2=00000000000011
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 139152: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=MRW BG=0 BA=0 CA1=00000000000101 CA2=00000000000011
+# UVM_INFO ../agents/ddr5_monitor.sv(555) @ 139152: uvm_test_top.envh.agt.monh [MON_MR0_DEBUG] MR0 DETECTED : BL=BL32_OTF
+# UVM_INFO ../agents/ddr5_monitor.sv(580) @ 139152: uvm_test_top.envh.agt.monh [DDR5_MON] MRW : MRA=0 DATA=3
+# UVM_INFO ../agents/ddr5_driver.sv(787) @ 148720: uvm_test_top.envh.agt.drvh [DDR5_MRW] Driving MRW: MRA=5 OPCODE=0x00
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 149552: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00000010100101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 149968: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00000000000000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 149968: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00000010100101 CA2=00000000000000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 149968: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=MRW BG=0 BA=0 CA1=00000010100101 CA2=00000000000000
+# UVM_INFO ../agents/ddr5_monitor.sv(580) @ 149968: uvm_test_top.envh.agt.monh [DDR5_MON] MRW : MRA=5 DATA=0
+# UVM_INFO ../agents/ddr5_driver.sv(787) @ 159536: uvm_test_top.envh.agt.drvh [DDR5_MRW] Driving MRW: MRA=6 OPCODE=0x17
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 160368: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00000011000101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 160784: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00000000010111
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 160784: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00000011000101 CA2=00000000010111
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 160784: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=MRW BG=0 BA=0 CA1=00000011000101 CA2=00000000010111
+# UVM_INFO ../agents/ddr5_monitor.sv(580) @ 160784: uvm_test_top.envh.agt.monh [DDR5_MON] MRW : MRA=6 DATA=23
+# UVM_INFO ../agents/ddr5_driver.sv(787) @ 170352: uvm_test_top.envh.agt.drvh [DDR5_MRW] Driving MRW: MRA=8 OPCODE=0x88
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 171184: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00000100000101
+# UVM_INFO ../agents/ddr5_driver.sv(811) @ 171600: uvm_test_top.envh.agt.drvh [DDR5_DRV] MR8 UPDATED: OPCODE=0x88 WR_PRE=1 WR_POST=1
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 171600: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00000010001000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 171600: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00000100000101 CA2=00000010001000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 171600: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=MRW BG=0 BA=0 CA1=00000100000101 CA2=00000010001000
+# UVM_INFO ../agents/ddr5_monitor.sv(566) @ 171600: uvm_test_top.envh.agt.monh [MON_MR8_DEBUG] MR8 opcode=88 WR_PRE_BITS=01 WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(580) @ 171600: uvm_test_top.envh.agt.monh [DDR5_MON] MRW : MRA=8 DATA=136
+# UVM_INFO ../agents/ddr5_driver.sv(787) @ 181168: uvm_test_top.envh.agt.drvh [DDR5_MRW] Driving MRW: MRA=50 OPCODE=0x00
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 182000: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00011001000101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 182416: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00000000000000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 182416: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00011001000101 CA2=00000000000000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 182416: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=MRW BG=0 BA=0 CA1=00011001000101 CA2=00000000000000
+# UVM_INFO ../agents/ddr5_monitor.sv(574) @ 182416: uvm_test_top.envh.agt.monh [MON_MR50] MR50 DETECTED: CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(580) @ 182416: uvm_test_top.envh.agt.monh [DDR5_MON] MRW : MRA=50 DATA=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 191984: uvm_test_top.envh.agt.drvh [DRV] Received CMD=10 BL=BL32_OTF BG=1 BA=1 ca5=0 C10=0 SECOND_WR=11 SECOND_RD=11 COL=1286
+# UVM_INFO ../agents/ddr5_driver.sv(787) @ 191984: uvm_test_top.envh.agt.drvh [DDR5_MRW] Driving MRW: MRA=67 OPCODE=0x8f
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 192816: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00100001100101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 193232: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00000010001111
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 193232: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00100001100101 CA2=00000010001111
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 193232: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=MRW BG=0 BA=0 CA1=00100001100101 CA2=00000010001111
+# UVM_INFO ../agents/ddr5_monitor.sv(580) @ 193232: uvm_test_top.envh.agt.monh [DDR5_MON] MRW : MRA=67 DATA=143
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(46) @ 202800: uvm_test_top.envh.agt.seqh@@seqh [SEQ_MRW] MRW -> BL=BL32_OTF RL=RL22 WR_PRE=WR_PRE_2TCK WR_POST=WR_PSTBLE_1_5TCK
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(63) @ 202800: uvm_test_top.envh.agt.seqh@@seqh [SEQ_RAND] BG=2 BA=0 ROW=11324 TARGET_COL=896
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 202800: uvm_test_top.envh.agt.drvh [DRV] Received CMD=2 BL=BC8_OTF BG=1 BA=1 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=1982
+# UVM_INFO ../agents/ddr5_driver.sv(877) @ 202800: uvm_test_top.envh.agt.drvh [DDR5_DRV] DRIVING ACTIVATE BG=2 BA=0 ROW=11324
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 203632: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000110000
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 204048: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00001011000011
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 204048: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000110000 CA2=00001011000011
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 204048: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=ACTIVATE BG=0 BA=0 CA1=00001000110000 CA2=00001011000011
+# UVM_INFO ../agents/ddr5_monitor.sv(645) @ 204048: uvm_test_top.envh.agt.monh [MON_BANK_STATE] AFTER ACTIVATE: BG=2 BA=0 OPEN=1 ROW=11324
+# UVM_INFO ../agents/ddr5_monitor.sv(657) @ 204048: uvm_test_top.envh.agt.monh [DDR5_MON] ACTIVATE : BG=2 BA=0 ROW=11324
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 204048: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=ACTIVATE BG=2 BA=0 ROW=11324 COL=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(1306) @ 204048: uvm_test_top.envh.scrb [DDR5_FAW] ACTIVATE COUNT=1 BG=2 BA=0 ROW=11324 TIME=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(1327) @ 204048: uvm_test_top.envh.scrb [DDR5_SB] ACTIVATE BG=2 BA=0 ROW=11324 -> BANK OPEN
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(85) @ 218192: uvm_test_top.envh.agt.seqh@@seqh [SEQ_ACTIVATE] ACTIVATE BG=2 BA=0 ROW=11324
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 218192: uvm_test_top.envh.agt.drvh [DRV] Received CMD=3 BL=BL32_OTF BG=1 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=896
+# UVM_INFO ../agents/ddr5_driver.sv(2176) @ 218192: uvm_test_top.envh.agt.drvh [BL32_OTF_DRV] BL32 OTF selected: CA5=1, using BL16 WRITE
+# UVM_INFO ../agents/ddr5_driver.sv(1759) @ 218192: uvm_test_top.envh.agt.drvh [DDR5_CRC_ENABLE] MR50 CRC_EN=0
+# UVM_INFO ../agents/ddr5_driver.sv(1770) @ 218192: uvm_test_top.envh.agt.drvh [OTF_DEBUG] COMMON WRITE: BL=BL32_OTF CA5=1 CMD_BL=1 CA1=00001000101101 CA1_BIT5=1 C10=0 BURST_EXPECTED=16
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 219024: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000101101
+# UVM_INFO ../agents/ddr5_driver.sv(1800) @ 219440: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE BG=2 BA=0 COL=896 CA1=           557
+# UVM_INFO ../agents/ddr5_driver.sv(1942) @ 219440: uvm_test_top.envh.agt.drvh [CRC_COPY] CRC_EN=0 UI17=0009 UI18=0008
+# UVM_INFO ../agents/ddr5_driver.sv(1969) @ 219440: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE[0] CMD BG=2 BA=0 COL=896 TCCD=0 MODE=WR_NORMAL
+# UVM_INFO ../agents/ddr5_driver.sv(1006) @ 219440: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=219000] WRITE PREAMBLE START WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 219440: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011100000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 219440: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000101101 CA2=00010011100000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 219440: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=WRITE BG=0 BA=0 CA1=00001000101101 CA2=00010011100000
+# UVM_INFO ../agents/ddr5_monitor.sv(899) @ 219440: uvm_test_top.envh.agt.monh [MON_CRC] WRITE CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(969) @ 219440: uvm_test_top.envh.agt.monh [MON_BANK_STATE] BEFORE WRITE: BG=2 BA=0 OPEN=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1040) @ 219440: uvm_test_top.envh.agt.monh [MON_SEAMLESS] WRITE BG=2 PREV_BG=2 TCCD=0 BL16=1 SEAMLESS=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1048) @ 219440: uvm_test_top.envh.agt.monh [DDR5_MON]    WRITE : BG=2 BA=0 ROW=11324 COL=896 WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1371) @ 219440: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] BL=BL32_OTF CA5=1 SECOND_HALF=0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1385) @ 219440: uvm_test_top.envh.agt.monh [WRITE_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1391) @ 219440: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] WRITE BL=BL32_OTF CA5=1 SECOND_HALF+0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1436) @ 219440: uvm_test_top.envh.agt.monh [WRITE_TIMING] WR_PRE=2 PRE_WAIT=18 DQ_WAIT=20 DATA_WIDTH=4
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(123) @ 219440: uvm_test_top.envh.agt.seqh@@seqh [SEQ_WRITE] WRITE BG=2 BA=0 COL=896 CA5=1 SECOND_WRITE=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 219440: uvm_test_top.envh.agt.drvh [DRV] Received CMD=5 BL=BL32_OTF BG=1 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=896
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 227136: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[0] T : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 227344: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=0 DATA=e
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 227344: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=0 CRC_HIGH=e
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 227344: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=227000 UI=0 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 227344: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[0] = e
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 227344: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=227000 UI=0 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 227344: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[1] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 227552: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[2] T : DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1072) @ 227552: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=228000] WRITE PREAMBLE END
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 227552: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=1 DATA=2
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 227552: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[1] = 2
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 227552: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=1 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 227760: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=2 DATA=9
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 227760: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=2 CRC_HIGH=9
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 227760: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=2 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 227760: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[2] = 9
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 227760: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=2 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1548) @ 227760: uvm_test_top.envh.agt.monh [WRITE_DQ] DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 227760: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[3] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1526) @ 227760: uvm_test_top.envh.agt.monh [WR_PRE] WRITE PREAMBLE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(1653) @ 227760: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] T | DQ=0e DQS_T=1 DQS_C=0 DM_n=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1673) @ 227760: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] DQ=e DQS_T=1 DQS_C=0 x4 | DM NOT SUPPORTED
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 227968: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=3 DATA=5
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 227968: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[3] = 5
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 227968: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=3 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 227968: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[1] C | DQ=2 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 228176: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=4 DATA=a
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 228176: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=4 CRC_HIGH=a
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 228176: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=4 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 228176: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[4] = a
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 228176: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=4 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 228176: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[2] T | DQ=9 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 228384: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=5 DATA=8
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 228384: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[5] = 8
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 228384: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=228000 UI=5 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 228384: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[3] C | DQ=5 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 228592: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=6 DATA=3
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 228592: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=6 CRC_HIGH=3
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 228592: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=6 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 228592: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[6] = 3
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 228592: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=6 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 228592: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[4] T | DQ=a | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 228800: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=7 DATA=4
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 228800: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[7] = 4
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 228800: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=7 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 228800: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[5] C | DQ=8 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 229008: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=8 DATA=1
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 229008: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=8 CRC_HIGH=1
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 229008: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=8 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 229008: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[8] = 1
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 229008: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=8 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 229008: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[6] T | DQ=3 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 229216: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=9 DATA=2
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 229216: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[9] = 2
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 229216: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=9 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 229216: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[7] C | DQ=4 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 229424: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=10 DATA=f
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 229424: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=10 CRC_HIGH=f
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 229424: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=10 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 229424: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[10] = f
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 229424: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=229000 UI=10 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 229424: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[8] T | DQ=1 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 229632: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=11 DATA=b
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 229632: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[11] = b
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 229632: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=11 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 229632: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[9] C | DQ=2 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 229840: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=12 DATA=1
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 229840: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=12 CRC_HIGH=1
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 229840: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=12 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 229840: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[12] = 1
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 229840: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=12 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 229840: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[10] T | DQ=f | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 230048: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=13 DATA=3
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 230048: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[13] = 3
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 230048: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=13 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 230048: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[11] C | DQ=b | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 230256: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=14 DATA=8
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 230256: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=14 CRC_HIGH=8
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 230256: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=14 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 230256: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[14] = 8
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 230256: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=14 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 230256: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[12] T | DQ=1 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 230464: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=15 DATA=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 230464: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[15] = 0
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 230464: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=230000 UI=15 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 230464: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[13] C | DQ=3 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1573) @ 230672: uvm_test_top.envh.agt.drvh [DQ_RELEASE] TIME=231000 Releasing DQ after WRITE[0]
+# UVM_INFO ../agents/ddr5_driver.sv(1620) @ 230672: uvm_test_top.envh.agt.drvh [CRC_DQS] CRC DQS UI=16 TIME=231000 CK_T
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 230672: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=231000 UI=16 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 230672: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[14] T | DQ=8 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1655) @ 230880: uvm_test_top.envh.agt.drvh [CRC_DQS] CRC DQS UI=17 TIME=231000 CK_C
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 230880: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=231000 UI=17 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 230880: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[15] C | DQ=0 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1761) @ 230880: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE DQ BEATS CAPTURE COMPLETE: START=0 BEATS=16
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=WRITE BG=2 BA=0 ROW=11324 COL=896
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[0] | BG=2 BA=0 ROW=11324 COL=896 | DQ=e
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[1] | BG=2 BA=0 ROW=11324 COL=897 | DQ=2
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[2] | BG=2 BA=0 ROW=11324 COL=898 | DQ=9
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[3] | BG=2 BA=0 ROW=11324 COL=899 | DQ=5
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[4] | BG=2 BA=0 ROW=11324 COL=900 | DQ=a
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[5] | BG=2 BA=0 ROW=11324 COL=901 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[6] | BG=2 BA=0 ROW=11324 COL=902 | DQ=3
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[7] | BG=2 BA=0 ROW=11324 COL=903 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[8] | BG=2 BA=0 ROW=11324 COL=904 | DQ=1
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[9] | BG=2 BA=0 ROW=11324 COL=905 | DQ=2
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[10] | BG=2 BA=0 ROW=11324 COL=906 | DQ=f
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[11] | BG=2 BA=0 ROW=11324 COL=907 | DQ=b
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[12] | BG=2 BA=0 ROW=11324 COL=908 | DQ=1
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[13] | BG=2 BA=0 ROW=11324 COL=909 | DQ=3
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[14] | BG=2 BA=0 ROW=11324 COL=910 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 230880: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[15] | BG=2 BA=0 ROW=11324 COL=911 | DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(453) @ 230880: uvm_test_top.envh.scrb [SB_WRITE_ENTRY] CRC DISABLED OR NOT BL16: CRC_EN=0 BL=BL32_OTF
+# UVM_INFO ../env/ddr5_scoreboard.sv(482) @ 230880: uvm_test_top.envh.scrb [SB_BURST] WRITE BL=BL32_OTF CA5=1 COL=896 BC8_UPPER=0 BURST_LIMIT=16
+# UVM_INFO ../env/ddr5_scoreboard.sv(488) @ 230880: uvm_test_top.envh.scrb [SCOREBOARD] WRITE : BG=2 BA=0 ROW=11324 COL=896
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=896 BEAT[0] DQ=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[0] DQ=e | x4 | DATA STORED | MEM=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=897 BEAT[1] DQ=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[1] DQ=2 | x4 | DATA STORED | MEM=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=898 BEAT[2] DQ=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[2] DQ=9 | x4 | DATA STORED | MEM=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=899 BEAT[3] DQ=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[3] DQ=5 | x4 | DATA STORED | MEM=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=900 BEAT[4] DQ=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[4] DQ=a | x4 | DATA STORED | MEM=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=901 BEAT[5] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[5] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=902 BEAT[6] DQ=3
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[6] DQ=3 | x4 | DATA STORED | MEM=3
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=903 BEAT[7] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[7] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=904 BEAT[8] DQ=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[8] DQ=1 | x4 | DATA STORED | MEM=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=905 BEAT[9] DQ=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[9] DQ=2 | x4 | DATA STORED | MEM=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=906 BEAT[10] DQ=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[10] DQ=f | x4 | DATA STORED | MEM=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=907 BEAT[11] DQ=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[11] DQ=b | x4 | DATA STORED | MEM=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=908 BEAT[12] DQ=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[12] DQ=1 | x4 | DATA STORED | MEM=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=909 BEAT[13] DQ=3
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[13] DQ=3 | x4 | DATA STORED | MEM=3
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=910 BEAT[14] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[14] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 230880: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=911 BEAT[15] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 230880: uvm_test_top.envh.scrb [DM_RESULT] BEAT[15] DQ=0 | x4 | DATA STORED | MEM=0
+# ** Warning: (vsim-PLI-3070) $sformatf : Too many arguments.
+#    Time: 231712 ps  Iteration: 2  Process: /ddr5_agent_pkg::ddr5_driver #(8, 4)::write/#FORK#1975(WRITE_DATA_BG)_7feff089e1e File: ../agents/ddr5_driver.sv Line: 1981
+# UVM_INFO ../agents/ddr5_driver.sv(1981) @ 231712: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE data task completed; pending writes=0          0
+# UVM_INFO ../agents/ddr5_driver.sv(2357) @ 236496: uvm_test_top.envh.agt.drvh [BL32_OTF_RD] CA5=1: BL16 READ selected
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 237328: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000111101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 237744: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011100000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 237744: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000111101 CA2=00010011100000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 237744: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=READ BG=0 BA=0 CA1=00001000111101 CA2=00010011100000
+# UVM_INFO ../agents/ddr5_monitor.sv(1172) @ 237744: uvm_test_top.envh.agt.monh [MON_CRC] READ CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1252) @ 237744: uvm_test_top.envh.agt.monh [DDR5_MON]    READ COMMAND: BG=2 BA=0 ROW=11324 COL=896
+# UVM_INFO ../agents/ddr5_monitor.sv(1851) @ 237744: uvm_test_top.envh.agt.monh [READ_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1855) @ 237744: uvm_test_top.envh.agt.monh [READ_BURST_DEBUG] BL=BL32_OTF CA5=1 BURST_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1885) @ 237744: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE MODE=000 PREAMBLE=1 tCK TCL=22 DATA_WIDTH=4
+# UVM_INFO ../agents/ddr5_monitor.sv(1931) @ 246896: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[0] T : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(1962) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[1] C : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(2017) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] NO READ DATA STROBE DETECTED - FILLING ALL 16 READ BEATS WITH X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[0] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[1] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[2] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[3] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[4] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[5] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[6] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[7] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[8] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[9] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[10] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[11] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[12] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[13] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[14] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 247104: uvm_test_top.envh.agt.monh [DDR5_MON] READ[15] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2204) @ 247104: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE CHECK AND RESPONSE CAPTURE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=READ BG=2 BA=0 ROW=11324 COL=896
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[0] | BG=2 BA=0 ROW=11324 COL=896 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[1] | BG=2 BA=0 ROW=11324 COL=897 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[2] | BG=2 BA=0 ROW=11324 COL=898 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[3] | BG=2 BA=0 ROW=11324 COL=899 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[4] | BG=2 BA=0 ROW=11324 COL=900 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[5] | BG=2 BA=0 ROW=11324 COL=901 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[6] | BG=2 BA=0 ROW=11324 COL=902 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[7] | BG=2 BA=0 ROW=11324 COL=903 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[8] | BG=2 BA=0 ROW=11324 COL=904 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[9] | BG=2 BA=0 ROW=11324 COL=905 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[10] | BG=2 BA=0 ROW=11324 COL=906 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[11] | BG=2 BA=0 ROW=11324 COL=907 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[12] | BG=2 BA=0 ROW=11324 COL=908 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[13] | BG=2 BA=0 ROW=11324 COL=909 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[14] | BG=2 BA=0 ROW=11324 COL=910 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 247104: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[15] | BG=2 BA=0 ROW=11324 COL=911 | DQ=x
+# UVM_INFO ../env/ddr5_scoreboard.sv(913) @ 247104: uvm_test_top.envh.scrb [SB_READ_BURST] READ BL=BL32_OTF CA5=1 COL=896 BC8_UPPER=0 BURST_LIMIT=16
+# UVM_INFO ../env/ddr5_scoreboard.sv(919) @ 247104: uvm_test_top.envh.scrb [SCOREBOARD] READ : BG=2 BA=0 ROW=11324 COL=896
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 247104: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=0 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 247104: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=0 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 247104: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=1 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 247104: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=1 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(1247) @ 247104: uvm_test_top.envh.scrb [DDR5_SB] READ DATA NOT COMPARED - INVALID PREAMBLE/DQS BG=2 BA=0 ROW=11324 COL=896
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(186) @ 248560: uvm_test_top.envh.agt.seqh@@seqh [SEQ_READ] READ BG=2 BA=0 COL=896 CA5=1
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 248560: uvm_test_top.envh.agt.drvh [DRV] Received CMD=3 BL=BL32_OTF BG=0 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=912
+# UVM_WARNING ../agents/ddr5_driver.sv(1309) @ 248560: uvm_test_top.envh.agt.drvh [DDR5_RTW] READ-to-WRITE turnaround timing is not configured
+# UVM_INFO ../agents/ddr5_driver.sv(2166) @ 248560: uvm_test_top.envh.agt.drvh [BL32_OTF_DRV] BL32 OTF selected: CA5=0, using BL32 WRITE
+# UVM_INFO ../agents/ddr5_driver.sv(2105) @ 248560: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 FIRST WRITE BG=2 BA=0 COL=912 C10=0
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 249392: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000001101
+# UVM_INFO ../agents/ddr5_driver.sv(1006) @ 249808: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=250000] WRITE PREAMBLE START WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 249808: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011100100
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 249808: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000001101 CA2=00010011100100
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 249808: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=WRITE BG=0 BA=0 CA1=00001000001101 CA2=00010011100100
+# UVM_INFO ../agents/ddr5_monitor.sv(899) @ 249808: uvm_test_top.envh.agt.monh [MON_CRC] WRITE CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(922) @ 249808: uvm_test_top.envh.agt.monh [MON_BL32] FIRST BL32 WRITE DETECTED - C10=0
+# UVM_INFO ../agents/ddr5_monitor.sv(969) @ 249808: uvm_test_top.envh.agt.monh [MON_BANK_STATE] BEFORE WRITE: BG=2 BA=0 OPEN=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1040) @ 249808: uvm_test_top.envh.agt.monh [MON_SEAMLESS] WRITE BG=2 PREV_BG=2 TCCD=0 BL16=0 SEAMLESS=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1048) @ 249808: uvm_test_top.envh.agt.monh [DDR5_MON]    WRITE : BG=2 BA=0 ROW=11324 COL=912 WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1371) @ 249808: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] BL=BL32_OTF CA5=0 SECOND_HALF=0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1385) @ 249808: uvm_test_top.envh.agt.monh [WRITE_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1391) @ 249808: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] WRITE BL=BL32_OTF CA5=0 SECOND_HALF+0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1436) @ 249808: uvm_test_top.envh.agt.monh [WRITE_TIMING] WR_PRE=2 PRE_WAIT=18 DQ_WAIT=20 DATA_WIDTH=4
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(123) @ 249808: uvm_test_top.envh.agt.seqh@@seqh [SEQ_WRITE] WRITE BG=2 BA=0 COL=912 CA5=0 SECOND_WRITE=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 249808: uvm_test_top.envh.agt.drvh [DRV] Received CMD=3 BL=BL32_OTF BG=0 BA=1 ca5=1 C10=0 SECOND_WR=10 SECOND_RD=0 COL=1936
+# UVM_INFO ../agents/ddr5_driver.sv(2166) @ 249808: uvm_test_top.envh.agt.drvh [BL32_OTF_DRV] BL32 OTF selected: CA5=0, using BL32 WRITE
+# UVM_INFO ../agents/ddr5_driver.sv(2136) @ 249808: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 SECOND WRITE BG=2 BA=0 COL=1936 C10=1
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 252720: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000001101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 253136: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010111100100
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 253136: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000001101 CA2=00010111100100
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 253136: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=WRITE BG=0 BA=0 CA1=00001000001101 CA2=00010111100100
+# UVM_INFO ../agents/ddr5_monitor.sv(899) @ 253136: uvm_test_top.envh.agt.monh [MON_CRC] WRITE CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(961) @ 253136: uvm_test_top.envh.agt.monh [MON_BL32] SECOND BL32 WRITE DETECTED - C10=1
+# UVM_INFO ../agents/ddr5_monitor.sv(969) @ 253136: uvm_test_top.envh.agt.monh [MON_BANK_STATE] BEFORE WRITE: BG=2 BA=0 OPEN=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1040) @ 253136: uvm_test_top.envh.agt.monh [MON_SEAMLESS] WRITE BG=2 PREV_BG=2 TCCD=8 BL16=0 SEAMLESS=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1048) @ 253136: uvm_test_top.envh.agt.monh [DDR5_MON]    WRITE : BG=2 BA=0 ROW=11324 COL=912 WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 257504: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[0] T : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 257712: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[0] = e
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 257712: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[1] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 257920: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[2] T : DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1072) @ 257920: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=258000] WRITE PREAMBLE END
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 257920: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[1] = d
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 258128: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[2] = c
+# UVM_INFO ../agents/ddr5_monitor.sv(1548) @ 258128: uvm_test_top.envh.agt.monh [WRITE_DQ] DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 258128: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[3] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1526) @ 258128: uvm_test_top.envh.agt.monh [WR_PRE] WRITE PREAMBLE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(1653) @ 258128: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] T | DQ=0e DQS_T=1 DQS_C=0 DM_n=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1673) @ 258128: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] DQ=e DQS_T=1 DQS_C=0 x4 | DM NOT SUPPORTED
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 258336: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[3] = 6
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 258336: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[1] C | DQ=d | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 258544: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[4] = a
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 258544: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[2] T | DQ=c | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 258752: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[5] = 0
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 258752: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[3] C | DQ=6 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 258960: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[6] = 0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 258960: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[4] T | DQ=a | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 259168: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[7] = b
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 259168: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[5] C | DQ=0 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 259376: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[8] = 1
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 259376: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[6] T | DQ=0 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 259584: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[9] = d
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 259584: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[7] C | DQ=b | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 259792: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[10] = 8
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 259792: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[8] T | DQ=1 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 260000: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[11] = 8
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 260000: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[9] C | DQ=d | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 260208: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[12] = f
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 260208: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[10] T | DQ=8 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 260416: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[13] = b
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 260416: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[11] C | DQ=8 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 260624: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[14] = 9
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 260624: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[12] T | DQ=f | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 260832: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 1ST HALF DQ[15] = 8
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 260832: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[13] C | DQ=b | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 261040: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[16] = 4
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 261040: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[14] T | DQ=9 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 261248: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[17] = 0
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 261248: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[15] C | DQ=8 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1761) @ 261248: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE DQ BEATS CAPTURE COMPLETE: START=0 BEATS=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1108) @ 261248: uvm_test_top.envh.agt.monh [MON_BL32] FIRST 16 BL32 BEATS CAPTURED
+# UVM_INFO ../agents/ddr5_monitor.sv(1371) @ 261248: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] BL=BL32_OTF CA5=0 SECOND_HALF=1 BURST_LIMIT=16 BURST_START=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1385) @ 261248: uvm_test_top.envh.agt.monh [WRITE_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1391) @ 261248: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] WRITE BL=BL32_OTF CA5=0 SECOND_HALF+1 BURST_LIMIT=16 BURST_START=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1436) @ 261248: uvm_test_top.envh.agt.monh [WRITE_TIMING] WR_PRE=2 PRE_WAIT=18 DQ_WAIT=20 DATA_WIDTH=4
+# UVM_INFO ../agents/ddr5_monitor.sv(1443) @ 261248: uvm_test_top.envh.agt.monh [WR_PRE] BL32 SECOND WRITE: SKIPPING PREAMBLE CAPTURE
+# UVM_INFO ../agents/ddr5_monitor.sv(1543) @ 261248: uvm_test_top.envh.agt.monh [MON_BL32] SECOND HALF: NO ADDITIONAL TCWL WAIT
+# UVM_INFO ../agents/ddr5_monitor.sv(1548) @ 261248: uvm_test_top.envh.agt.monh [WRITE_DQ] DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 261456: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[18] = 4
+# UVM_INFO ../agents/ddr5_monitor.sv(1653) @ 261456: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[16] T | DQ=04 DQS_T=1 DQS_C=0 DM_n=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1673) @ 261456: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[16] DQ=4 DQS_T=1 DQS_C=0 x4 | DM NOT SUPPORTED
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 261664: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[19] = 5
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 261664: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[17] C | DQ=0 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 261872: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[20] = d
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 261872: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[18] T | DQ=4 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 262080: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[21] = 6
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 262080: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[19] C | DQ=5 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 262288: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[22] = f
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 262288: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[20] T | DQ=d | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 262496: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[23] = d
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 262496: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[21] C | DQ=6 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 262704: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[24] = d
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 262704: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[22] T | DQ=f | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 262912: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[25] = d
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 262912: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[23] C | DQ=d | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 263120: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[26] = 0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 263120: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[24] T | DQ=d | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 263328: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[27] = 8
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 263328: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[25] C | DQ=d | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 263536: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[28] = 8
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 263536: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[26] T | DQ=0 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 263744: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[29] = 7
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 263744: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[27] C | DQ=8 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 263952: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[30] = a
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 263952: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[28] T | DQ=8 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(2030) @ 264160: uvm_test_top.envh.agt.drvh [BL32_DRV] BL32 2ND HALF DQ[31] = d
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 264160: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[29] C | DQ=7 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 264368: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[30] T | DQ=a | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 264576: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[31] C | DQ=d | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1761) @ 264576: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE DQ BEATS CAPTURE COMPLETE: START=16 BEATS=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1093) @ 264576: uvm_test_top.envh.agt.monh [MON_BL32] ALL 32 BL32 BEATS CAPTURED
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=WRITE BG=2 BA=0 ROW=11324 COL=912
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[0] | BG=2 BA=0 ROW=11324 COL=912 | DQ=e
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[1] | BG=2 BA=0 ROW=11324 COL=913 | DQ=d
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[2] | BG=2 BA=0 ROW=11324 COL=914 | DQ=c
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[3] | BG=2 BA=0 ROW=11324 COL=915 | DQ=6
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[4] | BG=2 BA=0 ROW=11324 COL=916 | DQ=a
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[5] | BG=2 BA=0 ROW=11324 COL=917 | DQ=0
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[6] | BG=2 BA=0 ROW=11324 COL=918 | DQ=0
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[7] | BG=2 BA=0 ROW=11324 COL=919 | DQ=b
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[8] | BG=2 BA=0 ROW=11324 COL=920 | DQ=1
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[9] | BG=2 BA=0 ROW=11324 COL=921 | DQ=d
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[10] | BG=2 BA=0 ROW=11324 COL=922 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[11] | BG=2 BA=0 ROW=11324 COL=923 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[12] | BG=2 BA=0 ROW=11324 COL=924 | DQ=f
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[13] | BG=2 BA=0 ROW=11324 COL=925 | DQ=b
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[14] | BG=2 BA=0 ROW=11324 COL=926 | DQ=9
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[15] | BG=2 BA=0 ROW=11324 COL=927 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[16] | BG=2 BA=0 ROW=11324 COL=928 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[17] | BG=2 BA=0 ROW=11324 COL=929 | DQ=0
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[18] | BG=2 BA=0 ROW=11324 COL=930 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[19] | BG=2 BA=0 ROW=11324 COL=931 | DQ=5
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[20] | BG=2 BA=0 ROW=11324 COL=932 | DQ=d
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[21] | BG=2 BA=0 ROW=11324 COL=933 | DQ=6
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[22] | BG=2 BA=0 ROW=11324 COL=934 | DQ=f
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[23] | BG=2 BA=0 ROW=11324 COL=935 | DQ=d
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[24] | BG=2 BA=0 ROW=11324 COL=936 | DQ=d
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[25] | BG=2 BA=0 ROW=11324 COL=937 | DQ=d
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[26] | BG=2 BA=0 ROW=11324 COL=938 | DQ=0
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[27] | BG=2 BA=0 ROW=11324 COL=939 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[28] | BG=2 BA=0 ROW=11324 COL=940 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[29] | BG=2 BA=0 ROW=11324 COL=941 | DQ=7
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[30] | BG=2 BA=0 ROW=11324 COL=942 | DQ=a
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 264576: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[31] | BG=2 BA=0 ROW=11324 COL=943 | DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(453) @ 264576: uvm_test_top.envh.scrb [SB_WRITE_ENTRY] CRC DISABLED OR NOT BL16: CRC_EN=0 BL=BL32_OTF
+# UVM_INFO ../env/ddr5_scoreboard.sv(482) @ 264576: uvm_test_top.envh.scrb [SB_BURST] WRITE BL=BL32_OTF CA5=0 COL=912 BC8_UPPER=0 BURST_LIMIT=32
+# UVM_INFO ../env/ddr5_scoreboard.sv(488) @ 264576: uvm_test_top.envh.scrb [SCOREBOARD] WRITE : BG=2 BA=0 ROW=11324 COL=912
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=912 BEAT[0] DQ=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[0] DQ=e | x4 | DATA STORED | MEM=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=913 BEAT[1] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[1] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=914 BEAT[2] DQ=c
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[2] DQ=c | x4 | DATA STORED | MEM=c
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=915 BEAT[3] DQ=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[3] DQ=6 | x4 | DATA STORED | MEM=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=916 BEAT[4] DQ=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[4] DQ=a | x4 | DATA STORED | MEM=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=917 BEAT[5] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[5] DQ=0 | x4 | DATA STORED | MEM=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=918 BEAT[6] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[6] DQ=0 | x4 | DATA STORED | MEM=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=919 BEAT[7] DQ=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[7] DQ=b | x4 | DATA STORED | MEM=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=920 BEAT[8] DQ=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[8] DQ=1 | x4 | DATA STORED | MEM=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=921 BEAT[9] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[9] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=922 BEAT[10] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[10] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=923 BEAT[11] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[11] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=924 BEAT[12] DQ=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[12] DQ=f | x4 | DATA STORED | MEM=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=925 BEAT[13] DQ=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[13] DQ=b | x4 | DATA STORED | MEM=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=926 BEAT[14] DQ=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[14] DQ=9 | x4 | DATA STORED | MEM=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=927 BEAT[15] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[15] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=928 BEAT[16] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[16] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=929 BEAT[17] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[17] DQ=0 | x4 | DATA STORED | MEM=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=930 BEAT[18] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[18] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=931 BEAT[19] DQ=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[19] DQ=5 | x4 | DATA STORED | MEM=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=932 BEAT[20] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[20] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=933 BEAT[21] DQ=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[21] DQ=6 | x4 | DATA STORED | MEM=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=934 BEAT[22] DQ=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[22] DQ=f | x4 | DATA STORED | MEM=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=935 BEAT[23] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[23] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=936 BEAT[24] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[24] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=937 BEAT[25] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[25] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=938 BEAT[26] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[26] DQ=0 | x4 | DATA STORED | MEM=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=939 BEAT[27] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[27] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=940 BEAT[28] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[28] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=941 BEAT[29] DQ=7
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[29] DQ=7 | x4 | DATA STORED | MEM=7
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=942 BEAT[30] DQ=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[30] DQ=a | x4 | DATA STORED | MEM=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 264576: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=943 BEAT[31] DQ=d
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 264576: uvm_test_top.envh.scrb [DM_RESULT] BEAT[31] DQ=d | x4 | DATA STORED | MEM=d
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(158) @ 265408: uvm_test_top.envh.agt.seqh@@seqh [SEQ_DUMMY_WRITE] SECOND WRITE BG=2 BA=0 COL=1936 CA5=0 SECOND_WRITE=1
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 265408: uvm_test_top.envh.agt.drvh [DRV] Received CMD=5 BL=BL32_OTF BG=0 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=912
+# UVM_INFO ../agents/ddr5_driver.sv(2348) @ 269776: uvm_test_top.envh.agt.drvh [BL32_OTF_RD] CA5=0: BL32 READ selected
+# UVM_INFO ../agents/ddr5_driver.sv(2271) @ 269776: uvm_test_top.envh.agt.drvh [BL32_RD] BL32 FIRST READ BG=2 BA=0 COL=912 C10=0
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 270608: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000011101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 271024: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011100100
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 271024: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000011101 CA2=00010011100100
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 271024: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=READ BG=0 BA=0 CA1=00001000011101 CA2=00010011100100
+# UVM_INFO ../agents/ddr5_monitor.sv(1172) @ 271024: uvm_test_top.envh.agt.monh [MON_CRC] READ CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1211) @ 271024: uvm_test_top.envh.agt.monh [MON_BL32_READ] FIRST BL32 READ DETECTED - C10=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1252) @ 271024: uvm_test_top.envh.agt.monh [DDR5_MON]    READ COMMAND: BG=2 BA=0 ROW=11324 COL=912
+# UVM_INFO ../agents/ddr5_monitor.sv(1851) @ 271024: uvm_test_top.envh.agt.monh [READ_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1855) @ 271024: uvm_test_top.envh.agt.monh [READ_BURST_DEBUG] BL=BL32_OTF CA5=0 BURST_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1885) @ 271024: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE MODE=000 PREAMBLE=1 tCK TCL=22 DATA_WIDTH=4
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(186) @ 271024: uvm_test_top.envh.agt.seqh@@seqh [SEQ_READ] READ BG=2 BA=0 COL=912 CA5=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 271024: uvm_test_top.envh.agt.drvh [DRV] Received CMD=5 BL=BL32_OTF BG=0 BA=1 ca5=1 C10=0 SECOND_WR=10 SECOND_RD=0 COL=1936
+# UVM_INFO ../agents/ddr5_driver.sv(2348) @ 271024: uvm_test_top.envh.agt.drvh [BL32_OTF_RD] CA5=0: BL32 READ selected
+# UVM_INFO ../agents/ddr5_driver.sv(2271) @ 271024: uvm_test_top.envh.agt.drvh [BL32_RD] BL32 FIRST READ BG=2 BA=0 COL=1936 C10=1
+# UVM_WARNING ../agents/ddr5_driver.sv(2277) @ 271024: uvm_test_top.envh.agt.drvh [BL32_RD] First BL32 READ should have C10=0
+# UVM_WARNING ../agents/ddr5_driver.sv(267) @ 271024: uvm_test_top.envh.agt.drvh [TIMING_TCCD] tCCD violation: previous BG=2, current BG=2, expected=2 required=8
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 275184: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000011101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 275600: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010111100100
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 275600: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000011101 CA2=00010111100100
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 275600: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=READ BG=0 BA=0 CA1=00001000011101 CA2=00010111100100
+# UVM_INFO ../agents/ddr5_monitor.sv(1172) @ 275600: uvm_test_top.envh.agt.monh [MON_CRC] READ CRC_EN=0
+# UVM_ERROR ../agents/ddr5_monitor.sv(1235) @ 275600: uvm_test_top.envh.agt.monh [MON_BL32_READ] BL32 READ CMD SPACING=11 EXPECTED=8
+# UVM_INFO ../agents/ddr5_monitor.sv(1245) @ 275600: uvm_test_top.envh.agt.monh [MON_BL32_READ] SECOND BL32 READ DETECTED - C10=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1252) @ 275600: uvm_test_top.envh.agt.monh [DDR5_MON]    READ COMMAND: BG=2 BA=0 ROW=11324 COL=912
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(214) @ 275600: uvm_test_top.envh.agt.seqh@@seqh [SEQ_DUMMY_READ] SECOND READ BG=2 BA=0 COL=1936 CA5=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 275600: uvm_test_top.envh.agt.drvh [DRV] Received CMD=3 BL=BL32_OTF BG=1 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=944
+# UVM_WARNING ../agents/ddr5_driver.sv(1309) @ 275600: uvm_test_top.envh.agt.drvh [DDR5_RTW] READ-to-WRITE turnaround timing is not configured
+# UVM_INFO ../agents/ddr5_driver.sv(2176) @ 275600: uvm_test_top.envh.agt.drvh [BL32_OTF_DRV] BL32 OTF selected: CA5=1, using BL16 WRITE
+# UVM_INFO ../agents/ddr5_driver.sv(1759) @ 275600: uvm_test_top.envh.agt.drvh [DDR5_CRC_ENABLE] MR50 CRC_EN=0
+# UVM_INFO ../agents/ddr5_driver.sv(1770) @ 275600: uvm_test_top.envh.agt.drvh [OTF_DEBUG] COMMON WRITE: BL=BL32_OTF CA5=1 CMD_BL=1 CA1=00001000101101 CA1_BIT5=1 C10=0 BURST_EXPECTED=16
+# UVM_WARNING ../agents/ddr5_driver.sv(313) @ 275600: uvm_test_top.envh.agt.drvh [TIMING_TRTW] tRTW violation before WRITE: BG=2 BA=0 expected=2 required=15
+# UVM_INFO ../agents/ddr5_monitor.sv(1931) @ 280176: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[0] T : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(1962) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[1] C : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(2017) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] NO READ DATA STROBE DETECTED - FILLING ALL 16 READ BEATS WITH X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[0] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[1] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[2] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[3] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[4] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[5] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[6] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[7] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[8] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[9] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[10] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[11] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[12] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[13] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[14] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[15] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2204) @ 280384: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE CHECK AND RESPONSE CAPTURE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(1309) @ 280384: uvm_test_top.envh.agt.monh [MON_BL32_READ] FIRST 16 BL32 READ BEATS CAPTURED
+# UVM_INFO ../agents/ddr5_monitor.sv(1851) @ 280384: uvm_test_top.envh.agt.monh [READ_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1855) @ 280384: uvm_test_top.envh.agt.monh [READ_BURST_DEBUG] BL=BL32_OTF CA5=0 BURST_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1875) @ 280384: uvm_test_top.envh.agt.monh [MON_BL32_READ] SECOND HALF: REUSING FIRST HALF RESPONSE=0
+# UVM_INFO ../agents/ddr5_monitor.sv(2017) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] NO READ DATA STROBE DETECTED - FILLING ALL 16 READ BEATS WITH X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[16] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[17] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[18] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[19] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[20] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[21] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[22] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[23] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[24] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[25] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[26] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[27] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[28] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[29] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[30] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 280384: uvm_test_top.envh.agt.monh [DDR5_MON] READ[31] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2204) @ 280384: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE CHECK AND RESPONSE CAPTURE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(1294) @ 280384: uvm_test_top.envh.agt.monh [MON_BL32_READ] ALL 32 BL32 READ BEATS CAPTURED
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=READ BG=2 BA=0 ROW=11324 COL=912
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[0] | BG=2 BA=0 ROW=11324 COL=912 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[1] | BG=2 BA=0 ROW=11324 COL=913 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[2] | BG=2 BA=0 ROW=11324 COL=914 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[3] | BG=2 BA=0 ROW=11324 COL=915 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[4] | BG=2 BA=0 ROW=11324 COL=916 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[5] | BG=2 BA=0 ROW=11324 COL=917 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[6] | BG=2 BA=0 ROW=11324 COL=918 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[7] | BG=2 BA=0 ROW=11324 COL=919 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[8] | BG=2 BA=0 ROW=11324 COL=920 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[9] | BG=2 BA=0 ROW=11324 COL=921 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[10] | BG=2 BA=0 ROW=11324 COL=922 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[11] | BG=2 BA=0 ROW=11324 COL=923 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[12] | BG=2 BA=0 ROW=11324 COL=924 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[13] | BG=2 BA=0 ROW=11324 COL=925 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[14] | BG=2 BA=0 ROW=11324 COL=926 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[15] | BG=2 BA=0 ROW=11324 COL=927 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[16] | BG=2 BA=0 ROW=11324 COL=928 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[17] | BG=2 BA=0 ROW=11324 COL=929 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[18] | BG=2 BA=0 ROW=11324 COL=930 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[19] | BG=2 BA=0 ROW=11324 COL=931 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[20] | BG=2 BA=0 ROW=11324 COL=932 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[21] | BG=2 BA=0 ROW=11324 COL=933 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[22] | BG=2 BA=0 ROW=11324 COL=934 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[23] | BG=2 BA=0 ROW=11324 COL=935 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[24] | BG=2 BA=0 ROW=11324 COL=936 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[25] | BG=2 BA=0 ROW=11324 COL=937 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[26] | BG=2 BA=0 ROW=11324 COL=938 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[27] | BG=2 BA=0 ROW=11324 COL=939 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[28] | BG=2 BA=0 ROW=11324 COL=940 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[29] | BG=2 BA=0 ROW=11324 COL=941 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[30] | BG=2 BA=0 ROW=11324 COL=942 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 280384: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[31] | BG=2 BA=0 ROW=11324 COL=943 | DQ=x
+# UVM_INFO ../env/ddr5_scoreboard.sv(913) @ 280384: uvm_test_top.envh.scrb [SB_READ_BURST] READ BL=BL32_OTF CA5=0 COL=912 BC8_UPPER=0 BURST_LIMIT=32
+# UVM_INFO ../env/ddr5_scoreboard.sv(919) @ 280384: uvm_test_top.envh.scrb [SCOREBOARD] READ : BG=2 BA=0 ROW=11324 COL=912
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 280384: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=0 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 280384: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=0 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 280384: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=1 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 280384: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=1 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(1247) @ 280384: uvm_test_top.envh.scrb [DDR5_SB] READ DATA NOT COMPARED - INVALID PREAMBLE/DQS BG=2 BA=0 ROW=11324 COL=912
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 281840: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000101101
+# UVM_INFO ../agents/ddr5_driver.sv(1800) @ 282256: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE BG=2 BA=0 COL=944 CA1=           557
+# UVM_INFO ../agents/ddr5_driver.sv(1942) @ 282256: uvm_test_top.envh.agt.drvh [CRC_COPY] CRC_EN=0 UI17=000f UI18=000d
+# UVM_INFO ../agents/ddr5_driver.sv(1969) @ 282256: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE[1] CMD BG=2 BA=0 COL=944 TCCD=0 MODE=WR_NORMAL
+# UVM_INFO ../agents/ddr5_driver.sv(1006) @ 282256: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=282000] WRITE PREAMBLE START WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 282256: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011101100
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 282256: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000101101 CA2=00010011101100
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 282256: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=WRITE BG=0 BA=0 CA1=00001000101101 CA2=00010011101100
+# UVM_INFO ../agents/ddr5_monitor.sv(899) @ 282256: uvm_test_top.envh.agt.monh [MON_CRC] WRITE CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(969) @ 282256: uvm_test_top.envh.agt.monh [MON_BANK_STATE] BEFORE WRITE: BG=2 BA=0 OPEN=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1040) @ 282256: uvm_test_top.envh.agt.monh [MON_SEAMLESS] WRITE BG=2 PREV_BG=2 TCCD=0 BL16=1 SEAMLESS=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1048) @ 282256: uvm_test_top.envh.agt.monh [DDR5_MON]    WRITE : BG=2 BA=0 ROW=11324 COL=944 WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1371) @ 282256: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] BL=BL32_OTF CA5=1 SECOND_HALF=0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1385) @ 282256: uvm_test_top.envh.agt.monh [WRITE_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1391) @ 282256: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] WRITE BL=BL32_OTF CA5=1 SECOND_HALF+0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1436) @ 282256: uvm_test_top.envh.agt.monh [WRITE_TIMING] WR_PRE=2 PRE_WAIT=18 DQ_WAIT=20 DATA_WIDTH=4
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(123) @ 282256: uvm_test_top.envh.agt.seqh@@seqh [SEQ_WRITE] WRITE BG=2 BA=0 COL=944 CA5=1 SECOND_WRITE=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 282256: uvm_test_top.envh.agt.drvh [DRV] Received CMD=5 BL=BL32_OTF BG=1 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=944
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 289952: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[0] T : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 290160: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=0 DATA=4
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 290160: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=0 CRC_HIGH=4
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 290160: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=290000 UI=0 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 290160: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[0] = 4
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 290160: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=290000 UI=0 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 290160: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[1] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 290368: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[2] T : DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1072) @ 290368: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=290000] WRITE PREAMBLE END
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 290368: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=1 DATA=4
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 290368: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[1] = 4
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 290368: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=290000 UI=1 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 290576: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=2 DATA=5
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 290576: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=2 CRC_HIGH=5
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 290576: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=2 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 290576: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[2] = 5
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 290576: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=2 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1548) @ 290576: uvm_test_top.envh.agt.monh [WRITE_DQ] DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 290576: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[3] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1526) @ 290576: uvm_test_top.envh.agt.monh [WR_PRE] WRITE PREAMBLE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(1653) @ 290576: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] T | DQ=04 DQS_T=1 DQS_C=0 DM_n=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1673) @ 290576: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] DQ=4 DQS_T=1 DQS_C=0 x4 | DM NOT SUPPORTED
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 290784: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=3 DATA=8
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 290784: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[3] = 8
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 290784: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=3 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 290784: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[1] C | DQ=4 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 290992: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=4 DATA=c
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 290992: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=4 CRC_HIGH=c
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 290992: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=4 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 290992: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[4] = c
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 290992: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=4 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 290992: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[2] T | DQ=5 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 291200: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=5 DATA=5
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 291200: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[5] = 5
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 291200: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=5 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 291200: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[3] C | DQ=8 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 291408: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=6 DATA=4
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 291408: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=6 CRC_HIGH=4
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 291408: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=6 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 291408: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[6] = 4
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 291408: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=291000 UI=6 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 291408: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[4] T | DQ=c | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 291616: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=7 DATA=1
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 291616: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[7] = 1
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 291616: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=7 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 291616: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[5] C | DQ=5 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 291824: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=8 DATA=6
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 291824: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=8 CRC_HIGH=6
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 291824: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=8 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 291824: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[8] = 6
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 291824: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=8 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 291824: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[6] T | DQ=4 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 292032: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=9 DATA=f
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 292032: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[9] = f
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 292032: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=9 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 292032: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[7] C | DQ=1 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 292240: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=10 DATA=e
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 292240: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=10 CRC_HIGH=e
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 292240: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=10 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 292240: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[10] = e
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 292240: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=10 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 292240: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[8] T | DQ=6 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 292448: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=11 DATA=f
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 292448: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[11] = f
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 292448: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=292000 UI=11 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 292448: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[9] C | DQ=f | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 292656: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=12 DATA=7
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 292656: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=12 CRC_HIGH=7
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 292656: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=12 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 292656: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[12] = 7
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 292656: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=12 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 292656: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[10] T | DQ=e | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 292864: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=13 DATA=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 292864: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[13] = 0
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 292864: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=13 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 292864: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[11] C | DQ=f | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 293072: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=14 DATA=9
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 293072: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=14 CRC_HIGH=9
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 293072: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=14 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 293072: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[14] = 9
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 293072: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=14 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 293072: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[12] T | DQ=7 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 293280: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=15 DATA=4
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 293280: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[15] = 4
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 293280: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=15 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 293280: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[13] C | DQ=0 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1573) @ 293488: uvm_test_top.envh.agt.drvh [DQ_RELEASE] TIME=293000 Releasing DQ after WRITE[1]
+# UVM_INFO ../agents/ddr5_driver.sv(1620) @ 293488: uvm_test_top.envh.agt.drvh [CRC_DQS] CRC DQS UI=16 TIME=293000 CK_T
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 293488: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=293000 UI=16 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 293488: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[14] T | DQ=9 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1655) @ 293696: uvm_test_top.envh.agt.drvh [CRC_DQS] CRC DQS UI=17 TIME=294000 CK_C
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 293696: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=294000 UI=17 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 293696: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[15] C | DQ=4 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1761) @ 293696: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE DQ BEATS CAPTURE COMPLETE: START=0 BEATS=16
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=WRITE BG=2 BA=0 ROW=11324 COL=944
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[0] | BG=2 BA=0 ROW=11324 COL=944 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[1] | BG=2 BA=0 ROW=11324 COL=945 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[2] | BG=2 BA=0 ROW=11324 COL=946 | DQ=5
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[3] | BG=2 BA=0 ROW=11324 COL=947 | DQ=8
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[4] | BG=2 BA=0 ROW=11324 COL=948 | DQ=c
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[5] | BG=2 BA=0 ROW=11324 COL=949 | DQ=5
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[6] | BG=2 BA=0 ROW=11324 COL=950 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[7] | BG=2 BA=0 ROW=11324 COL=951 | DQ=1
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[8] | BG=2 BA=0 ROW=11324 COL=952 | DQ=6
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[9] | BG=2 BA=0 ROW=11324 COL=953 | DQ=f
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[10] | BG=2 BA=0 ROW=11324 COL=954 | DQ=e
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[11] | BG=2 BA=0 ROW=11324 COL=955 | DQ=f
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[12] | BG=2 BA=0 ROW=11324 COL=956 | DQ=7
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[13] | BG=2 BA=0 ROW=11324 COL=957 | DQ=0
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[14] | BG=2 BA=0 ROW=11324 COL=958 | DQ=9
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 293696: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[15] | BG=2 BA=0 ROW=11324 COL=959 | DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(453) @ 293696: uvm_test_top.envh.scrb [SB_WRITE_ENTRY] CRC DISABLED OR NOT BL16: CRC_EN=0 BL=BL32_OTF
+# UVM_INFO ../env/ddr5_scoreboard.sv(482) @ 293696: uvm_test_top.envh.scrb [SB_BURST] WRITE BL=BL32_OTF CA5=1 COL=944 BC8_UPPER=0 BURST_LIMIT=16
+# UVM_INFO ../env/ddr5_scoreboard.sv(488) @ 293696: uvm_test_top.envh.scrb [SCOREBOARD] WRITE : BG=2 BA=0 ROW=11324 COL=944
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=944 BEAT[0] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[0] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=945 BEAT[1] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[1] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=946 BEAT[2] DQ=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[2] DQ=5 | x4 | DATA STORED | MEM=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=947 BEAT[3] DQ=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[3] DQ=8 | x4 | DATA STORED | MEM=8
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=948 BEAT[4] DQ=c
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[4] DQ=c | x4 | DATA STORED | MEM=c
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=949 BEAT[5] DQ=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[5] DQ=5 | x4 | DATA STORED | MEM=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=950 BEAT[6] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[6] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=951 BEAT[7] DQ=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[7] DQ=1 | x4 | DATA STORED | MEM=1
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=952 BEAT[8] DQ=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[8] DQ=6 | x4 | DATA STORED | MEM=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=953 BEAT[9] DQ=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[9] DQ=f | x4 | DATA STORED | MEM=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=954 BEAT[10] DQ=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[10] DQ=e | x4 | DATA STORED | MEM=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=955 BEAT[11] DQ=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[11] DQ=f | x4 | DATA STORED | MEM=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=956 BEAT[12] DQ=7
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[12] DQ=7 | x4 | DATA STORED | MEM=7
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=957 BEAT[13] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[13] DQ=0 | x4 | DATA STORED | MEM=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=958 BEAT[14] DQ=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[14] DQ=9 | x4 | DATA STORED | MEM=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 293696: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=959 BEAT[15] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 293696: uvm_test_top.envh.scrb [DM_RESULT] BEAT[15] DQ=4 | x4 | DATA STORED | MEM=4
+# ** Warning: (vsim-PLI-3070) $sformatf : Too many arguments.
+#    Time: 294528 ps  Iteration: 2  Process: /ddr5_agent_pkg::ddr5_driver #(8, 4)::write/#FORK#1975(WRITE_DATA_BG)_7feff089dfd File: ../agents/ddr5_driver.sv Line: 1981
+# UVM_INFO ../agents/ddr5_driver.sv(1981) @ 294528: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE data task completed; pending writes=1          0
+# UVM_INFO ../agents/ddr5_driver.sv(2357) @ 299312: uvm_test_top.envh.agt.drvh [BL32_OTF_RD] CA5=1: BL16 READ selected
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 300144: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000111101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 300560: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011101100
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 300560: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000111101 CA2=00010011101100
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 300560: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=READ BG=0 BA=0 CA1=00001000111101 CA2=00010011101100
+# UVM_INFO ../agents/ddr5_monitor.sv(1172) @ 300560: uvm_test_top.envh.agt.monh [MON_CRC] READ CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1252) @ 300560: uvm_test_top.envh.agt.monh [DDR5_MON]    READ COMMAND: BG=2 BA=0 ROW=11324 COL=944
+# UVM_INFO ../agents/ddr5_monitor.sv(1851) @ 300560: uvm_test_top.envh.agt.monh [READ_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1855) @ 300560: uvm_test_top.envh.agt.monh [READ_BURST_DEBUG] BL=BL32_OTF CA5=1 BURST_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1885) @ 300560: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE MODE=000 PREAMBLE=1 tCK TCL=22 DATA_WIDTH=4
+# UVM_INFO ../agents/ddr5_monitor.sv(1931) @ 309712: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[0] T : DQS_T=z DQS_C=z
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(186) @ 309712: uvm_test_top.envh.agt.seqh@@seqh [SEQ_READ] READ BG=2 BA=0 COL=944 CA5=1
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 309712: uvm_test_top.envh.agt.drvh [DRV] Received CMD=3 BL=BL32_OTF BG=1 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=960
+# UVM_WARNING ../agents/ddr5_driver.sv(1309) @ 309712: uvm_test_top.envh.agt.drvh [DDR5_RTW] READ-to-WRITE turnaround timing is not configured
+# UVM_INFO ../agents/ddr5_driver.sv(2176) @ 309712: uvm_test_top.envh.agt.drvh [BL32_OTF_DRV] BL32 OTF selected: CA5=1, using BL16 WRITE
+# UVM_INFO ../agents/ddr5_driver.sv(1759) @ 309712: uvm_test_top.envh.agt.drvh [DDR5_CRC_ENABLE] MR50 CRC_EN=0
+# UVM_INFO ../agents/ddr5_driver.sv(1770) @ 309712: uvm_test_top.envh.agt.drvh [OTF_DEBUG] COMMON WRITE: BL=BL32_OTF CA5=1 CMD_BL=1 CA1=00001000101101 CA1_BIT5=1 C10=0 BURST_EXPECTED=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1962) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[1] C : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(2017) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] NO READ DATA STROBE DETECTED - FILLING ALL 16 READ BEATS WITH X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[0] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[1] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[2] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[3] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[4] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[5] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[6] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[7] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[8] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[9] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[10] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[11] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[12] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[13] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[14] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 309920: uvm_test_top.envh.agt.monh [DDR5_MON] READ[15] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2204) @ 309920: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE CHECK AND RESPONSE CAPTURE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=READ BG=2 BA=0 ROW=11324 COL=944
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[0] | BG=2 BA=0 ROW=11324 COL=944 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[1] | BG=2 BA=0 ROW=11324 COL=945 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[2] | BG=2 BA=0 ROW=11324 COL=946 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[3] | BG=2 BA=0 ROW=11324 COL=947 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[4] | BG=2 BA=0 ROW=11324 COL=948 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[5] | BG=2 BA=0 ROW=11324 COL=949 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[6] | BG=2 BA=0 ROW=11324 COL=950 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[7] | BG=2 BA=0 ROW=11324 COL=951 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[8] | BG=2 BA=0 ROW=11324 COL=952 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[9] | BG=2 BA=0 ROW=11324 COL=953 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[10] | BG=2 BA=0 ROW=11324 COL=954 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[11] | BG=2 BA=0 ROW=11324 COL=955 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[12] | BG=2 BA=0 ROW=11324 COL=956 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[13] | BG=2 BA=0 ROW=11324 COL=957 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[14] | BG=2 BA=0 ROW=11324 COL=958 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 309920: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[15] | BG=2 BA=0 ROW=11324 COL=959 | DQ=x
+# UVM_INFO ../env/ddr5_scoreboard.sv(913) @ 309920: uvm_test_top.envh.scrb [SB_READ_BURST] READ BL=BL32_OTF CA5=1 COL=944 BC8_UPPER=0 BURST_LIMIT=16
+# UVM_INFO ../env/ddr5_scoreboard.sv(919) @ 309920: uvm_test_top.envh.scrb [SCOREBOARD] READ : BG=2 BA=0 ROW=11324 COL=944
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 309920: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=0 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 309920: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=0 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 309920: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=1 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 309920: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=1 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(1247) @ 309920: uvm_test_top.envh.scrb [DDR5_SB] READ DATA NOT COMPARED - INVALID PREAMBLE/DQS BG=2 BA=0 ROW=11324 COL=944
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 310544: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000101101
+# UVM_INFO ../agents/ddr5_driver.sv(1800) @ 310960: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE BG=2 BA=0 COL=960 CA1=           557
+# UVM_INFO ../agents/ddr5_driver.sv(1942) @ 310960: uvm_test_top.envh.agt.drvh [CRC_COPY] CRC_EN=0 UI17=0004 UI18=0003
+# UVM_INFO ../agents/ddr5_driver.sv(1969) @ 310960: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE[2] CMD BG=2 BA=0 COL=960 TCCD=0 MODE=WR_NORMAL
+# UVM_INFO ../agents/ddr5_driver.sv(1006) @ 310960: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=311000] WRITE PREAMBLE START WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 310960: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011110000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 310960: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000101101 CA2=00010011110000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 310960: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=WRITE BG=0 BA=0 CA1=00001000101101 CA2=00010011110000
+# UVM_INFO ../agents/ddr5_monitor.sv(899) @ 310960: uvm_test_top.envh.agt.monh [MON_CRC] WRITE CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(969) @ 310960: uvm_test_top.envh.agt.monh [MON_BANK_STATE] BEFORE WRITE: BG=2 BA=0 OPEN=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1040) @ 310960: uvm_test_top.envh.agt.monh [MON_SEAMLESS] WRITE BG=2 PREV_BG=2 TCCD=0 BL16=1 SEAMLESS=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1048) @ 310960: uvm_test_top.envh.agt.monh [DDR5_MON]    WRITE : BG=2 BA=0 ROW=11324 COL=960 WR_PRE=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1371) @ 310960: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] BL=BL32_OTF CA5=1 SECOND_HALF=0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1385) @ 310960: uvm_test_top.envh.agt.monh [WRITE_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1391) @ 310960: uvm_test_top.envh.agt.monh [MON_BURST_DEBUG] WRITE BL=BL32_OTF CA5=1 SECOND_HALF+0 BURST_LIMIT=16 BURST_START=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1436) @ 310960: uvm_test_top.envh.agt.monh [WRITE_TIMING] WR_PRE=2 PRE_WAIT=18 DQ_WAIT=20 DATA_WIDTH=4
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(123) @ 310960: uvm_test_top.envh.agt.seqh@@seqh [SEQ_WRITE] WRITE BG=2 BA=0 COL=960 CA5=1 SECOND_WRITE=0
+# UVM_INFO ../agents/ddr5_driver.sv(2602) @ 310960: uvm_test_top.envh.agt.drvh [DRV] Received CMD=5 BL=BL32_OTF BG=1 BA=0 ca5=0 C10=0 SECOND_WR=10 SECOND_RD=0 COL=960
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 318656: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[0] T : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 318864: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=0 DATA=c
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 318864: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=0 CRC_HIGH=c
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 318864: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=319000 UI=0 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 318864: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[0] = c
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 318864: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=319000 UI=0 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 318864: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[1] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1488) @ 319072: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[2] T : DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1072) @ 319072: uvm_test_top.envh.agt.drvh [DRV_WR_TIMING] [$time=319000] WRITE PREAMBLE END
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 319072: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=1 DATA=9
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 319072: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[1] = 9
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 319072: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=319000 UI=1 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 319280: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=2 DATA=f
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 319280: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=2 CRC_HIGH=f
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 319280: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=319000 UI=2 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 319280: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[2] = f
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 319280: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=319000 UI=2 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1548) @ 319280: uvm_test_top.envh.agt.monh [WRITE_DQ] DQ MONITOR THREAD ACTIVE - FIRST DQ SAMPLE POINT REACHED
+# UVM_INFO ../agents/ddr5_monitor.sv(1518) @ 319280: uvm_test_top.envh.agt.monh [WR_PRE] PREAMBLE[3] C : DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1526) @ 319280: uvm_test_top.envh.agt.monh [WR_PRE] WRITE PREAMBLE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(1653) @ 319280: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] T | DQ=0c DQS_T=1 DQS_C=0 DM_n=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1673) @ 319280: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[0] DQ=c DQS_T=1 DQS_C=0 x4 | DM NOT SUPPORTED
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 319488: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=3 DATA=5
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 319488: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[3] = 5
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 319488: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=319000 UI=3 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 319488: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[1] C | DQ=9 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 319696: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=4 DATA=a
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 319696: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=4 CRC_HIGH=a
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 319696: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=320000 UI=4 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 319696: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[4] = a
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 319696: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=320000 UI=4 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 319696: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[2] T | DQ=f | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 319904: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=5 DATA=6
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 319904: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[5] = 6
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 319904: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=320000 UI=5 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 319904: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[3] C | DQ=5 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 320112: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=6 DATA=e
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 320112: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=6 CRC_HIGH=e
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 320112: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=320000 UI=6 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 320112: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[6] = e
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 320112: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=320000 UI=6 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 320112: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[4] T | DQ=a | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 320320: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=7 DATA=b
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 320320: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[7] = b
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 320320: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=320000 UI=7 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 320320: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[5] C | DQ=6 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 320528: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=8 DATA=5
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 320528: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=8 CRC_HIGH=5
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 320528: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=8 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 320528: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[8] = 5
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 320528: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=8 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 320528: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[6] T | DQ=e | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 320736: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=9 DATA=2
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 320736: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[9] = 2
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 320736: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=9 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 320736: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[7] C | DQ=b | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 320944: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=10 DATA=9
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 320944: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=10 CRC_HIGH=9
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 320944: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=10 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 320944: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[10] = 9
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 320944: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=10 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 320944: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[8] T | DQ=5 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 321152: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=11 DATA=4
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 321152: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[11] = 4
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 321152: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=11 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 321152: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[9] C | DQ=2 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 321360: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=12 DATA=2
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 321360: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=12 CRC_HIGH=2
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 321360: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=12 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 321360: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[12] = 2
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 321360: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=321000 UI=12 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 321360: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[10] T | DQ=9 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 321568: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=13 DATA=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 321568: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[13] = 0
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 321568: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=322000 UI=13 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 321568: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[11] C | DQ=4 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1458) @ 321776: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=14 DATA=a
+# UVM_INFO ../agents/ddr5_driver.sv(1473) @ 321776: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=14 CRC_HIGH=a
+# UVM_INFO ../agents/ddr5_driver.sv(1483) @ 321776: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=322000 UI=14 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 321776: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[14] = a
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 321776: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=322000 UI=14 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 321776: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[12] T | DQ=2 | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1525) @ 321984: uvm_test_top.envh.agt.drvh [DQ_DEBUG] UI=15 DATA=e
+# UVM_INFO ../agents/ddr5_driver.sv(1552) @ 321984: uvm_test_top.envh.agt.drvh [DDR5_DRV_DQ] WRITE DQ[15] = e
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 321984: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=322000 UI=15 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 321984: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[13] C | DQ=0 | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1573) @ 322192: uvm_test_top.envh.agt.drvh [DQ_RELEASE] TIME=322000 Releasing DQ after WRITE[2]
+# UVM_INFO ../agents/ddr5_driver.sv(1620) @ 322192: uvm_test_top.envh.agt.drvh [CRC_DQS] CRC DQS UI=16 TIME=322000 CK_T
+# UVM_INFO ../agents/ddr5_driver.sv(1625) @ 322192: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=322000 UI=16 DRIVE DQS_T=1 DQS_C=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1727) @ 322192: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[14] T | DQ=a | DQS_T=1 DQS_C=0 | x4
+# UVM_INFO ../agents/ddr5_driver.sv(1655) @ 322400: uvm_test_top.envh.agt.drvh [CRC_DQS] CRC DQS UI=17 TIME=322000 CK_C
+# UVM_INFO ../agents/ddr5_driver.sv(1660) @ 322400: uvm_test_top.envh.agt.drvh [DQS_WAVE] TIME=322000 UI=17 DRIVE DQS_T=0 DQS_C=1
+# UVM_INFO ../agents/ddr5_monitor.sv(1703) @ 322400: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE[15] C | DQ=e | DQS_T=0 DQS_C=1 | x4
+# UVM_INFO ../agents/ddr5_monitor.sv(1761) @ 322400: uvm_test_top.envh.agt.monh [WRITE_DQ] WRITE DQ BEATS CAPTURE COMPLETE: START=0 BEATS=16
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=WRITE BG=2 BA=0 ROW=11324 COL=960
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[0] | BG=2 BA=0 ROW=11324 COL=960 | DQ=c
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[1] | BG=2 BA=0 ROW=11324 COL=961 | DQ=9
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[2] | BG=2 BA=0 ROW=11324 COL=962 | DQ=f
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[3] | BG=2 BA=0 ROW=11324 COL=963 | DQ=5
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[4] | BG=2 BA=0 ROW=11324 COL=964 | DQ=a
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[5] | BG=2 BA=0 ROW=11324 COL=965 | DQ=6
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[6] | BG=2 BA=0 ROW=11324 COL=966 | DQ=e
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[7] | BG=2 BA=0 ROW=11324 COL=967 | DQ=b
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[8] | BG=2 BA=0 ROW=11324 COL=968 | DQ=5
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[9] | BG=2 BA=0 ROW=11324 COL=969 | DQ=2
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[10] | BG=2 BA=0 ROW=11324 COL=970 | DQ=9
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[11] | BG=2 BA=0 ROW=11324 COL=971 | DQ=4
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[12] | BG=2 BA=0 ROW=11324 COL=972 | DQ=2
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[13] | BG=2 BA=0 ROW=11324 COL=973 | DQ=0
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[14] | BG=2 BA=0 ROW=11324 COL=974 | DQ=a
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 322400: uvm_test_top.envh.agt.monh [MON_TO_SB] WRITE DATA[15] | BG=2 BA=0 ROW=11324 COL=975 | DQ=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(453) @ 322400: uvm_test_top.envh.scrb [SB_WRITE_ENTRY] CRC DISABLED OR NOT BL16: CRC_EN=0 BL=BL32_OTF
+# UVM_INFO ../env/ddr5_scoreboard.sv(482) @ 322400: uvm_test_top.envh.scrb [SB_BURST] WRITE BL=BL32_OTF CA5=1 COL=960 BC8_UPPER=0 BURST_LIMIT=16
+# UVM_INFO ../env/ddr5_scoreboard.sv(488) @ 322400: uvm_test_top.envh.scrb [SCOREBOARD] WRITE : BG=2 BA=0 ROW=11324 COL=960
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=960 BEAT[0] DQ=c
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[0] DQ=c | x4 | DATA STORED | MEM=c
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=961 BEAT[1] DQ=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[1] DQ=9 | x4 | DATA STORED | MEM=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=962 BEAT[2] DQ=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[2] DQ=f | x4 | DATA STORED | MEM=f
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=963 BEAT[3] DQ=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[3] DQ=5 | x4 | DATA STORED | MEM=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=964 BEAT[4] DQ=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[4] DQ=a | x4 | DATA STORED | MEM=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=965 BEAT[5] DQ=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[5] DQ=6 | x4 | DATA STORED | MEM=6
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=966 BEAT[6] DQ=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[6] DQ=e | x4 | DATA STORED | MEM=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=967 BEAT[7] DQ=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[7] DQ=b | x4 | DATA STORED | MEM=b
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=968 BEAT[8] DQ=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[8] DQ=5 | x4 | DATA STORED | MEM=5
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=969 BEAT[9] DQ=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[9] DQ=2 | x4 | DATA STORED | MEM=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=970 BEAT[10] DQ=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[10] DQ=9 | x4 | DATA STORED | MEM=9
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=971 BEAT[11] DQ=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[11] DQ=4 | x4 | DATA STORED | MEM=4
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=972 BEAT[12] DQ=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[12] DQ=2 | x4 | DATA STORED | MEM=2
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=973 BEAT[13] DQ=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[13] DQ=0 | x4 | DATA STORED | MEM=0
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=974 BEAT[14] DQ=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[14] DQ=a | x4 | DATA STORED | MEM=a
+# UVM_INFO ../env/ddr5_scoreboard.sv(729) @ 322400: uvm_test_top.envh.scrb [SB_WRITE] WRITE COL=975 BEAT[15] DQ=e
+# UVM_INFO ../env/ddr5_scoreboard.sv(393) @ 322400: uvm_test_top.envh.scrb [DM_RESULT] BEAT[15] DQ=e | x4 | DATA STORED | MEM=e
+# ** Warning: (vsim-PLI-3070) $sformatf : Too many arguments.
+#    Time: 323232 ps  Iteration: 2  Process: /ddr5_agent_pkg::ddr5_driver #(8, 4)::write/#FORK#1975(WRITE_DATA_BG)_7feff089dfd File: ../agents/ddr5_driver.sv Line: 1981
+# UVM_INFO ../agents/ddr5_driver.sv(1981) @ 323232: uvm_test_top.envh.agt.drvh [DDR5_DRV] WRITE data task completed; pending writes=2          0
+# UVM_INFO ../agents/ddr5_driver.sv(2357) @ 328016: uvm_test_top.envh.agt.drvh [BL32_OTF_RD] CA5=1: BL16 READ selected
+# UVM_INFO ../agents/ddr5_monitor.sv(388) @ 328848: uvm_test_top.envh.agt.monh [DDR5_MON] CA1 Captured = 00001000111101
+# UVM_INFO ../agents/ddr5_monitor.sv(406) @ 329264: uvm_test_top.envh.agt.monh [DDR5_MON] CA2 Captured = 00010011110000
+# UVM_INFO ../agents/ddr5_monitor.sv(408) @ 329264: uvm_test_top.envh.agt.monh [MON_CA_DEBUG] CA1=00001000111101 CA2=00010011110000
+# UVM_INFO ../agents/ddr5_monitor.sv(511) @ 329264: uvm_test_top.envh.agt.monh [MON_CMD_DEBUG] Decoded command=READ BG=0 BA=0 CA1=00001000111101 CA2=00010011110000
+# UVM_INFO ../agents/ddr5_monitor.sv(1172) @ 329264: uvm_test_top.envh.agt.monh [MON_CRC] READ CRC_EN=0
+# UVM_INFO ../agents/ddr5_monitor.sv(1252) @ 329264: uvm_test_top.envh.agt.monh [DDR5_MON]    READ COMMAND: BG=2 BA=0 ROW=11324 COL=960
+# UVM_INFO ../agents/ddr5_monitor.sv(1851) @ 329264: uvm_test_top.envh.agt.monh [READ_CRC_DEBUG] CRC_EN=0 BURST_LIMIT=16 CAPTURE_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1855) @ 329264: uvm_test_top.envh.agt.monh [READ_BURST_DEBUG] BL=BL32_OTF CA5=1 BURST_LIMIT=16
+# UVM_INFO ../agents/ddr5_monitor.sv(1885) @ 329264: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE MODE=000 PREAMBLE=1 tCK TCL=22 DATA_WIDTH=4
+# UVM_INFO ../agents/ddr5_monitor.sv(1931) @ 338416: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[0] T : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(1962) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON_RD_PRE] PREAMBLE[1] C : DQS_T=z DQS_C=z
+# UVM_INFO ../agents/ddr5_monitor.sv(2017) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] NO READ DATA STROBE DETECTED - FILLING ALL 16 READ BEATS WITH X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[0] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[1] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[2] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[3] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[4] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[5] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[6] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[7] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[8] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[9] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[10] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[11] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[12] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[13] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[14] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2045) @ 338624: uvm_test_top.envh.agt.monh [DDR5_MON] READ[15] NO RESPONSE -> DQ=X
+# UVM_INFO ../agents/ddr5_monitor.sv(2204) @ 338624: uvm_test_top.envh.agt.monh [READ_DEBUG] READ PREAMBLE CHECK AND RESPONSE CAPTURE COMPLETE
+# UVM_INFO ../agents/ddr5_monitor.sv(180) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] SENDING TO SCOREBOARD: CMD=READ BG=2 BA=0 ROW=11324 COL=960
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[0] | BG=2 BA=0 ROW=11324 COL=960 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[1] | BG=2 BA=0 ROW=11324 COL=961 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[2] | BG=2 BA=0 ROW=11324 COL=962 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[3] | BG=2 BA=0 ROW=11324 COL=963 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[4] | BG=2 BA=0 ROW=11324 COL=964 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[5] | BG=2 BA=0 ROW=11324 COL=965 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[6] | BG=2 BA=0 ROW=11324 COL=966 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[7] | BG=2 BA=0 ROW=11324 COL=967 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[8] | BG=2 BA=0 ROW=11324 COL=968 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[9] | BG=2 BA=0 ROW=11324 COL=969 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[10] | BG=2 BA=0 ROW=11324 COL=970 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[11] | BG=2 BA=0 ROW=11324 COL=971 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[12] | BG=2 BA=0 ROW=11324 COL=972 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[13] | BG=2 BA=0 ROW=11324 COL=973 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[14] | BG=2 BA=0 ROW=11324 COL=974 | DQ=x
+# UVM_INFO ../agents/ddr5_monitor.sv(209) @ 338624: uvm_test_top.envh.agt.monh [MON_TO_SB] READ DATA[15] | BG=2 BA=0 ROW=11324 COL=975 | DQ=x
+# UVM_INFO ../env/ddr5_scoreboard.sv(913) @ 338624: uvm_test_top.envh.scrb [SB_READ_BURST] READ BL=BL32_OTF CA5=1 COL=960 BC8_UPPER=0 BURST_LIMIT=16
+# UVM_INFO ../env/ddr5_scoreboard.sv(919) @ 338624: uvm_test_top.envh.scrb [SCOREBOARD] READ : BG=2 BA=0 ROW=11324 COL=960
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 338624: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=0 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 338624: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=0 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(991) @ 338624: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_T MISMATCH SAMPLE=1 EXP=0 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(999) @ 338624: uvm_test_top.envh.scrb [DDR5_SB_RD_PREAMBLE] READ PREAMBLE DQS_C MISMATCH SAMPLE=1 EXP=1 GOT=z
+# UVM_ERROR ../env/ddr5_scoreboard.sv(1247) @ 338624: uvm_test_top.envh.scrb [DDR5_SB] READ DATA NOT COMPARED - INVALID PREAMBLE/DQS BG=2 BA=0 ROW=11324 COL=960
+# UVM_INFO ../sequences/ddr5_mul_wr_bl32otf_x4_seq.sv(186) @ 342576: uvm_test_top.envh.agt.seqh@@seqh [SEQ_READ] READ BG=2 BA=0 COL=960 CA5=1
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 402576: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO : 1043
+# UVM_WARNING :    6
+# UVM_ERROR :   21
+# UVM_FATAL :    0
+# ** Report counts by id
+# [BL32_DRV]    34
+# [BL32_OTF_DRV]     5
+# [BL32_OTF_RD]     5
+# [BL32_RD]     3
+# [CRC_COPY]     3
+# [CRC_DQS]     6
+# [DDR5_CRC_ENABLE]     3
+# [DDR5_DRV]    11
+# [DDR5_DRV_DQ]    48
+# [DDR5_FAW]     1
+# [DDR5_MON]   141
+# [DDR5_MON_RD_PRE]     8
+# [DDR5_MRW]     6
+# [DDR5_RTW]     3
+# [DDR5_SB]     8
+# [DDR5_SB_RD_PREAMBLE]    16
+# [DDR5_TCCD_CFG]     1
+# [DM_RESULT]    80
+# [DQS_WAVE]    78
+# [DQ_DEBUG]    72
+# [DQ_RELEASE]     3
+# [DRV]    12
+# [DRV_WR_TIMING]     8
+# [MON_BANK_STATE]     6
+# [MON_BL32]     5
+# [MON_BL32_READ]     6
+# [MON_BURST_DEBUG]    10
+# [MON_CA_DEBUG]    17
+# [MON_CMD_DEBUG]    17
+# [MON_CRC]    10
+# [MON_MR0_DEBUG]     1
+# [MON_MR50]     1
+# [MON_MR8_DEBUG]     1
+# [MON_SEAMLESS]     5
+# [MON_TO_SB]   169
+# [OTF_DEBUG]     3
+# [READ_BURST_DEBUG]     5
+# [READ_CRC_DEBUG]     5
+# [READ_DEBUG]     9
+# [RNTST]     1
+# [SB_BURST]     4
+# [SB_READ_BURST]     4
+# [SB_WRITE]    80
+# [SB_WRITE_ENTRY]     4
+# [SCOREBOARD]     8
+# [SEQ]     1
+# [SEQ_ACTIVATE]     1
+# [SEQ_DUMMY_READ]     1
+# [SEQ_DUMMY_WRITE]     1
+# [SEQ_MRW]     1
+# [SEQ_RAND]     1
+# [SEQ_READ]     4
+# [SEQ_WRITE]     4
+# [TEST_DONE]     1
+# [TIMING_TCCD]     1
+# [TIMING_TRTW]     1
+# [UVMTOP]     1
+# [WRITE_CRC_DEBUG]     5
+# [WRITE_DQ]    95
+# [WRITE_TIMING]     5
+# [WR_PRE]    21
+# ** Note: $finish    : /opt/Siemens/questaone/2026.2/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 402576 ps  Iteration: 54  Instance: /ddr5_top
+# Break in Task uvm_pkg/uvm_root::run_test at /opt/Siemens/questaone/2026.2/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# Stopped at /opt/Siemens/questaone/2026.2/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# qwavedb_dumpvars : Simulation ending at [0 402576] 0
+# 
+# 
+# vsim: End time: 06:17:27 on Nov 17,2026, Elapsed time: 0:06:15
+# Errors: 0, Warnings: 12

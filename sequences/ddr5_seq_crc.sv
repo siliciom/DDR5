@@ -32,10 +32,10 @@ class ddr5_seq_crc extends uvm_sequence #(ddr5_seq_item);
     `uvm_info("SEQ_MRW", $sformatf("MRW -> BL=%s RL=%s WR_PRE=%s WR_POST=%s", seq.bl.name(), seq.rl.name(), seq.wr_preamble.name(), seq.wr_postamble.name()), UVM_LOW)
  
     // MR50 - Enable CRC
- 
+seq.crc_en = 1'b1; 
 start_item(seq);
  
-if (!seq.randomize() with {cmd == MRW;mra == 8'd50;mr_opcode[0] == CRC_ENABLE;})
+if (!seq.randomize() with {cmd == MRW;mra == 8'd50;mr_opcode[0] == 1'b1;})
 	`uvm_error("SEQ_MR50", "MR50 CRC randomization failed")
  
 finish_item(seq);

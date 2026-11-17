@@ -32,7 +32,7 @@ class ddr5_seq_x8 extends uvm_sequence #(ddr5_seq_item);
 
     start_item(seq);
 
-    if (!seq.randomize() with {cmd == MRW; bl == BL16; rl == RL22; wr_preamble == WR_PRE_4TCK; wr_postamble == WR_PSTBLE_0_5TCK;})
+    if (!seq.randomize() with {cmd == MRW; bl == BL16; rl == RL22; wr_preamble == WR_PRE_4TCK; wr_postamble == WR_PSTBLE_0_5TCK; })
 
       `uvm_error("SEQ_MRW", "Randomization failed")
 
@@ -40,9 +40,8 @@ class ddr5_seq_x8 extends uvm_sequence #(ddr5_seq_item);
  
     `uvm_info("SEQ_MRW", $sformatf("MRW -> BL=%s RL=%s WR_PRE=%s WR_POST=%s", seq.bl.name(), seq.rl.name(), seq.wr_preamble.name(), seq.wr_postamble.name()), UVM_LOW)
  
-    if (!this.randomize() with {target_col[2:0] == 3'b000;})
-
-      `uvm_error("SEQ_RAND", "Address randomization failed")
+      if (!this.randomize() with { (target_col % 8) == 0; })
+  `uvm_error("SEQ_RAND", "Address randomization failed")
  
     `uvm_info("SEQ_RAND", $sformatf("RANDOM_ADDR -> BG=%0d BA=%0d ROW=%0d COL=%0d", target_bg, target_ba, target_row, target_col), UVM_LOW)
 
@@ -62,7 +61,9 @@ class ddr5_seq_x8 extends uvm_sequence #(ddr5_seq_item);
 
     start_item(seq);
 
-    if (!seq.randomize() with {cmd == WRITE; bl == BL16; bg == target_bg; ba == target_ba; col == target_col;})
+    if (!seq.randomize() with {cmd == WRITE; bl == BL16; bg == target_bg; ba == target_ba; col == target_col;ap_n == 1'b1;
+    foreach(dm_burst[i])
+        dm_burst[i] == 1;})
 
       `uvm_error("SEQ_WRITE", "Randomization failed")
  
@@ -80,7 +81,7 @@ class ddr5_seq_x8 extends uvm_sequence #(ddr5_seq_item);
 
 pop_addr = col_addr.pop_front();
  
-if (!seq.randomize() with {cmd == READ; bl == BL16; rl == RL22; bg == target_bg; ba == target_ba; col == pop_addr;})
+if (!seq.randomize() with {cmd == READ; bl == BL16; rl == RL22; bg == target_bg; ba == target_ba; col == pop_addr;ap_n == 1'b1;})
 
   `uvm_error("SEQ_READ", "Randomization failed")
  

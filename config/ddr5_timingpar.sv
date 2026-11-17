@@ -390,7 +390,6 @@
 
 `define TPW_RESET 1600   //ACTIVE bankA to ACTIVE bankB command (same BG)
 
-
 `define FAW_CMD_CYCLES 3
 
 `define FAW_RRD_GAP (`TRRD_S - `FAW_CMD_CYCLES)
@@ -400,4 +399,16 @@
 
 
 `endif
+
+`define BL32_SECOND_CMD 8 // Delay between two BL32 commands
+
  
+
+//POWERDOWN TIMING PARAMETERS
+`define TCPDED 8
+`define TPD 8
+`define TXP 8
+`define TACTPDEN 2 //Timing of ACT command to Power Down Entry command
+`define TPRPDEN 2 //Timing of PREab, PREsb or PREpb to Power Down Entry command
+`define TREFI1 4
+`define MAX_PD_CYCLES (5 * `TREFI1)

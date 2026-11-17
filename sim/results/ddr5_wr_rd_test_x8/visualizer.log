@@ -1,12 +1,11 @@
 # VISUALIZERROOT = '/opt/Siemens/questaone/2026.2/questasim/linux_x86_64/VisualizerRls'
-# USER = 'parikshith'
+# USER = 'bhaskar'
+# Category General does not exist
 # Siemens software version 2026.2_1 (Build on Jun 25 2026)
 # Unpublished work. Copyright 2026 Siemens
 
 # visualizer
-# Window layout 'Default' saved in file: /home/parikshith/.visualizer/layout.xml
-# Start  : Fri Nov  6 09:29:35 2026
-# End    : Fri Nov  6 09:33:02 2026
-# VMSize : 2174152 kB
-# VMPeak : 2227764 kB
-# MaxRSS : 249040 kB
+# visualizer -wavefile /home/bhaskar/ddr5_copy/DDR5/sim/results/ddr5_wr_rd_test_x8/qwave.db
+# Restoring last session...
+# 06:06:18: Loading waveform header...
+# 06:06:18: Loaded  waveform header

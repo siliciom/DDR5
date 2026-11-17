@@ -1,0 +1,247 @@
+<!-- THIS IS TOOL GENERATED SESSION FILE. PLEASE DO NOT MODIFY THIS -->
+<!DOCTYPE visualizer_session>
+<session version="3" skip_do_file="0">
+ <app argc="5">
+  <argv value="visualizer" pos="0"/>
+  <argv value="+wavefile+/home/bhaskar/ddr5_copy/DDR5/sim/results/ddr5_wr_bl32_test/qwave.db" pos="1"/>
+  <argv value="+viswave" pos="2"/>
+  <argv value="+read_viswave_info" pos="3"/>
+  <argv value="+genDesignOMFromWave" pos="4"/>
+ </app>
+ <window_config>
+  <expanded_mode enabled="false"/>
+  <dockareas top="0" right="1269" left="300" bottom="558"/>
+  <taborder bottom="transcript+wave+"/>
+  <activetab activewindow="wave" bottom="wave"/>
+  <window geometry="AdnQywADAAD///kM///8ef///gv///4L///5DP///Hn///4L///+C/////8AAAAABQD///kM///8ef///gv///4L" type="transcript" visible="1" undocked="0" windowstate="" dock_location="bottom"/>
+  <window geometry="AdnQywADAAAAAAAAAAAARwAABP8AAAJVAAAAAAAAAEcAAAT/AAACVQAAAAAAAAAABQAAAAAAAAAARwAABP8AAAJV" type="wave" visible="1" undocked="0" windowstate="" dock_location="bottom"/>
+  <window geometry="" type="wave" visible="0" undocked="1" id="1" windowstate="" dock_location="bottom"/>
+  <window geometry="AdnQywADAAAAAAAAAAAAFAAABP8AAAKkAAAAAAAAABQAAAT/AAACpAAAAAAAAAAABQAAAAAAAAAAFAAABP8AAAKk" type="rtl" visible="1" undocked="0" windowstate="AAAA/wAAAAD9AAAAAwAAAAAAAAEsAAAAW/wCAAAAAfsAAAASAHMAdAByAHUAYwB0AHUAcgBlAwAAAAgAAAAfAAAFAAAAApEAAAABAAAE9QAAAAD8AgAAAAH7AAAAHgBzAGkAZwBuAGEAbABjAGwAaQBwAGIAbwBhAHIAZAIAAABIAAAASAAABEwAAAH0AAAAAwAABQAAAAIu/AEAAAAB/AAAAAAAAAUAAAAAfQD////6AAAAAgEAAAAD+wAAABQAdAByAGEAbgBzAGMAcgBpAHAAdAEAAAAA/////wAAAGIA////+wAAACgAVwBhAHYAZQAxAF8AdwBhAHYAZQBGAG8AcgBtAFcAaQBuAEMAbABzAgAAAEgAAABIAAAENAAAAmj7AAAAKABXAGEAdgBlADAAXwB3AGEAdgBlAEYAbwByAG0AVwBpAG4AQwBsAHMBAAAAAP////8AAABiAP///wAABQAAAAAAAAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAQAAAAoAE0AYQBpAG4AXwBIAGkAcwB0AG8AcgB5AF8AVABvAG8AbABCAGEAcgEAAAAA/////wAAAAAAAAAAAAAAJABSAFQATABfAFcAaQBuAGQAbwB3AF8AVABvAG8AbABCAGEAcgEAAACW/////wAAAAAAAAAAAAAANgBHAEkARABfAFMAcgBjAFYAaQBlAHcAXwBPAHAAdABpAG8AbgBzAF8AVABvAG8AbABCAGEAcgEAAADa/////wAAAAAAAAAAAAAARgBHAEkARABfAE0AYQBpAG4AUwByAGMAVwBpAG4AZABvAHcAXwBUAGkAbQBlAFMAYwBhAGwAZQBfAFQAbwBvAGwAQgBhAHIBAAABCP////8AAAAAAAAAAA==" dock_location="right"/>
+  <window geometry="" type="variables" visible="0" undocked="0" windowstate="" dock_location="right"/>
+  <window geometry="AdnQywADAAAAAAAIAAAAHwAABQcAAAKvAAAACAAAAB8AAAUHAAACrwAAAAAAAAAABQAAAAAIAAAAHwAABQcAAAKv" type="structure" visible="1" undocked="1" windowstate="" dock_location="left"/>
+  <window geometry="" type="signalclipboard" visible="0" undocked="1" windowstate="" dock_location="right"/>
+ </window_config>
+ <wave_file_mgr>
+  <waveFile fileName="/home/bhaskar/ddr5_copy/DDR5/sim/results/ddr5_wr_bl32_test/qwave.db" tagName="F0" waveType="0"/>
+ </wave_file_mgr>
+ <gui>
+  <main_window visible="1"/>
+  <watchTower_cur_setting curDisplayTimeUnitStr="1ns" curDisplayTimeUnit="-9" customDisplayTimeUnitListStr="" curActiveWaveFile="F0" curRadix="2">
+   <curTime lowtime="228800" hightime="0"/>
+  </watchTower_cur_setting>
+  <transcript/>
+  <wave name="Wave0">
+   <timeunit value="11"/>
+   <frequnit value="2"/>
+   <showdiff value="0"/>
+  </wave>
+  <structure selection="ddr5_top.vif"/>
+  <custom_menus>
+   <tcl_commands/>
+  </custom_menus>
+ </gui>
+ <wave_mgr sync_time_range="0">
+  <waveWindow nameWidth="121" displayTimeUnitStr="1ns" displayScopeName="1" displayGrid="0" primNudge="1" justifySignalPath="Right" signalHeight="18" alignBaseName="0" snapToEdge="1" valueWidth="83" showSecCursor="1" displayFileTag="1" showMarkers="1" wintype="4" swapRepresentationOfX="0" waveWidth="1033" displayLeadingZeros="0" displayTimeUnit="-9" value_tooltip="0" displayRadixWithValue="1" secNudge="1" displayGlobalView="1" trackViewToTime="1">
+   <window name="Wave0">
+    <timeunit value="11"/>
+    <frequnit value="2"/>
+    <showdiff value="0"/>
+   </window>
+   <viewPort>
+    <beginTime lowtime="0" hightime="0"/>
+    <endTime lowtime="259792" hightime="0"/>
+    <beginViewTime lowtime="220684" hightime="0"/>
+    <endViewTime lowtime="236916" hightime="0"/>
+    <beginLastViewTime lowtime="220684" hightime="0"/>
+    <endLastViewTime lowtime="236916" hightime="0"/>
+   </viewPort>
+   <primCursor lowtime="228800" hightime="0"/>
+   <secCursor lowtime="0" hightime="0"/>
+   <wavetclcommands>
+    <tcl command="wave update off"/>
+    <tcl command="wave clearselection"/>
+    <tcl commandblock="custom radix definitions"></tcl>
+    <tcl command="wave update off"/>
+    <tcl command="wave zoom range 220684 236916"/>
+    <tcl command="wave group ddr5_top.vif -backgroundcolor #004466"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave insertion [expr [wave index insertpoint] + 1]"/>
+    <tcl command="wave update on"/>
+    <tcl command="wave top 63"/>
+    <tcl command="wave cursor add -name {Cursor 1} -time 228800ps -color Gold -restore -primary"/>
+    <tcl command="wave cursor add -name {Cursor 2} -time 0ps -color Gold -restore -secondary"/>
+    <tcl command=""/>
+   </wavetclcommands>
+  </waveWindow>
+ </wave_mgr>
+ <mem_mgr/>
+ <windows/>
+ <dut selection="ddr5_top.vif"/>
+</session>

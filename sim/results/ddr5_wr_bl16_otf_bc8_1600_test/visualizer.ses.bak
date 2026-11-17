@@ -1,0 +1,107 @@
+<!-- THIS IS TOOL GENERATED SESSION FILE. PLEASE DO NOT MODIFY THIS -->
+<!DOCTYPE visualizer_session>
+<session version="3" skip_do_file="0">
+ <app argc="5">
+  <argv value="visualizer" pos="0"/>
+  <argv value="+wavefile+/home/bhaskar/ddr5_copy/DDR5/sim/results/ddr5_wr_bl16_otf_bc8_1600_test/qwave.db" pos="1"/>
+  <argv value="+viswave" pos="2"/>
+  <argv value="+read_viswave_info" pos="3"/>
+  <argv value="+genDesignOMFromWave" pos="4"/>
+ </app>
+ <window_config>
+  <expanded_mode enabled="false"/>
+  <dockareas bottom="558" top="0" right="1269" left="300"/>
+  <taborder bottom="transcript+wave+"/>
+  <activetab bottom="wave" activewindow="wave"/>
+  <window type="transcript" undocked="0" geometry="AdnQywADAAD///kM///7/f///gv///4L///5DP//+/3///4L///+C/////8AAAAABQD///kM///7/f///gv///4L" dock_location="bottom" visible="1" windowstate=""/>
+  <window type="wave" undocked="0" geometry="AdnQywADAAAAAAAAAAAARwAABP8AAAJVAAAAAAAAAEcAAAT/AAACVQAAAAAAAAAABQAAAAAAAAAARwAABP8AAAJV" dock_location="bottom" visible="1" windowstate=""/>
+  <window type="wave" undocked="1" geometry="" dock_location="bottom" id="1" visible="0" windowstate=""/>
+  <window type="rtl" undocked="0" geometry="AdnQywADAAAAAAAAAAAAFwAABP8AAAKnAAAAAAAAABcAAAT/AAACpwAAAAAAAAAABQAAAAAAAAAAFwAABP8AAAKn" dock_location="right" visible="1" windowstate="AAAA/wAAAAD9AAAAAwAAAAAAAAEsAAAAW/wCAAAAAfsAAAASAHMAdAByAHUAYwB0AHUAcgBlAwAAAAgAAAAfAAAFAAAAApEAAAABAAAE9QAAAAD8AgAAAAH7AAAAHgBzAGkAZwBuAGEAbABjAGwAaQBwAGIAbwBhAHIAZAIAAABIAAAASAAABEwAAAH0AAAAAwAABQAAAAIu/AEAAAAB/AAAAAAAAAUAAAAAfQD////6AAAAAgEAAAAD+wAAABQAdAByAGEAbgBzAGMAcgBpAHAAdAEAAAAA/////wAAAGIA////+wAAACgAVwBhAHYAZQAxAF8AdwBhAHYAZQBGAG8AcgBtAFcAaQBuAEMAbABzAgAAAEgAAABIAAAENAAAAmj7AAAAKABXAGEAdgBlADAAXwB3AGEAdgBlAEYAbwByAG0AVwBpAG4AQwBsAHMBAAAAAP////8AAABiAP///wAABQAAAAAAAAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAQAAAAoAE0AYQBpAG4AXwBIAGkAcwB0AG8AcgB5AF8AVABvAG8AbABCAGEAcgEAAAAA/////wAAAAAAAAAAAAAAJABSAFQATABfAFcAaQBuAGQAbwB3AF8AVABvAG8AbABCAGEAcgEAAACW/////wAAAAAAAAAAAAAANgBHAEkARABfAFMAcgBjAFYAaQBlAHcAXwBPAHAAdABpAG8AbgBzAF8AVABvAG8AbABCAGEAcgEAAADa/////wAAAAAAAAAAAAAARgBHAEkARABfAE0AYQBpAG4AUwByAGMAVwBpAG4AZABvAHcAXwBUAGkAbQBlAFMAYwBhAGwAZQBfAFQAbwBvAGwAQgBhAHIBAAABCP////8AAAAAAAAAAA=="/>
+  <window type="variables" undocked="1" geometry="" dock_location="right" visible="0" windowstate=""/>
+  <window type="structure" undocked="1" geometry="AdnQywADAAAAAAAIAAAAHwAABQcAAAKvAAAACAAAAB8AAAUHAAACrwAAAAAAAAAABQAAAAAIAAAAHwAABQcAAAKv" dock_location="left" visible="1" windowstate=""/>
+  <window type="signalclipboard" undocked="1" geometry="" dock_location="right" visible="0" windowstate=""/>
+ </window_config>
+ <wave_file_mgr>
+  <waveFile tagName="F0" fileName="/home/bhaskar/ddr5_copy/DDR5/sim/results/ddr5_wr_bl16_otf_bc8_1600_test/qwave.db" waveType="0"/>
+ </wave_file_mgr>
+ <gui>
+  <main_window visible="1"/>
+  <watchTower_cur_setting curDisplayTimeUnitStr="1ns" curActiveWaveFile="F0" curRadix="2" curDisplayTimeUnit="-9" customDisplayTimeUnitListStr="">
+   <curTime hightime="0" lowtime="198324"/>
+  </watchTower_cur_setting>
+  <transcript/>
+  <wave name="Wave0">
+   <timeunit value="11"/>
+   <frequnit value="2"/>
+   <showdiff value="0"/>
+  </wave>
+  <structure selection="ddr5_top.vif"/>
+  <custom_menus>
+   <tcl_commands/>
+  </custom_menus>
+ </gui>
+ <wave_mgr sync_time_range="0">
+  <waveWindow primNudge="1" displayGrid="0" displayScopeName="1" displayFileTag="1" valueWidth="83" displayGlobalView="1" alignBaseName="0" displayTimeUnitStr="1ns" displayTimeUnit="-9" showSecCursor="0" waveWidth="1088" displayLeadingZeros="0" secNudge="1" nameWidth="66" justifySignalPath="Right" trackViewToTime="1" displayRadixWithValue="1" showMarkers="1" signalHeight="18" snapToEdge="1" value_tooltip="0" swapRepresentationOfX="0" wintype="4">
+   <window name="Wave0">
+    <timeunit value="11"/>
+    <frequnit value="2"/>
+    <showdiff value="0"/>
+   </window>
+   <viewPort>
+    <beginTime hightime="0" lowtime="0"/>
+    <endTime hightime="0" lowtime="304621"/>
+    <beginViewTime hightime="0" lowtime="195567"/>
+    <endViewTime hightime="0" lowtime="200325"/>
+    <beginLastViewTime hightime="0" lowtime="195567"/>
+    <endLastViewTime hightime="0" lowtime="200325"/>
+   </viewPort>
+   <primCursor hightime="0" lowtime="198324"/>
+   <wavetclcommands>
+    <tcl command="wave update off"/>
+    <tcl command="wave clearselection"/>
+    <tcl commandblock="custom radix definitions"></tcl>
+    <tcl command="wave update off"/>
+    <tcl command="wave zoom range 195567 200325"/>
+    <tcl command="wave group ddr5_top.vif -backgroundcolor #004466"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.TCK_QTR -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.alert_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_2 -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.ck_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.clock -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cmd -tag F0 -radix mnemonic -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.cs_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dm_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dml_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dmu_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dq_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_c_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqs_t_en_data -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsl_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_c -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.dqsu_t -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.reset_n -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefca -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.vrefdq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave add -group ddr5_top.vif ddr5_top.vif.zq -tag F0 -radix hexadecimal -enumsymbolic"/>
+    <tcl command="wave insertion [expr [wave index insertpoint] + 1]"/>
+    <tcl command="wave update on"/>
+    <tcl command="wave top 0"/>
+    <tcl command="wave cursor add -name {Cursor 1} -time 198324ps -color Gold -restore -primary"/>
+    <tcl command="wave cursor add -name {Cursor 2} -time 0ps -color Gold -restore -secondary"/>
+    <tcl command=""/>
+   </wavetclcommands>
+  </waveWindow>
+ </wave_mgr>
+ <mem_mgr/>
+ <windows/>
+ <dut selection="ddr5_top.vif"/>
+</session>

@@ -114,13 +114,7 @@ class ddr5_wr_rd_without_act_seq_x8 extends uvm_sequence #(ddr5_seq_item);
         UVM_LOW)
     end
 
-    // Allow legal READ response window and bank timing to complete.
-    // This assumes the effective time unit is ns, tCK = 0.625 ns,
-    // RL = 22 CK, BL16 = 8 CK, plus guard time.
-    // Replace with configured timing/synchronization if different.
-   // #25ns;
-
-    // PRECHARGE SAME BANK
+       // PRECHARGE SAME BANK
     start_item(seq);
 
     if (!seq.randomize() with {
@@ -137,18 +131,7 @@ class ddr5_wr_rd_without_act_seq_x8 extends uvm_sequence #(ddr5_seq_item);
       $sformatf("PRECHARGE BG=%0d BA=%0d - BANK CLOSED",
                 target_bg, target_ba),
       UVM_LOW)
- start_item(seq);
-//2nd actt
-    if (!seq.randomize() with {
-      cmd == ACTIVATE;
-      bg == target_bg;
-      ba == target_ba;
-      row == target_row;
-      reset_n == 1'b1;
-    })
-      `uvm_error("SEQ_ACTIVATE", "Randomization failed")
 
-    finish_item(seq);
 
     // NEGATIVE WRITE - WITHOUT ACTIVATE
     start_item(seq);

@@ -47,8 +47,8 @@ class ddr5_mul_nonconseq_wr_rd_sb_x8_seq extends uvm_sequence #(ddr5_seq_item);
       cmd           == MRW;
       bl            == BL16;
       rl            == RL22;
-      wr_preamble   == WR_PRE_3TCK;
-      wr_postamble  == WR_PSTBLE_1_5TCK;
+      wr_preamble   == WR_PRE_4TCK;
+      wr_postamble  == WR_PSTBLE_0_5TCK;
     })
       `uvm_fatal("SEQ_MRW", "MRW randomization failed")
 

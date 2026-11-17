@@ -33,9 +33,11 @@ class ddr5_seq_corrupt_crc extends uvm_sequence #(ddr5_seq_item);
  
     // MR50 - Enable CRC
  
+seq.crc_en = 1'b1;
+    
 start_item(seq);
  
-if (!seq.randomize() with {cmd == MRW;mra == 8'd50;mr_opcode[0] == CRC_ENABLE;})
+if (!seq.randomize() with {cmd == MRW;mra == 8'd50;mr_opcode[0] == 1'b1;})
 	`uvm_error("SEQ_MR50", "MR50 CRC randomization failed")
  
 finish_item(seq);

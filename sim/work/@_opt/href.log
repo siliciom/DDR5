@@ -1,9 +1,18 @@
-BEGIN 3:ddr5_interface:fast__1:work
-    reset_n :  1:ddr5_agent_pkg:fast:work
-    alert_n :  1:ddr5_env_pkg:fast:work
-END 
 BEGIN 3:ddr5_interface:fast__2:work
+    alert_n :  1:ddr5_top:fast:work
+    cs_n :  1:ddr5_top:fast:work 3:ddr5_interface:fast__2:work
+    vrefdq :  1:ddr5_top:fast:work
+    dq :  1:ddr5_top:fast:work
+    dm_n :  1:ddr5_top:fast:work
     ck_t :  3:ddr5_interface:fast__2:work
-    ca :  3:ddr5_interface:fast__2:work
-    cs_n :  3:ddr5_interface:fast__2:work
+    dqs_c :  1:ddr5_top:fast:work
+    reset_n :  1:ddr5_top:fast:work
+    ca :  1:ddr5_top:fast:work 3:ddr5_interface:fast__2:work
+    dqs_t :  1:ddr5_top:fast:work
+    vrefca :  1:ddr5_top:fast:work
+    zq :  1:ddr5_top:fast:work
+END 
+BEGIN 3:ddr5_interface:fast__1:work
+    alert_n :  1:ddr5_env_pkg:fast:work
+    reset_n :  1:ddr5_agent_pkg:fast:work
 END 

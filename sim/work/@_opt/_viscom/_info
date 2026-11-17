@@ -1,6 +1,6 @@
-__design_bin_path=/home/parikshith/ddr_crc/DDR5/sim
-__design_bin_name_path=/home/parikshith/ddr_crc/DDR5/sim/design.bin
-incr_run_version=884736
+__design_bin_path=/home/bhaskar/ddr5_copy/DDR5/sim
+__design_bin_name_path=/home/bhaskar/ddr5_copy/DDR5/sim/design.bin
+incr_run_version=573440
 incr_partial_run_stats=0:0
 incr_no_change_stats=0:0
-opt_data_elab=/home/parikshith/ddr_crc/DDR5/sim/work/@_opt
+opt_data_elab=/home/bhaskar/ddr5_copy/DDR5/sim/work/@_opt

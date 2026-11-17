@@ -232,7 +232,7 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
         if (last_cmd_write[bg][ba]) begin
 
-          expected = now_cycle - last_read_cycle[bg][ba];
+          expected = now_cycle - last_write_cycle[bg][ba];
 
           if (bg == last_act_bg)
 
@@ -253,7 +253,7 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
         if (last_cmd_read[bg][ba]) begin
 
-          expected = now_cycle - last_write_cycle[bg][ba];
+          expected = now_cycle - last_read_cycle[bg][ba];
 
           if (bg == last_act_bg)
 
@@ -907,7 +907,9 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
     else begin
 
       vif.ddr5_wr_drv_cb_t.dqs_t_en <= 1'b1;
+
       vif.ddr5_wr_drv_cb_t.dqs_c_en <= 1'b1;
+
       vif.ddr5_wr_drv_cb_t.dqs_t_en_data <= 1'b0;
 
       vif.ddr5_wr_drv_cb_t.dqs_c_en_data <= 1'b1;
@@ -930,6 +932,7 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
     else begin
       vif.ddr5_wr_drv_cb_c.dqs_t_en <= 1'b1;
+
       vif.ddr5_wr_drv_cb_c.dqs_c_en <= 1'b1;
 
       vif.ddr5_wr_drv_cb_c.dqs_t_en_data <= 1'b0;
@@ -960,6 +963,7 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
     else begin
       vif.ddr5_wr_drv_cb_t.dqs_t_en <= 1'b1;
+
       vif.ddr5_wr_drv_cb_t.dqs_c_en <= 1'b1;
 
       vif.ddr5_wr_drv_cb_t.dqs_t_en_data <= 1'b1;
@@ -984,6 +988,7 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
     else begin
       vif.ddr5_wr_drv_cb_c.dqs_t_en <= 1'b1;
+
       vif.ddr5_wr_drv_cb_c.dqs_c_en <= 1'b1;
 
       vif.ddr5_wr_drv_cb_c.dqs_t_en_data <= 1'b0;
@@ -1432,16 +1437,23 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
             if (i == 0 && mode != WR_CONSEQ)
             vif.ddr5_dq_drv_cb_t.dq_en <= 1'b1;
 
-            // Drive data or CRC through the enabled DQ path
-	    data_index = bc8_upper_half ? (i+8) : i;
+           // Drive data or CRC through the enabled DQ path
+	        data_index = bc8_upper_half ? (i+8) : i;
+
+        // BL32 OTF: C10 selects the required 16-beat half.
+        if ((wr_seq.bl == BL32_OTF) &&
+            (wr_seq.ca5 == 1'b1) && (i < 16))
+            
+            data_index = wr_seq.col[10] ? (i+16) : i;
            
 	    vif.ddr5_dq_drv_cb_t.dq_en_data <= wr_seq.dq_burst[data_index];
 
             // Debug information
+            if(wr_seq.crc_en && i >= 16)begin
             `uvm_info("CRC_BUS",
-            $sformatf("TIME=%0t UI=%0d CK_T DQ_DRIVEN=%h",
+            $sformatf("TIME=%0t UI=%0d CK_T  DQ_DRIVEN=%h",
             $time, i, wr_seq.dq_burst[i]), UVM_LOW)
-
+            end
             if (i < 16) begin
               `uvm_info("DQ_DEBUG",
               $sformatf("UI=%0d DATA=%h", i, wr_seq.dq_burst[i]),
@@ -1451,8 +1463,9 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
               `uvm_info("DQ_DEBUG",
               $sformatf("UI=%0d CRC_LOW=%h", i, wr_seq.dq_burst[i]),
               UVM_LOW)
-
-              `uvm_info("CRC_DQS",
+            end
+              if(wr_seq.crc_en)begin
+             `uvm_info("CRC_DQS",
               $sformatf("CRC DQS UI=%0d TIME=%0t", i, $time),
               UVM_NONE)
             end
@@ -1460,8 +1473,9 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
               `uvm_info("DQ_DEBUG",
               $sformatf("UI=%0d CRC_HIGH=%h", i, wr_seq.dq_burst[i]),
               UVM_LOW)
-
-              `uvm_info("CRC_DQS",
+            end
+              if(wr_seq.crc_en && i >= 16)begin
+             `uvm_info("CRC_DQS",
               $sformatf("CRC DQS UI=%0d TIME=%0t", i, $time),
               UVM_NONE)
             end
@@ -1492,13 +1506,21 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
             // Drive data or CRC through the enabled DQ path
 	     data_index = bc8_upper_half ? (i+8) : i;
+            
+         // BL32 OTF: C10 selects the required 16-beat half.
+         if ((wr_seq.bl == BL32_OTF) &&
+            (wr_seq.ca5 == 1'b1) && (i < 16))
+  
+            data_index = wr_seq.col[10] ? (i+16) : i;
 	
 	    vif.ddr5_dq_drv_cb_c.dq_en_data <= wr_seq.dq_burst[data_index];
-
+          
+            if(wr_seq.crc_en)begin
             `uvm_info("CRC_BUS",
-            $sformatf("TIME=%0t UI=%0d CK_C DQ_DRIVEN=%h",
-            $time, i, wr_seq.dq_burst[i]), UVM_LOW)
-
+            $sformatf("TIME=%0t UI=%0d CK_C INDEX=%0d DQ_DRIVEN=%h",
+            $time, i, data_index, wr_seq.dq_burst[data_index]), UVM_LOW)
+            end
+           
             if (i < 16) begin
               `uvm_info("DQ_DEBUG",
               $sformatf("UI=%0d DATA=%h", i, wr_seq.dq_burst[i]),
@@ -1508,7 +1530,9 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
               `uvm_info("DQ_DEBUG",
               $sformatf("UI=%0d CRC_HIGH=%h", i, wr_seq.dq_burst[i]),
               UVM_LOW)
-
+            end
+              
+            if(wr_seq.crc_en)begin
               `uvm_info("CRC_DQS",
               $sformatf("CRC DQS UI=%0d TIME=%0t", i, $time),
               UVM_NONE)
@@ -1525,13 +1549,12 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
             end
 
           end
-
-	  `uvm_info("DDR5_DRV_DQ",
-          $sformatf("WRITE DQ[%0d] = %h",
-              bc8_upper_half ? i+8 : i,
-              bc8_upper_half ? wr_seq.dq_burst[i+8] : wr_seq.dq_burst[i]),
-          UVM_LOW)
-
+        `uvm_info("DDR5_DRV_DQ",
+            $sformatf("WRITE DQ[%0d] = %h",
+            data_index,
+            wr_seq.dq_burst[data_index]),
+        UVM_LOW)
+	  
         end
 
         // -----------------------------------------
@@ -1705,6 +1728,8 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
     bit [7:0] crc_value[4];
 
+    bit crc_enabled;
+
     // CRC data corresponding to one nibble over BL16
     bit [63:0] crc_data;
 
@@ -1727,12 +1752,30 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
       end
     endcase
 
-    if ((seq.bl == BC8_OTF) || (seq.bl == BL32_OTF))
-	cmd_bl = seq.ca5;
+    crc_enabled = 1'b0;
+    if(mr_cfg.exists(8'd50))
+        crc_enabled = mr_cfg[8'd50][0];
+    
+    `uvm_info("DDR5_CRC_ENABLE",
+     $sformatf("MR50 CRC_EN=%0b", crc_enabled),
+     UVM_LOW)
+   
+     if ((seq.bl == BC8_OTF) || (seq.bl == BL32_OTF))
+	    cmd_bl = seq.ca5;
     else
-	cmd_bl = 1'b1;
+	    cmd_bl = 1'b1;
 
     ca1 = {3'b000, seq.bg, seq.ba, cmd_bl, 5'b01101};
+
+    `uvm_info("OTF_DEBUG",
+  $sformatf("COMMON WRITE: BL=%s CA5=%0b CMD_BL=%0b CA1=%014b CA1_BIT5=%0b C10=%0b BURST_EXPECTED=16",
+    seq.bl.name(),
+    seq.ca5,
+    cmd_bl,
+    ca1,
+    ca1[5],
+    seq.col[10]),
+  UVM_LOW)
 
     if (`DATA_WIDTH == 4)
 
@@ -1840,6 +1883,7 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
     wr_seq.bl = seq.bl;
     wr_seq.ca5 = seq.ca5;
     wr_seq.col = seq.col;
+
     // Select BC8 OTF lower or upper half.
     bc8_upper_half = 1'b0;
 
@@ -1857,9 +1901,8 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
     end
    
      for (int i=0; i<16; i++) begin
-  //  for (int i = 0; i < ((seq.crc_en) ? 18 : burst_limit); i++) begin
 
-      wr_seq.dq_burst[i] = seq.dq_burst[i];
+        wr_seq.dq_burst[i] = seq.dq_burst[i];
 
       // DM is applicable only for the 16 data UIs
      // if (i < 16) begin
@@ -1878,15 +1921,22 @@ class ddr5_driver extends uvm_driver #(ddr5_seq_item);
 
       end
 
-// Copy the two CRC UIs when CRC is enabled.
-if (seq.crc_en) begin
-    wr_seq.dq_burst[16] = seq.dq_burst[16];
-    wr_seq.dq_burst[17] = seq.dq_burst[17];
+    // BL32 OTF: Preserve the original second 16 data beats.
+      if ((seq.bl == BL32_OTF) && (seq.ca5 == 1'b1)) begin
+        for (int i=16; i<32; i++) begin
+            wr_seq.dq_burst[i] = seq.dq_burst[i];
+        end
+      end
+
+    // Copy the two CRC UIs when CRC is enabled.
+    if (crc_enabled) begin
+        wr_seq.dq_burst[16] = seq.dq_burst[16];
+        wr_seq.dq_burst[17] = seq.dq_burst[17];
 
     end
 
     // Copy CRC enable information
-    wr_seq.crc_en = seq.crc_en;
+    wr_seq.crc_en = crc_enabled;
 
     // Debug: verify CRC UIs reached wr_seq
     `uvm_info("CRC_COPY",
@@ -1935,6 +1985,208 @@ if (seq.crc_en) begin
     join_none
 
   endtask
+
+// BL32 WRITE DATA - 16 beats per command
+task drive_write_data_bl32(
+    ddr5_seq_item wr_seq,
+    input bit [1:0] wr_pre,
+    input bit wr_post,
+    input bit second_half
+);
+
+  fork
+
+    begin : PREAMBLE_THREAD
+      if (!second_half)
+        drive_write_preamble(wr_pre);
+    end
+
+    begin : DQ_THREAD
+
+      repeat (`TCWL-2)
+        @(vif.ddr5_drv_cb_t);
+
+      for (int i=0; i<16; i++) begin
+
+        if ((i % 2) == 0) begin
+          @(vif.ddr5_dq_drv_cb_t);
+
+          if ((i == 0) && !second_half)
+            vif.ddr5_dq_drv_cb_t.dq_en <= 1'b1;
+    	    if (second_half)
+		vif.ddr5_dq_drv_cb_t.dq_en_data <= wr_seq.dq_burst[i+16];
+	    else
+
+          	vif.ddr5_dq_drv_cb_t.dq_en_data <= wr_seq.dq_burst[i];
+
+        end else begin
+          @(vif.ddr5_dq_drv_cb_c);
+	  if (second_half)
+		vif.ddr5_dq_drv_cb_c.dq_en_data <= wr_seq.dq_burst[i+16];
+	  else
+          	vif.ddr5_dq_drv_cb_c.dq_en_data <= wr_seq.dq_burst[i];
+        end
+
+        `uvm_info("BL32_DRV",
+          $sformatf("BL32 %s DQ[%0d] = %0h",
+          second_half ? "2ND HALF" : "1ST HALF",
+          second_half ? i+16 : i,
+	  second_half ? wr_seq.dq_burst[i+16] : 
+          wr_seq.dq_burst[i]), UVM_LOW)
+
+      end
+
+      if (second_half) begin
+        @(vif.ddr5_dq_drv_cb_t);
+        vif.ddr5_dq_drv_cb_t.dq_en <= 0;
+        vif.ddr5_dq_drv_cb_c.dq_en <= 0;
+      end
+
+    end
+
+    begin : DQS_THREAD
+
+      repeat (`TCWL-1)
+        @(vif.ddr5_drv_cb_t);
+
+      for (int i=0; i<16; i++) begin
+
+        if ((i % 2) == 0) begin
+          @(vif.ddr5_wr_drv_cb_t);
+          vif.ddr5_wr_drv_cb_t.dqs_t_en_data <= 1'b1;
+          vif.ddr5_wr_drv_cb_t.dqs_c_en_data <= 1'b0;
+
+        end else begin
+          @(vif.ddr5_wr_drv_cb_c);
+          vif.ddr5_wr_drv_cb_c.dqs_t_en_data <= 1'b0;
+          vif.ddr5_wr_drv_cb_c.dqs_c_en_data <= 1'b1;
+        end
+
+      end
+
+    end
+
+  join
+
+  if (second_half)
+    drive_write_postamble(wr_post, 1'b1);
+
+endtask
+
+task write_bl32(ddr5_seq_item seq);
+
+  bit [13:0] ca1, ca2;
+  bit [1:0] wr_pre;
+  bit wr_post;
+  bit cmd_bl;
+  ddr5_seq_item wr_seq;
+
+  if (seq.bl == BL32_OTF)
+    cmd_bl = seq.ca5;
+  else
+    cmd_bl = 1'b1;
+
+  if (`DATA_WIDTH != 4)
+    `uvm_error("BL32_DRV", "BL32 is supported for x4 devices only")
+
+  ca1 = {3'b000, seq.bg, seq.ba, cmd_bl, 5'b01101};
+
+  ca2 = {3'b000, seq.ap_n, 1'b0, seq.col[10:3], 1'b0};
+
+  wr_pre  = current_wr_preamble;
+  wr_post = current_wr_postamble;
+
+  if (seq.col[10] == 1'b0) begin
+
+    if (seq.bl32_second_write)
+      `uvm_fatal("BL32_DRV",
+        "C10=0 but bl32_second_write is asserted")
+
+    `uvm_info("BL32_DRV",
+      $sformatf("BL32 FIRST WRITE BG=%0d BA=%0d COL=%0d C10=%0b",
+      seq.bg, seq.ba, seq.col, seq.col[10]), UVM_LOW)
+
+    check_timing_before_cmd(seq.cmd, seq.bg, seq.ba);
+
+    drive_cmd(1'b0, ca1);
+    record_timing_after_cmd(seq.cmd, seq.bg, seq.ba);
+    drive_cmd(1'b1, ca2);
+
+    last_rw_cmd_cycle = drv_ck_count;
+    release_ca();
+
+    wr_seq = ddr5_seq_item::type_id::create("bl32_first_wr_seq");
+
+    for (int i = 0; i < 16; i++)
+      wr_seq.dq_burst[i] = seq.dq_burst[i];
+
+    pending_write_data++;
+
+    fork
+      drive_write_data_bl32(wr_seq, wr_pre, wr_post, 1'b0);
+    join_none
+
+  end
+  else begin
+
+    if (!seq.bl32_second_write)
+      `uvm_fatal("BL32_DRV",
+        "C10=1 but bl32_second_write is not asserted")
+
+    `uvm_info("BL32_DRV",
+      $sformatf("BL32 SECOND WRITE BG=%0d BA=%0d COL=%0d C10=%0b",
+      seq.bg, seq.ba, seq.col, seq.col[10]), UVM_LOW)
+
+    repeat (`BL32_SECOND_CMD - 3)
+      @(vif.ddr5_drv_cb_t);
+
+    check_timing_before_cmd(seq.cmd, seq.bg, seq.ba);
+
+    drive_cmd(1'b0, ca1);
+    record_timing_after_cmd(seq.cmd, seq.bg, seq.ba);
+    drive_cmd(1'b1, ca2);
+
+    last_rw_cmd_cycle = drv_ck_count;
+    release_ca();
+
+    drive_write_data_bl32(seq, wr_pre, wr_post, 1'b1);
+
+    pending_write_data--;
+
+  end
+
+endtask
+
+// BL32 OTF WRITE
+
+task write_bl32_otf(ddr5_seq_item seq);
+
+  if (seq.ca5 == 1'b0) begin
+
+    `uvm_info("BL32_OTF_DRV",
+      "BL32 OTF selected: CA5=0, using BL32 WRITE",
+      UVM_LOW)
+
+    // CA5=0: BL32 operation
+    write_bl32(seq);
+
+  end
+  else begin
+
+    `uvm_info("BL32_OTF_DRV",
+      "BL32 OTF selected: CA5=1, using BL16 WRITE",
+      UVM_LOW)
+
+    // CA5=1: BL16 operation
+    if (seq.bl32_second_write)
+	    `uvm_fatal("BL32_OTF_DRV", "bl32_second_write must be 0 for ca5=1")
+
+    write(seq);
+
+  end
+
+endtask
+
 
   // COMMON READ COMMAND
 
@@ -1988,6 +2240,134 @@ if (seq.crc_en) begin
     endcase
 
   endtask
+
+//------------------------------------------------------------------------------
+// FIXED BL32 READ
+// Two READ commands, 16 transfers per command.
+// One RL wait after the second command.
+//------------------------------------------------------------------------------
+task read_bl32(ddr5_seq_item seq);
+
+  bit [13:0] ca1, ca2;
+  bit cmd_bl;
+
+  if (`DATA_WIDTH != 4)
+    `uvm_fatal("BL32_RD", "BL32 READ is supported for x4 devices only")
+
+  // Fixed BL32 = 1.
+  // BL32 OTF with CA5=0 = 0.
+  if (seq.bl == BL32_OTF)
+    cmd_bl = seq.ca5;
+  else
+    cmd_bl = 1'b1;
+
+  ca1 = {3'b000, seq.bg, seq.ba, cmd_bl, 5'b11101};
+
+  // No auto-precharge for fixed BL32.
+  ca2 = {3'b000, seq.ap_n, 1'b0, seq.col[10:3], 1'b0};
+
+  if (!seq.bl32_second_read) begin
+
+    `uvm_info("BL32_RD",
+      $sformatf("BL32 FIRST READ BG=%0d BA=%0d COL=%0d C10=%0b",
+                seq.bg, seq.ba, seq.col, seq.col[10]),
+      UVM_LOW)
+
+    if (seq.col[10] != 1'b0)
+      `uvm_warning("BL32_RD", "First BL32 READ should have C10=0")
+
+    check_timing_before_cmd(seq.cmd, seq.bg, seq.ba);
+
+    drive_cmd(1'b0, ca1);
+    record_timing_after_cmd(seq.cmd, seq.bg, seq.ba);
+    drive_cmd(1'b1, ca2);
+
+    last_rw_cmd_cycle = drv_ck_count;
+
+    release_ca();
+
+    // Do not wait RL here.
+    // The second READ command must be issued before the read burst starts.
+
+  end
+  else begin
+
+    `uvm_info("BL32_RD",
+      $sformatf("BL32 SECOND READ BG=%0d BA=%0d COL=%0d C10=%0b",
+                seq.bg, seq.ba, seq.col, seq.col[10]),
+      UVM_LOW)
+
+    if (seq.col[10] != 1'b1)
+      `uvm_warning("BL32_RD", "Second BL32 READ should have C10=1")
+
+    // Same command spacing used by the BL32 WRITE implementation.
+    repeat (`BL32_SECOND_CMD - 3)
+      @(vif.ddr5_drv_cb_t);
+
+    check_timing_before_cmd(seq.cmd, seq.bg, seq.ba);
+
+    drive_cmd(1'b0, ca1);
+    record_timing_after_cmd(seq.cmd, seq.bg, seq.ba);
+    drive_cmd(1'b1, ca2);
+
+    last_rw_cmd_cycle = drv_ck_count;
+
+    release_ca();
+
+    // Wait for read latency only once, after the second READ.
+    case (seq.rl)
+      RL22: repeat (22) @(vif.ddr5_drv_cb_t);
+      RL24: repeat (24) @(vif.ddr5_drv_cb_t);
+      RL26: repeat (26) @(vif.ddr5_drv_cb_t);
+      RL28: repeat (28) @(vif.ddr5_drv_cb_t);
+      RL30: repeat (30) @(vif.ddr5_drv_cb_t);
+      RL32: repeat (32) @(vif.ddr5_drv_cb_t);
+      RL34: repeat (34) @(vif.ddr5_drv_cb_t);
+      RL36: repeat (36) @(vif.ddr5_drv_cb_t);
+      RL40: repeat (40) @(vif.ddr5_drv_cb_t);
+      RL44: repeat (44) @(vif.ddr5_drv_cb_t);
+      RL48: repeat (48) @(vif.ddr5_drv_cb_t);
+      default:
+        `uvm_fatal("BL32_RD", "Unsupported read latency")
+    endcase
+
+  end
+
+endtask
+
+
+//------------------------------------------------------------------------------
+// BL32 OTF READ
+// CA5=0 : BL32
+// CA5=1 : BL16
+//------------------------------------------------------------------------------
+task read_bl32_otf(ddr5_seq_item seq);
+
+  if (seq.ca5 == 1'b0) begin
+
+    `uvm_info("BL32_OTF_RD",
+      "CA5=0: BL32 READ selected",
+      UVM_LOW)
+
+    read_bl32(seq);
+
+  end
+  else begin
+
+    `uvm_info("BL32_OTF_RD",
+      "CA5=1: BL16 READ selected",
+      UVM_LOW)
+
+    if (seq.bl32_second_read)
+      `uvm_fatal("BL32_OTF_RD",
+        "bl32_second_read must be 0 for CA5=1")
+
+    read(seq);
+
+  end
+
+endtask
+
 
   task precharge(ddr5_seq_item seq);
 
@@ -2219,8 +2599,12 @@ if (seq.crc_en) begin
 
     end
 
-    `uvm_info("DRV", $sformatf("Received CMD=%0d BG=%0d BA=%0d COL=%0d", seq.cmd, seq.bg, seq.ba, seq.col), UVM_LOW)
+    `uvm_info("DRV", $sformatf("Received CMD=%0d BL=%s BG=%0d BA=%0d ca5=%0b C10=%0b SECOND_WR=%0b SECOND_RD=%0b COL=%0d", seq.cmd,seq.bl.name(), seq.ca5, seq.col[10], seq.bl32_second_write, seq.bl32_second_read, seq.bg, seq.ba, seq.col), UVM_LOW)
 
+    if (!(((seq.bl == BL32 ||
+       (seq.bl == BL32_OTF && seq.ca5 == 1'b0)) &&
+       (seq.bl32_second_write || seq.bl32_second_read))))
+   
     wait_rw_transition(seq.cmd, seq.bg, seq.ba);
 
     vif.ddr5_drv_cb_t.cmd <= seq.cmd;
@@ -2272,8 +2656,12 @@ if (seq.crc_en) begin
       end
 
       WRITE, WRITE_AP: begin
-
-        write(seq);
+        
+          case(seq.bl)
+              BL32     : write_bl32(seq);
+              BL32_OTF : write_bl32_otf(seq);
+              default  : write(seq);
+          endcase
 
         have_last_rw = 1'b1;
 
@@ -2283,17 +2671,40 @@ if (seq.crc_en) begin
 
         last_rw_ba = seq.ba;
 
-        last_write_bl16 = (seq.bl == BL16);
+        last_write_bl16 = (seq.bl == BL16) || (seq.bl == BL32_OTF && seq.ca5 == 1'b1);
 
         // Preserve the existing WRITE_AP recovery wait.
 
-        if (seq.cmd == WRITE_AP) repeat(`TWR) @(vif.ddr5_drv_cb_t);
+        if ((seq.cmd == WRITE_AP) &&
+            !((seq.bl == BL32 || (seq.bl == BL32_OTF && seq.ca5 == 1'b0)) && !seq.bl32_second_write)) begin
+
+            // Wait until the write-data task has completed.
+            while(pending_write_data > 0)
+                @(vif.ddr5_drv_cb_t);
+
+            repeat(`TWR) 
+                @(vif.ddr5_drv_cb_t);
+            bank_open[seq.bg][seq.ba] = 1'b0;
+            last_pre_cycle[seq.bg][seq.ba] = drv_ck_count;
+            last_cmd_pre[seq.bg][seq.ba] = 1'b1;
+
+            last_cmd_write[seq.bg][seq.ba] = 1'b0;
+            last_cmd_read[seq.bg][seq.ba] = 1'b0;
+
+            `uvm_info("DDR5_WRITE_AP",
+      $sformatf("WRITE_AP recovery completed: BG=%0d BA=%0d bank closed; tRP starts",
+                seq.bg, seq.ba),
+      UVM_LOW)
+  end
 
       end
 
       READ, READ_AP: begin
-
-        read(seq);
+        case (seq.bl)
+            BL32     : read_bl32(seq);
+            BL32_OTF : read_bl32_otf(seq);
+            default  : read(seq);
+        endcase
 
         have_last_rw = 1'b1;
 

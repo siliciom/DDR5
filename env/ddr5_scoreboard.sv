@@ -41,8 +41,12 @@ class ddr5_scoreboard extends uvm_scoreboard;
 	realtime current_time;
 
 	realtime activate_time[$];
+
+    // POWER-DOWN tracking
+        bit powerdown_active = 1'b0;
+        bit active_powerdown = 1'b0;
  
-        function void build_phase(uvm_phase phase);
+     function void build_phase(uvm_phase phase);
 
 	 super.build_phase(phase);
 
@@ -50,9 +54,9 @@ class ddr5_scoreboard extends uvm_scoreboard;
 
 	 if (!uvm_config_db#(realtime)::get(this, "", "tCK", tCK))
 
-    `uvm_fatal("DDR5_SB", "tCK not configured")
+             `uvm_fatal("DDR5_SB", "tCK not configured")
 
-  `uvm_info("DDR5_SB", $sformatf("tCK = %0.3f ns", tCK), UVM_LOW)
+             `uvm_info("DDR5_SB", $sformatf("tCK = %0.3f ns", tCK), UVM_LOW)
 
 	endfunction
 
@@ -412,7 +416,9 @@ class ddr5_scoreboard extends uvm_scoreboard;
     activate_time.delete();
 
     `uvm_info("DDR5_SB","RESET RECEIVED - BANK STATE CLEARED", UVM_LOW)
- 
+
+    powerdown_active = 1'b0;
+    active_powerdown = 1'b0;
 endfunction
  
     function automatic bit write_common( input ddr5_seq_item seq,  input string cmd_name);
@@ -462,7 +468,13 @@ end
  
     row = active_row[seq.bg][seq.ba];
 
-    burst_limit = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0)) ? 8 : 16;
+    if ((`DATA_WIDTH == 4) && ((seq.bl == BL32) ||
+        ((seq.bl == BL32_OTF) && (seq.ca5 == 1'b0))))
+        
+        burst_limit = 32;
+    else
+
+        burst_limit = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0)) ? 8 : 16;
 
     burst_start = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0) &&
                (seq.col[3] == 1'b1)) ? 8 : 0;
@@ -887,7 +899,13 @@ function automatic bit read_common(
  
     row = active_row[seq.bg][seq.ba];
 
-    burst_limit = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0)) ? 8 : 16;
+    if ((`DATA_WIDTH == 4) && ((seq.bl == BL32) ||
+        ((seq.bl == BL32_OTF) && (seq.ca5 == 1'b0))))
+
+        burst_limit = 32;
+    else
+        
+        burst_limit = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0)) ? 8 : 16;
 
     burst_start = ((seq.bl == BC8_OTF) && (seq.ca5 == 1'b0) &&
                    (seq.col[3] == 1'b1)) ? 8 : 0;
@@ -1279,47 +1297,13 @@ end
 
 if (activate_time.size() >= 4) begin
 
-    `uvm_error("DDR5_FAW_VIOLATION",
-
-        $sformatf(
-
-            "tFAW VIOLATION: 5th ACTIVATE within tFAW. BG=%0d BA=%0d ROW=%0d TIME=%0t OLDEST_ACT=%0t",
-
-            seq.bg,
-
-            seq.ba,
-
-            seq.row,
-
-            current_time,
-
-            activate_time[0]
-
-        ))
+    `uvm_error("DDR5_FAW_VIOLATION",$sformatf( "tFAW VIOLATION: 5th ACTIVATE within tFAW. BG=%0d BA=%0d ROW=%0d TIME=%0t OLDEST_ACT=%0t", seq.bg, seq.ba, seq.row, current_time, activate_time[0] ))
 
 end
 
 else begin
 
-    `uvm_info("DDR5_FAW",
-
-        $sformatf(
-
-            "ACTIVATE COUNT=%0d BG=%0d BA=%0d ROW=%0d TIME=%0t",
-
-            activate_time.size() + 1,
-
-            seq.bg,
-
-            seq.ba,
-
-            seq.row,
-
-            current_time
-
-        ),
-
-        UVM_LOW)
+    `uvm_info("DDR5_FAW", $sformatf( "ACTIVATE COUNT=%0d BG=%0d BA=%0d ROW=%0d TIME=%0t", activate_time.size() + 1, seq.bg, seq.ba, seq.row, current_time ), UVM_LOW)
 
 end
  
@@ -1394,31 +1378,13 @@ READ_AP: begin
 
         active_row[seq.bg][seq.ba]  = '0;
  
-        `uvm_info("DDR5_SB",
-
-            $sformatf(
-
-                "READ_AP DATA CHECK PASSED -> BANK CLOSED BG=%0d BA=%0d",
-
-                seq.bg, seq.ba
-
-            ),
-
-            UVM_LOW)
+        `uvm_info("DDR5_SB", $sformatf( "READ_AP DATA CHECK PASSED -> BANK CLOSED BG=%0d BA=%0d", seq.bg, seq.ba ), UVM_LOW)
 
     end
 
     else begin
 
-        `uvm_error("DDR5_SB",
-
-            $sformatf(
-
-                "READ_AP DATA CHECK FAILED BG=%0d BA=%0d",
-
-                seq.bg, seq.ba
-
-            ))
+        `uvm_error("DDR5_SB", $sformatf("READ_AP DATA CHECK FAILED BG=%0d BA=%0d", seq.bg, seq.ba ))
 
     end
 
@@ -1429,11 +1395,7 @@ end
 
                  if (!bank_active[seq.bg][seq.ba]) begin
 
-                        `uvm_error("DDR5_SB",
-
-                     $sformatf("PRECHARGE ON CLOSED BANK BG=%0d BA=%0d",
-
-                    seq.bg, seq.ba))
+                        `uvm_error("DDR5_SB", $sformatf("PRECHARGE ON CLOSED BANK BG=%0d BA=%0d", seq.bg, seq.ba))
 
                  end
 
@@ -1443,13 +1405,7 @@ end
 
                      active_row[seq.bg][seq.ba]  = '0;
  
-                 `uvm_info("DDR5_SB",
-
-                     $sformatf("PRECHARGE COMPLETE BG=%0d BA=%0d",
-
-                    seq.bg, seq.ba),
-
-                                  UVM_LOW)
+                 `uvm_info("DDR5_SB",$sformatf("PRECHARGE COMPLETE BG=%0d BA=%0d",seq.bg, seq.ba),UVM_LOW)
 
                  end
 
@@ -1457,23 +1413,19 @@ end
  
             PRECHARGE_ALL: begin
 
-    for (int bg = 0; bg < (1 << `BG_WIDTH); bg++) begin
+             for (int bg = 0; bg < (1 << `BG_WIDTH); bg++) begin
 
-        for (int ba = 0; ba < (1 << `BA_WIDTH); ba++) begin
+                     for (int ba = 0; ba < (1 << `BA_WIDTH); ba++) begin
 
-            bank_active[bg][ba] = 1'b0;
+                            bank_active[bg][ba] = 1'b0;
 
-            active_row[bg][ba]  = '0;
+                             active_row[bg][ba]  = '0;
 
-        end
+             end
 
-    end
+         end
  
-    `uvm_info("DDR5_SB",
-
-      "PRECHARGE ALL: ALL BANKS CLOSED",
-
-      UVM_LOW)
+    `uvm_info("DDR5_SB", "PRECHARGE ALL: ALL BANKS CLOSED", UVM_LOW)
 
 end
  
@@ -1491,11 +1443,85 @@ end
 
     end
  
-    `uvm_info("DDR5_SB",
+    `uvm_info("DDR5_SB",  $sformatf("PRECHARGE SAME BANK BA=%0d", seq.ba), UVM_LOW)
 
-      $sformatf("PRECHARGE SAME BANK BA=%0d", seq.ba),
+end
 
-      UVM_LOW)
+PD_E: begin
+
+    bit any_bank_active;
+
+    any_bank_active = 1'b0;
+
+    if (powerdown_active) begin
+
+        `uvm_error("DDR5_SB",
+                   "POWER-DOWN ENTRY RECEIVED WHILE ALREADY IN POWER-DOWN")
+
+    end
+
+    else begin
+
+        // Check whether any bank is active
+        for (int bg = 0; bg < (1 << `BG_WIDTH); bg++) begin
+
+            for (int ba = 0; ba < (1 << `BA_WIDTH); ba++) begin
+
+                if (bank_active[bg][ba])
+                    any_bank_active = 1'b1;
+
+            end
+
+        end
+
+        powerdown_active = 1'b1;
+
+        active_powerdown = any_bank_active;
+
+        if (any_bank_active) begin
+
+            `uvm_info("DDR5_SB",
+                      "ACTIVE POWER-DOWN (APD) ENTERED",
+                      UVM_LOW)
+
+        end
+
+        else begin
+
+            `uvm_info("DDR5_SB","PRECHARGE POWER-DOWN (PPD) ENTERED",UVM_LOW)
+
+        end
+
+    end
+
+end
+
+PD_X: begin
+
+    if (!powerdown_active) begin
+
+        `uvm_error("DDR5_SB", "POWER-DOWN EXIT RECEIVED WITHOUT POWER-DOWN ENTRY")
+
+    end
+
+    else begin
+
+        if (active_powerdown) begin
+
+            `uvm_info("DDR5_SB", "ACTIVE POWER-DOWN (APD) EXITED", UVM_LOW)
+
+        end
+
+        else begin
+
+            `uvm_info("DDR5_SB","PRECHARGE POWER-DOWN (PPD) EXITED",UVM_LOW)
+
+        end
+
+        powerdown_active = 1'b0;
+        active_powerdown = 1'b0;
+
+    end
 
 end
  

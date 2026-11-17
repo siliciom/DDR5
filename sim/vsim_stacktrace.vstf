@@ -1246,3 +1246,270 @@
 # End of Stack Trace
 
 
+# Current time Thu Nov 12 11:11:47 2026
+# Program = vsim
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = d702534a192b9694499e4e7e4966ca6c
+# 0    0x0000000000453e08: '<unknown (@0x453e08)>'
+# 1    0x00007fffffff6720: '<unknown (@0x7fffffff6720)>'
+# 2    0x000000000046c6a1: '<unknown (@0x46c6a1)>'
+# 3    0x000000000046ce67: '<unknown (@0x46ce67)>'
+# 4    0x000000000086788b: '<unknown (@0x86788b)>'
+# 5    0x0000000000cf7c43: '<unknown (@0xcf7c43)>'
+# 6    0x0000000000cf8028: '<unknown (@0xcf8028)>'
+# 7    0x00007ffff74485e1: '<unknown (@0x7ffff74485e1)>'
+# 8    0x00007ffff74486be: '<unknown (@0x7ffff74486be)>'
+# 9    0x0000000000cfe5ee: '<unknown (@0xcfe5ee)>'
+# 10   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# 11   0x0000000000cfe798: '<unknown (@0xcfe798)>'
+# 12   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# 13   0x0000000000cfe020: '<unknown (@0xcfe020)>'
+# 14   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# --> START OF USERCODE
+# 15   0x00007ffff# Current time 7Thu Nov 12 11:11:47 2026
+4# Program = 4vsim5
+e# Id = "b2026.2_1b"
+: '# Version = "kill2026.06 + "
+0x# Date = "0Jun 25 20260"
+0# Platform = "0linux_x86_640"
+0# Signature = 0d702534a192b9694499e4e7e4966ca6c0
+0000000b' in '/usr/lib/x86_64-linux-gnu/libc.so.6'
+# <-- END OF USERCODE
+# 16   0x0000000000cfe74a: '<unknown (@0xcfe74a)>'
+# 17   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# 18   0x0000# 0    70xf0f0f0f07040a0c0800024: '5<unknown (@0x7ffff74ac802)>3'e
+0# 19   80x: '0<unknown (@0x453e08)>0'0
+07f# 1    f0xf0f07040a70f3f9fcf: 'f<unknown (@0x7ffff74a039c)>f'f
+8# --> START OF USERCODE
+d# 20   c0x00: '0<unknown (@0x7fffffff8dc0)>0'0
+7# 2    f0xf0f0f0705030405040104: '6__selectc + 60xa010: '0<unknown (@0x46c6a1)>0'0
+00# 3    00x000000000000a010'0 in '0/usr/lib/x86_64-linux-gnu/libc.so.64'
+6# <-- END OF USERCODE
+c# 21   e0x670: '0<unknown (@0x46ce67)>0'0
+0# 4    00x0000007020c090503080: '8<unknown (@0x72c9538)>6'7
+8# 22   80xb0: '0<unknown (@0x86788b)>0'0
+0# 5    00x000000702080c010f0c0: 'c<unknown (@0x728c1fc)>f'7
+c# 23   40x30: '0<unknown (@0xcf7c43)>0'0
+0# 6    00x0000007000507040500cf80d2: '8<unknown (@0x705745d)>: ''<unknown (@0xcf8028)>
+'# 24   
+0x# 7    00x00000000070f0f0f0fe7f4e4d8758e: '1<unknown (@0xefed78)>: ''<unknown (@0x7ffff74485e1)>
+'# 25   
+0x# 8    00x00000000070f0f0f6fb754c448366b: 'e<unknown (@0x6b5c436)>: ''<unknown (@0x7ffff74486be)>
+'# 26   
+0x# 9    00x000000000000000060b05cde6ffc9f: '8<unknown (@0x6b5d6f9)>: ''<unknown (@0xcefcf8)>
+'# 27   
+0x# 10   00x00000000000000000c03770fa125a: '1<unknown (@0xc37f15)>4': '
+<unknown (@0x70a2a14)>'# 28   
+0x# 11   00x000000000000000000c03c9faee62e: '6<unknown (@0xc39ae2)>: ''<unknown (@0xcfe6e6)>
+'# 29   
+0x# 12   00x00000000070f0f0f0fc7440455fcab: '0<unknown (@0xc405fa)>: ''<unknown (@0x7ffff7445cb0)>
+'# 30   
+0x# 13   00x00000000070f0f0f1f27a4fabcd800: '2<unknown (@0x12afbd0)>: '<unknown (@0x7ffff74ac802)>''
+
+# 31   0x# 14   00x00000000070f0f0f1f27a49ac043d9: 'c<unknown (@0x12a9c4d)>: ''<unknown (@0x7ffff74a039c)>
+'# 32   
+0x0# --> START OF USERCODE
+0# 15   00x00000000070f7f1fcff77533d4: '5<unknown (@0x71cf73d)>4'1
+: '# 33   __select0x + 00x00000000000000007010d030b0906a: '1<unknown (@0x71d3b96)>'' in '
+# 34   0x/usr/lib/x86_64-linux-gnu/libc.so.60'
+0# <-- END OF USERCODE
+0# 16   00x00000000007010d05027821c: '9<unknown (@0x71d5281)>5'3
+8# 35   : '0x<unknown (@0x72c9538)>0'0
+0# 17   00x00000000007010d05057e268: 'c<unknown (@0x71d55e6)>1'f
+c# 36   : '0x<unknown (@0x728c1fc)>0'0
+0# 18   00x00000000001050a0d037d0b5: '7<unknown (@0x15ad3db)>4'5
+d# 37   : '0x<unknown (@0x705745d)>0'0
+0# 19   00x000000007275040e0f0: '0<unknown (@0x72754ef)>0'0
+e# 38   f0xe0d07080: '0<unknown (@0xefed78)>0'0
+00# 20   70x20c090006070: '0<unknown (@0x72c9067)>0'0
+6# 39   b0x50c0403060: '0<unknown (@0x6b5c436)>0'0
+0# 21   70x2080b0f05070: '0<unknown (@0x728bf57)>0'0
+6# 40   b0x50d060f090: '0<unknown (@0x6b5d6f9)>0'0
+07# 22   20x80c0203090: '0<unknown (@0x728c239)>0'0
+0# 41   00xc03070f01050: '0<unknown (@0xc37f15)>0'0
+70# 23   50x704050d0: '0<unknown (@0x705745d)>0'0
+0# 42   00x00c03090a0e020: '0<unknown (@0xc39ae2)>0'0
+f0# 24   00x2030c0: '0<unknown (@0xf0023c)>0'0
+0# 43   00x0000c0400050f0a0: '0<unknown (@0xc405fa)>0'c
+fc# 25   b0xb0e0: '0<unknown (@0xcfcbbe)>0'0
+0# 44   00x00001020a0f0b0d000: '0<unknown (@0x12afbd0)>4'4
+f4# 26   c0xa0: '0<unknown (@0x44f4ca)>0'0
+0# End of Stack Trace
+
+0
+00012a9c4d: '<unknown (@0x12a9c4d)>'
+# 27   0x00000000071cf73d: '<unknown (@0x71cf73d)>'
+# 28   0x00000000071d3b96: '<unknown (@0x71d3b96)>'
+# 29   0x00000000071d5281: '<unknown (@0x71d5281)>'
+# 30   0x00000000071d55e6: '<unknown (@0x71d55e6)>'
+# 31   0x00000000015ad3db: '<unknown (@0x15ad3db)>'
+# 32   0x00000000072754ef: '<unknown (@0x72754ef)>'
+# 33   0x00000000072c9067: '<unknown (@0x72c9067)>'
+# 34   0x000000000728bf57: '<unknown (@0x728bf57)>'
+# 35   0x000000000728c239: '<unknown (@0x728c239)>'
+# 36   0x000000000705745d: '<unknown (@0x705745d)>'
+# 37   0x0000000000f0023c: '<unknown (@0xf0023c)>'
+# 38   0x0000000000cfcbbe: '<unknown (@0xcfcbbe)>'
+# 39   0x000000000044f4ca: '<unknown (@0x44f4ca)>'
+# End of Stack Trace
+
+
+# Current time Thu Nov 12 11:11:47 2026
+# Program = vsim
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = d702534a192b9694499e4e7e4966ca6c
+# 0    0x0000000000453e08: '<unknown (@0x453e08)>'
+# 1    0x00007fffffff8dc0: '<unknown (@0x7fffffff8dc0)>'
+# 2    0x000000000046c6a1: '<unknown (@0x46c6a1)>'
+# 3    0x000000000046ce67: '<unknown (@0x46ce67)>'
+# 4    0x000000000086788b: '<unknown (@0x86788b)>'
+# 5    0x0000000000cf7c43: '<unknown (@0xcf7c43)>'
+# 6    0x0000000000cf8028: '<unknown (@0xcf8028)>'
+# 7    0x00007ffff74485e1: '<unknown (@0x7ffff74485e1)>'
+# 8    0x00007ffff74486be: '<unknown (@0x7ffff74486be)>'
+# 9    0x0000000000cefcf8: '<unknown (@0xcefcf8)>'
+# 10   0x00000000070a2a14: '<unknown (@0x70a2a14)>'
+# 11   0x0000000000cfe6e6: '<unknown (@0xcfe6e6)>'
+# 12   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# 13   0x00007ffff74ac802: '<unknown (@0x7ffff74ac802)>'
+# 14   0x00007ffff74a039c: '<unknown (@0x7ffff74a039c)>'
+# --> START OF USERCODE
+# 15   0x00007ffff7534541: '__select + 0x00000000000000a1' in '/usr/lib/x86_64-linux-gnu/libc.so.6'
+# <-- END OF USERCODE
+# 16   0x00000000072c9538: '<unknown (@0x72c9538)>'
+# 17   0x000000000728c1fc: '<unknown (@0x728c1fc)>'
+# 18   0x000000000705745d: '<unknown (@0x705745d)>'
+# 19   0x0000000000efed78: '<unknown (@0xefed78)>'
+# 20   0x0000000006b5c436: '<unknown (@0x6b5c436)>'
+# 21   0x0000000006b5d6f9: '<unknown (@0x6b5d6f9)>'
+# 22   0x0000000000c37f15: '<unknown (@0xc37f15)>'
+# 23   0x0000000000c39ae2: '<unknown (@0xc39ae2)>'
+# 24   0x0000000000c405fa: '<unknown (@0xc405fa)>'
+# 25   0x00000000012afbd0: '<unknown (@0x12afbd0)>'
+# 26   0x00000000012a9c4d: '<unknown (@0x12a9c4d)>'
+# 27   0x00000000071cf73d: '<unknown (@0x71cf73d)>'
+# 28   0x00000000071d3b96: '<unknown (@0x71d3b96)>'
+# 29   0x00000000071d5281: '<unknown (@0x71d5281)>'
+# 30   0x00000000071d55e6: '<unknown (@0x71d55e6)>'
+# 31   0x00000000015ad3db: '<unknown (@0x15ad3db)>'
+# 32   0x00000000072754ef: '<unknown (@0x72754ef)>'
+# 33   0x00000000072c9067: '<unknown (@0x72c9067)>'
+# 34   0x000000000728bf57: '<unknown (@0x728bf57)>'
+# 35   0x000000000728c239: '<unknown (@0x728c239)>'
+# 36   0x000000000705745d: '<unknown (@0x705745d)>'
+# 37   0x0000000000f0023c: '<unknown (@0xf0023c)>'
+# 38   0x0000000000cfcbbe: '<unknown (@0xcfcbbe)>'
+# 39   0x000000000044f4ca: '<unknown (@0x44f4ca)>'
+# End of Stack Trace
+
+
+# Current time Thu Nov 12 11:11:47 2026
+# Program = vsim
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = d702534a192b9694499e4e7e4966ca6c
+# 0    0x0000000000453e08: '<unknown (@0x453e08)>'
+# 1    0x00007fffffff8dc0: '<unknown (@0x7fffffff8dc0)>'
+# 2    0x000000000046c6a1: '<unknown (@0x46c6a1)>'
+# 3    0x000000000046ce67: '<unknown (@0x46ce67)>'
+# 4    0x000000000086788b: '<unknown (@0x86788b)>'
+# 5    0x0000000000cf7c43: '<unknown (@0xcf7c43)>'
+# 6    0x0000000000cf8028: '<unknown (@0xcf8028)>'
+# 7    0x00007ffff74485e1: '<unknown (@0x7ffff74485e1)>'
+# 8    0x00007ffff74486be: '<unknown (@0x7ffff74486be)>'
+# 9    0x0000000000cefcf8: '<unknown (@0xcefcf8)>'
+# 10   0x00000000070a2a14: '<unknown (@0x70a2a14)>'
+# 11   0x0000000000cfe6e6: '<unknown (@0xcfe6e6)>'
+# 12   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# 13   0x00007ffff74ac802: '<unknown (@0x7ffff74ac802)>'
+# 14   0x00007ffff74a039c: '<unknown (@0x7ffff74a039c)>'
+# --> START OF USERCODE
+# 15   0x00007ffff7534541: '__select + 0x00000000000000a1' in '/usr/lib/x86_64-linux-gnu/libc.so.6'
+# <-- END OF USERCODE
+# 16   0x00000000072c9538: '<unknown (@0x72c9538)>'
+# 17   0x000000000728c1fc: '<unknown (@0x728c1fc)>'
+# 18   0x000000000705745d: '<unknown (@0x705745d)>'
+# 19   0x0000000000efed78: '<unknown (@0xefed78)>'
+# 20   0x0000000006b5c436: '<unknown (@0x6b5c436)>'
+# 21   0x0000000006b5d6f9: '<unknown (@0x6b5d6f9)>'
+# 22   0x0000000000c37f15: '<unknown (@0xc37f15)>'
+# 23   0x0000000000c39ae2: '<unknown (@0xc39ae2)>'
+# 24   0x0000000000c405fa: '<unknown (@0xc405fa)>'
+# 25   0x00000000012afbd0: '<unknown (@0x12afbd0)>'
+# 26   0x00000000012a9c4d: '<unknown (@0x12a9c4d)>'
+# 27   0x00000000071cf73d: '<unknown (@0x71cf73d)>'
+# 28   0x00000000071d3b96: '<unknown (@0x71d3b96)>'
+# 29   0x00000000071d5281: '<unknown (@0x71d5281)>'
+# 30   0x00000000071d55e6: '<unknown (@0x71d55e6)>'
+# 31   0x00000000015ad3db: '<unknown (@0x15ad3db)>'
+# 32   0x00000000072754ef: '<unknown (@0x72754ef)>'
+# 33   0x00000000072c9067: '<unknown (@0x72c9067)>'
+# 34   0x000000000728bf57: '<unknown (@0x728bf57)>'
+# 35   0x000000000728c239: '<unknown (@0x728c239)>'
+# 36   0x000000000705745d: '<unknown (@0x705745d)>'
+# 37   0x0000000000f0023c: '<unknown (@0xf0023c)>'
+# 38   0x0000000000cfcbbe: '<unknown (@0xcfcbbe)>'
+# 39   0x000000000044f4ca: '<unknown (@0x44f4ca)>'
+# End of Stack Trace
+
+
+# Current time Thu Nov 12 11:11:47 2026
+# Program = vsim
+# Id = "2026.2_1"
+# Version = "2026.06"
+# Date = "Jun 25 2026"
+# Platform = "linux_x86_64"
+# Signature = d702534a192b9694499e4e7e4966ca6c
+# 0    0x0000000000453e08: '<unknown (@0x453e08)>'
+# 1    0x00007fffffff8dc0: '<unknown (@0x7fffffff8dc0)>'
+# 2    0x000000000046c6a1: '<unknown (@0x46c6a1)>'
+# 3    0x000000000046ce67: '<unknown (@0x46ce67)>'
+# 4    0x000000000086788b: '<unknown (@0x86788b)>'
+# 5    0x0000000000cf7c43: '<unknown (@0xcf7c43)>'
+# 6    0x0000000000cf8028: '<unknown (@0xcf8028)>'
+# 7    0x00007ffff74485e1: '<unknown (@0x7ffff74485e1)>'
+# 8    0x00007ffff74486be: '<unknown (@0x7ffff74486be)>'
+# 9    0x0000000000cefcf8: '<unknown (@0xcefcf8)>'
+# 10   0x00000000070a2a14: '<unknown (@0x70a2a14)>'
+# 11   0x0000000000cfe6e6: '<unknown (@0xcfe6e6)>'
+# 12   0x00007ffff7445cb0: '<unknown (@0x7ffff7445cb0)>'
+# 13   0x00007ffff74ac802: '<unknown (@0x7ffff74ac802)>'
+# 14   0x00007ffff74a039c: '<unknown (@0x7ffff74a039c)>'
+# --> START OF USERCODE
+# 15   0x00007ffff7534541: '__select + 0x00000000000000a1' in '/usr/lib/x86_64-linux-gnu/libc.so.6'
+# <-- END OF USERCODE
+# 16   0x00000000072c9538: '<unknown (@0x72c9538)>'
+# 17   0x000000000728c1fc: '<unknown (@0x728c1fc)>'
+# 18   0x000000000705745d: '<unknown (@0x705745d)>'
+# 19   0x0000000000efed78: '<unknown (@0xefed78)>'
+# 20   0x0000000006b5c436: '<unknown (@0x6b5c436)>'
+# 21   0x0000000006b5d6f9: '<unknown (@0x6b5d6f9)>'
+# 22   0x0000000000c37f15: '<unknown (@0xc37f15)>'
+# 23   0x0000000000c39ae2: '<unknown (@0xc39ae2)>'
+# 24   0x0000000000c405fa: '<unknown (@0xc405fa)>'
+# 25   0x00000000012afbd0: '<unknown (@0x12afbd0)>'
+# 26   0x00000000012a9c4d: '<unknown (@0x12a9c4d)>'
+# 27   0x00000000071cf73d: '<unknown (@0x71cf73d)>'
+# 28   0x00000000071d3b96: '<unknown (@0x71d3b96)>'
+# 29   0x00000000071d5281: '<unknown (@0x71d5281)>'
+# 30   0x00000000071d55e6: '<unknown (@0x71d55e6)>'
+# 31   0x00000000015ad3db: '<unknown (@0x15ad3db)>'
+# 32   0x00000000072754ef: '<unknown (@0x72754ef)>'
+# 33   0x00000000072c9067: '<unknown (@0x72c9067)>'
+# 34   0x000000000728bf57: '<unknown (@0x728bf57)>'
+# 35   0x000000000728c239: '<unknown (@0x728c239)>'
+# 36   0x000000000705745d: '<unknown (@0x705745d)>'
+# 37   0x0000000000f0023c: '<unknown (@0xf0023c)>'
+# 38   0x0000000000cfcbbe: '<unknown (@0xcfcbbe)>'
+# 39   0x000000000044f4ca: '<unknown (@0x44f4ca)>'
+# End of Stack Trace
+
+

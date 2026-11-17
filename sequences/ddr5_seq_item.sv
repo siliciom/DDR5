@@ -111,15 +111,9 @@ typedef enum bit [3:0]{
 
 	} mr_13_speed;
 
-//mr50
 
-typedef enum bit{
 
-   CRC_ENABLE =1'b1,
 
-   CRC_DISABLE=1'b0
-
-	} crc_enable;
 
 //mr8
 
@@ -179,7 +173,7 @@ class ddr5_seq_item extends uvm_sequence_item;
 
   rand    mr_13_speed dll_time;
 
-  rand    crc_enable crc_en;
+  bit   crc_en;
 
   rand    read_preamble rd_preamble;
 
@@ -262,11 +256,12 @@ rand bit ca5;
 
 bit bl32_second_write;
 
-bit full_bl32;
-
 bit bc8_upper_half;
 
-bit bl32_upper_half; 
+bit bl32_upper_half;
+
+bit bl32_second_read;
+
 
 //data mask for x16
 
@@ -277,6 +272,7 @@ rand bit dmu_burst[18];
 //Data mask for x8
 
 rand bit dm_burst[16];
+bit dm_testcase;
 
 bit crc_corrupt_en;
 
@@ -287,22 +283,21 @@ bit [`DATA_WIDTH-1:0] crc_dq_17;
 bit [`DATA_WIDTH-1:0] crc_dq_18;
 
    constraint c1 {soft reset_n == 1'b1;}
+   constraint c2 {if (!dm_testcase)
+    foreach (dm_burst[i])
+      dm_burst[i] == 1'b1;
+} 
+
+ 
+ 
+   constraint c3 {soft reset_n == 1'b1;}
   // constraint c1 {soft foreach (dm_burst[i])
  //dm_burst[i] == 1'b1;}
- bit dm_testcase;
+
 
    constraint c5 {soft reset_n == 1'b1;}
 
-   constraint c2 {
-
-  if (!dm_testcase)
-
-    foreach (dm_burst[i])
-
-      dm_burst[i] == 1'b1;
-
-}
- 
+    
  
   function new(string name ="ddr5_seq_item");
 
