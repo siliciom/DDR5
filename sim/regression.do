@@ -119,11 +119,11 @@ set source_files {
     ../Design/ddr5_write_data_path.sv
     ../Design/ddr5_write_fifo.sv
     ../Design/ddr5_sdram_sanity.sv
-    ../Design/ddr5_sdram_crc.sv
-    ../Design/ddr5_sdram_ecc.sv
-    ../Design/ddr5_sdram_ecc_scrub.sv
-    ../Design/ddr5_sdram_loopback_controller.sv
-    ../Design/ddr5_sdram_ppr_controller.sv
+    ../Design/ddr5_crc.sv
+    ../Design/ddr5_ecc.sv
+    ../Design/ddr5_ecc_scrub.sv
+    ../Design/ddr5_loopback_controller.sv
+    ../Design/ddr5_ppr_controller.sv
     ../sequences/ddr5_seq_pkg.sv
     ../top/ddr5_interface.sv
     ../agents/ddr5_agent_pkg.sv
