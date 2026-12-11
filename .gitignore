@@ -1,0 +1,32 @@
+
+# QuestaSim generated files
+sim/work/
+sim/transcript
+sim/vsim.db
+sim/*.log
+sim/*.vstf
+
+# Regression outputs
+sim/Regression/
+sim/coverage_reports/
+sim/covhtmlreport/
+sim/results/
+
+# Simulation logs
+*.log
+
+# Editor temporary and backup files
+.*.swp
+.*.svq
+.*.svr
+.*.svs
+.*.svt
+.*.svu
+.*.svv
+.*.svw
+.*.svx
+.*.svy
+.*.svz
+*:w
+*_backup
+transcript
